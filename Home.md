@@ -1,1 +1,3 @@
-Welcome to the pry wiki!
+Further documentation on Pry can be found here:
+
+Customizing Pry
