@@ -111,8 +111,7 @@ pry(main)* show-input
 2:   puts "how are you today?"
 3:   var = $stdin.gets
 pry(main)*   puts "that's great you're feeling #{var.chomp}!"
-pry(main)* end
-=> nil
+pry(main)* end;
 pry(main)> show-method stitched_method
 
 From: (pry) @ line 25:
@@ -123,11 +122,6 @@ def stitched_method
   var = $stdin.gets
   puts "that's great you're feeling #{var.chomp}!"
 end
-pry(main)> stitched_method;
-how are you today?
-lovely
-that's great you're feeling lovely!
-pry(main)> 
 ```
 
 
