@@ -25,9 +25,25 @@ Input buffer cleared!
 pry(main)> 
 ```
 
+**Show the contents of the input buffer**
+
+When entering long multi-line expressions it can be useful to see the Ruby code you've entered so far. Entering `show-input` will display the contents of the input buffer with syntax highlighting and line numbers. This command can be very useful when combined with the `amend-line` and `play` commands.
+
+Example:
+```
+pry(main)> def poem
+pry(main)*   puts "I remember silver hours and sunlight by the rivers"
+pry(main)*   puts "And our kisses standing on the spicy plains"
+pry(main)* show-input
+1: def poem
+2:   puts "I remember silver hours and sunlight by the rivers"
+3:   puts "And our kisses standing on the spicy plains"
+pry(main)* 
+```
+
 **Amend lines of input**
 
-When entering multi-line expressions sometimes a mistake may be made on an earlier line. Using amend-line you can specify which line in the input buffer you wish to replace with a corrected version. The syntax for replacing a line is `amend-line N replacement code` where `N` is the number of the line you wish to replace. The `amend-line` command is usually used in concert with `show-input` which shows a syntax highlighted view of the lines currently in the input buffer along with their line numbers. 
+When entering multi-line expressions sometimes a mistake may be made on an earlier line. Using amend-line you can specify which line in the input buffer you wish to replace with a corrected version. The syntax for replacing a line is `amend-line N replacement code` where `N` is the number of the line (or range of lines using `A..B` syntax) you wish to replace. The `amend-line` command is usually used in concert with `show-input` which shows a syntax highlighted view of the lines currently in the input buffer along with their line numbers. 
 
 Example:
 ```
@@ -37,5 +53,20 @@ pry(main)* amend-line 1 def hello(name)
 1: def hello(name)
 2:   puts "hello #{name}"
 ```
+
+Aside from replacing lines, `amend-line` also allows you to delete lines. Simply pass `!` as the replacement code and the line(s) will instead be deleted.
+
+Example:
+```
+pry(main)> def goodbye
+pry(main)*   puts "good evening"
+pry(main)*   puts "au revoir"
+pry(main)* amend-line 2..3 !
+1: def goodbye
+pry(main)* 
+```
+
+As a further time saving feature, if the line number is neglected then it is the preceding line that is amended. The `amend-line` command also has the `%` alias.
+
 
 
