@@ -77,8 +77,8 @@ Example:
 pry(main)> hist --tail 5
 4870: puts "hello world"
 4871: puts "goodbye cruel world"
-4872: hist --tail
-4873: hist --replay 4870..4871
+4872: puts "evening sir"
+4873: 5 + 4
 4874: hist --tail 5
 pry(main)> hist --replay 4870..4871
 hello world
