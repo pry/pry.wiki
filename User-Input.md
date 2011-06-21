@@ -88,6 +88,50 @@ goodbye cruel world
 pry(main)> 
 ```
 
+**Play files and methods as input**
+
+The `play` command enables you to replay code from files and methods as if they were entered directly in the Pry REPL. When `play` is passed the `-m` switch a valid method name must be given (in `ri` method syntax). Alternatively when the `-f` switch is used a valid file name must be provided. The optional `--lines A..B` option can be supplied which selects the line (or range of lines) to play from the given source. 
+
+This command is quite powerful and there are many use-cases. Some include: 
+
+Stitching together new methods from bits and pieces of other methods:
+```
+pry(main)> def get_input
+pry(main)*   puts "enter something:"
+pry(main)*   var = $stdin.gets
+pry(main)* end;
+pry(main)> def greeting
+pry(main)*   puts "how are you today?"
+pry(main)* end;
+pry(main)> def stitched_method
+pry(main)* play -m greeting --lines 2
+pry(main)* play -m get_input --lines 3
+pry(main)* show-input
+1: def stitched_method
+2:   puts "how are you today?"
+3:   var = $stdin.gets
+pry(main)*   puts "that's great you're feeling #{var.chomp}!"
+pry(main)* end
+=> nil
+pry(main)> show-method stitched_method
+
+From: (pry) @ line 25:
+Number of lines: 5
+
+def stitched_method
+  puts "how are you today?"
+  var = $stdin.gets
+  puts "that's great you're feeling #{var.chomp}!"
+end
+pry(main)> stitched_method;
+how are you today?
+lovely
+that's great you're feeling lovely!
+pry(main)> 
+```
+
+
+
 
 
 
