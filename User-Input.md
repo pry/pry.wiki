@@ -136,6 +136,7 @@ pry(main)> hide
 => "_spec\.rb$,spec_helper\.rb$,ruby_lex\.rb$,autoload\.rb$"
 ```
 
+Note that we have just scratched the surface of what's enabled by the `play` command - the combination of `play`, `amend-line` and `show-method` form a trilogy of commands that work together to support some very powerful possibilities.
 
 
 
