@@ -126,13 +126,13 @@ end
 
 Extract lines of code out of a file you're browsing:
 ```
-pry main:/Users/john/.rvm/gems/ruby-1.9.2-p180/gems/yard-0.6.8 $ cat Rakefile -l -s 35 -e 37
+pry(main)> cat Rakefile -l -s 35 -e 37
 35:   hide = '_spec\.rb$,spec_helper\.rb$,ruby_lex\.rb$,autoload\.rb$'
 36:   if YARD::Parser::SourceParser.parser_type == :ruby
 37:     hide += ',legacy\/.+_handler'
-pry main:/Users/john/.rvm/gems/ruby-1.9.2-p180/gems/yard-0.6.8 $ play -f Rakefile --lines 35
+pry(main)> play -f Rakefile --lines 35
 => "_spec\.rb$,spec_helper\.rb$,ruby_lex\.rb$,autoload\.rb$"
-pry main:/Users/john/.rvm/gems/ruby-1.9.2-p180/gems/yard-0.6.8 $ hide
+pry(main)> hide
 => "_spec\.rb$,spec_helper\.rb$,ruby_lex\.rb$,autoload\.rb$"
 ```
 
