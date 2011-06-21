@@ -27,7 +27,7 @@ pry(main)>
 
 **Show the contents of the input buffer**
 
-When entering long multi-line expressions it can be useful to see the Ruby code you've entered so far. Entering `show-input` will display the contents of the input buffer with syntax highlighting and line numbers. This command can be very useful when combined with the `amend-line` and `play` commands.
+When entering long multi-line expressions it can be useful to see the Ruby code you've entered so far. The `show-input` command will display the contents of the input buffer with syntax highlighting and line numbers. This command can be very useful when combined with the `amend-line` and `play` commands.
 
 Example:
 ```
@@ -43,7 +43,7 @@ pry(main)*
 
 **Amend lines of input**
 
-When entering multi-line expressions sometimes a mistake may be made on an earlier line. Using amend-line you can specify which line in the input buffer you wish to replace with a corrected version. The syntax for replacing a line is `amend-line N replacement code` where `N` is the number of the line (or range of lines using `A..B` syntax) you wish to replace. The `amend-line` command is usually used in concert with `show-input` which shows a syntax highlighted view of the lines currently in the input buffer along with their line numbers. 
+When entering multi-line expressions sometimes a mistake may be made on an earlier line. Using amend-line you can specify which line in the input buffer you wish to replace with a corrected version. The syntax for replacing a line is `amend-line N replacement code` where `N` is the number of the line (or range of lines using `A..B` syntax) you wish to replace. The `amend-line` command is usually used in concert with `show-input` command (discussed above).
 
 Example:
 ```
