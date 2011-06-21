@@ -136,7 +136,35 @@ pry(main)> hide
 => "_spec\.rb$,spec_helper\.rb$,ruby_lex\.rb$,autoload\.rb$"
 ```
 
-Note that we have just scratched the surface of what's enabled by the `play` command - the combination of `play`, `amend-line` and `show-method` form a trilogy of commands that work together to support some very powerful possibilities.
+Note that we have just scratched the surface of what's possible with the `play` command - the combination of `play`, `amend-line` and `show-method` form a trilogy of commands that work together to support some very powerful possibilities.
+
+**The inp and out cache**
+
+Output results are automatically stored in a list-like data structure accessible from the `out` local. There is a similar cache for input found in the `inp` local. Note that these lists only contain pure Ruby code and so _exclude_ Pry commands and their results. The last result is accessed through `out[-1]` and the second-to-last as `out[-2]` and so on (the situation is analogous for `inp`). Note that the last result is also accessible through the `_` local for convenience. The size of the `inp` and `out` cache is determined by Pry.config.memory_size`, when this limit is reached newer entries begin to overwrite the older ones.
+
+Example: The `out` cache.
+```
+pry(main)> 2 + 3
+=> 5
+pry(main)> 4 + 2
+=> 6
+pry(main)> out[-1] + out[-2]
+=> 11
+pry(main)> 
+```
+
+Example: The `inp` cache.
+```
+pry(main)> puts "hello";
+hello
+pry(main)> puts "goodbye";
+goodbye
+pry(main)> play #{inp[-1] + inp[-2]}
+goodbye
+hello
+pry(main)> 
+```
+
 
 
 
