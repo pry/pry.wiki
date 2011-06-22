@@ -44,4 +44,25 @@ pry(main)>
 
 **Shell mode**
 
+As a further convenience Pry features a `shell-mode` command to incorporate the present working directory into the Pry prompt and bring in (limited at this stage, sorry) file name completion. `shell-mode` makes it easier to make effective use of shell commands. Entering `shell-mode` a second time returns you to the ordinary Pry prompt.
+
+Example:
 ```
+pry(main)> shell-mode
+pry main:/Users/john/ruby/projects/pry $ .cd ..
+pry main:/Users/john/ruby/projects $ .cd ~
+pry main:/Users/john $ .pwd
+/Users/john
+pry main:/Users/john $ shell-mode
+pry(main)>
+```
+
+**The cat command**
+
+The standard system `cat` command is accessible via `.cat` (note the preceding '.' indicating a shell command) however Pry also features its own `cat` command invoked simply by `cat` (no `.` prefix). Pry's built-in `cat` command features automatic syntax highlighting for a number of file types, including: `.rb, .py, .cpp, .java, .json, .php, .xml` and more. Further, a pager is automatically used when the output spans more than one page. 
+
+Pry's `cat` command supports a number of options: 
+The `-l` option causes line numbers to be displayed along side each line. 
+The `-t [FILE_TYPE]` forces the file to be syntax highlighted as the specified file type. Accepted types include: `ruby`, `cpp`, `python`, `c`, `html`, `javascript`, `diff`, among others.
+The `-s [START_LINE]` specifies the line of the file to begin 
+
