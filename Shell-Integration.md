@@ -1,6 +1,6 @@
 # Shell Integration
 
-It can be convenient sometimes to access a system shell from within a REPL session. Pry allows arbitrary shell commands to be executed inside the REPL itself as well as providing a few custom shell commands.
+It can be convenient sometimes to access a system shell from within a REPL session. Pry allows arbitrary shell commands to be executed inside the REPL as well as providing a few custom shell commands.
 
 **Execute arbitrary shell commands**
 
@@ -101,7 +101,7 @@ end
 
 **The \_file\_ and \_dir\_ locals**
 
-Some commands such as `show-method`, `show-doc`, `show-command`, `stat` and `cat` update the `\_file\_` and `\_dir\_` local variables after they run. These locals contain the full path to the file involved in the last command as well as the directory containing that file.
+Some commands such as `show-method`, `show-doc`, `show-command`, `stat` and `cat` update the `_file_` and `_dir_` local variables after they run. These locals contain the full path to the file involved in the last command as well as the directory containing that file.
 
 You can then use these special locals in conjunction with Pry commands to do such things as change directory into the directory containing the file, open the file in an editor, display the file using `cat`, and so on.
 
