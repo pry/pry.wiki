@@ -90,7 +90,7 @@ pry(main)>
 
 **Play files and methods as input**
 
-The `play` command enables you to replay code from files and methods as if they were entered directly in the Pry REPL. When `play` is passed the `-m` switch a valid method name must be given (in `ri` method syntax). Alternatively when the `-f` switch is used a valid file name must be provided. The optional `--lines A..B` option can be supplied which selects the line (or range of lines) to play from the given source. 
+The `play` command enables you to replay code from files and methods as if they were entered directly in the Pry REPL. When `play` is passed the `-m` switch a valid method name must be given (in `ri` method syntax), when the `-m` switch is combined with the `--open` switch then the entire method is replayed except for the final line, effectively leaving it 'open' for modification using `amend-line`. Alternatively when the `-f` switch is used a valid file name must be provided. The optional `--lines A..B` option can be supplied which selects the line (or range of lines) to play from the given source. 
 
 This command is quite powerful and there are many use-cases. Some include: 
 
@@ -136,7 +136,7 @@ pry(main)> hide
 => "_spec\.rb$,spec_helper\.rb$,ruby_lex\.rb$,autoload\.rb$"
 ```
 
-Note that we have just scratched the surface of what's possible with the `play` command - the combination of `play`, `amend-line` and `show-method` form a trilogy of commands that work together to support some very powerful possibilities.
+Note that we have just scratched the surface of what's possible with the `play` command - the combination of `play`, `amend-line` and `show-method` form a trilogy of commands that work together to support some very powerful possibilities. Other possibilities including: transplanting methods from one context to another, and re-opening methods (using `play -m meth --open`) for easy monkey-patching directly in Pry.
 
 **The inp and out cache**
 
