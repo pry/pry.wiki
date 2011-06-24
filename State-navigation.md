@@ -76,7 +76,7 @@ pry(Grit::Git::CommandFailed):3>
 
 **Jump to another context**
 
-Using the `jump-to` command in concert with the `nesting` command we can identify an earlier context to jump back to; all contexts between the current and the target and exited.
+Using the `jump-to` command in concert with the `nesting` command we can identify an earlier context to jump back to; all contexts between the current and the target are exited.
 
 Example:
 ```
@@ -94,5 +94,48 @@ Nesting status:
 --
 0. main (Pry top level)
 1. Grit
+pry(Grit):1>
 ```
+
+**Exit a context with a value**
+
+Sometimes it can be useful to exit a context with a user-provided value. This is especially useful when Pry invoked at runtime as the exit value of the Pry session can be used to determine program flow. 
+
+Note that using `exit` only goes back one nesting level, it doesn't exit Pry altogether. So `exit` is equivalent to `cd ..` except that it allows a value.
+
+Example:
+```
+pry(Grit):1> exit "hello world"
+=> "hello world"
+pry(main)> _
+=> "hello world"
+pry(main)> 
+```
+
+**Exit all nested contexts and return to the calling process**
+
+The `exit-all` command is normally used when Pry is invoked at runtime by a running program. Entering `exit-all` will break out of all nested contexts and return to the calling process, the program that invoked Pry will then continue its execution. Note that `exit-all` also accepts an optional value argument and will return with this value (as in the case of `exit`).
+
+Aliases: `!!@`
+
+Example:
+```
+pry(Pry::CommandProcessor):2> exit-all 5
+# Returns to calling process here with the value 5
+```
+
+**Exit the program completely**
+
+The `exit-program` command ends the current program, including the program that invoked the Pry session. This command is equivalent  to running the Ruby `exit` method which raises the `SystemExit` exception. 
+
+Aliases: `!!!`
+
+Example:
+```
+pry(Pry::CommandProcessor):2> !!!
+crow:pry john$
+```
+
+
+
 
