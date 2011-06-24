@@ -24,7 +24,7 @@ pry(main)>
 
 **Learning about your context with the ls command**
 
-The `ls` command is a very convenient and powerful tool to learn about an object. It is essentially a unified wrapper to a number of Ruby's introspection mechanisms, including (but not limited to) the following methods: `methods`, `instance_variables`, `constants`, `local_variables`, `instance_methods`, `class_variables` and all the various permutations thereof.
+The `ls` is essentially a unified wrapper to a number of Ruby's introspection mechanisms, including (but not limited to) the following methods: `methods`, `instance_variables`, `constants`, `local_variables`, `instance_methods`, `class_variables` and all the various permutations thereof.
 
 You can also be explicitly provide the context if you're interested in an object other than the current context, e.g `ls -m obj` will return the list of public methods defined on `obj`.
 
@@ -32,19 +32,13 @@ By default typing `ls` will return a list of just the local and instance variabl
 
 The options supported by `ls` include:
 
-The `-M` option selects public instance methods (if available).
-
-The `-m` option selects public methods.
-
-The `-c` option selects constants.
-
-The `-i` option select just instance variables.
-
-The `-l` option selects just local variables.
-
-The `-s` option modified the `-c` and `-m` and `-M` options to go up the superclass chain (excluding Object).
-
-The `--grep REGEX` prunes the list to items that match the regex.
+* The `-M` option selects public instance methods (if available).
+* The `-m` option selects public methods.
+* The `-c` option selects constants.
+* The `-i` option select just instance variables.
+* The `-l` option selects just local variables.
+* The `-s` option modified the `-c` and `-m` and `-M` options to go up the superclass chain (excluding Object).
+* The `--grep REGEX` prunes the list to items that match the regex.
 
 A few other options are available, see [ls --help](https://gist.github.com/c0fc686ef923c8b87715) for the full list.
 
