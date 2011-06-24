@@ -1,10 +1,19 @@
-Introductory Material:
+![Alt text](http://dl.dropbox.com/u/15761219/pry_horizontal_red.png)
+
+(C) John Mair (banisterfiend) 2011
+
+**Introductory Material:**
 
 * [Entering input](https://github.com/banister/pry/wiki/User-Input)
 * [Navigating around Pry](https://github.com/banister/pry/wiki/State-navigation)
 * [Accessing the system shell](https://github.com/banister/pry/wiki/Shell-Integration)
 
-Further documentation on Pry can be found here:
+**Screencasts**
+
+* [Introductory screencast on the basics](http://vimeo.com/23535249)
+* [Invoking Pry at runtime for basic REPL-oriented development](http://vimeo.com/23634437)
+
+**Further Resources**
 
 * [Customizing Pry](https://github.com/banister/pry/wiki/Customizing-pry)
 * [Blog post: Turning IRB on its head with Pry](http://banisterfiend.wordpress.com/2011/01/27/turning-irb-on-its-head-with-pry/)
