@@ -4,9 +4,9 @@
 
 **Introductory Material:**
 
-* [Entering input](https://github.com/banister/pry/wiki/User-Input)
-* [Navigating around Pry](https://github.com/banister/pry/wiki/State-navigation)
-* [Accessing the system shell](https://github.com/banister/pry/wiki/Shell-Integration)
+* [Entering input](https://github.com/pry/pry/wiki/User-Input)
+* [Navigating around Pry](https://github.com/pry/pry/wiki/State-navigation)
+* [Accessing the system shell](https://github.com/pry/pry/wiki/Shell-Integration)
 
 **Screencasts**
 
@@ -15,5 +15,5 @@
 
 **Further Resources**
 
-* [Customizing Pry](https://github.com/banister/pry/wiki/Customizing-pry)
+* [Customizing Pry](https://github.com/pry/pry/wiki/Customizing-pry)
 * [Blog post: Turning IRB on its head with Pry](http://banisterfiend.wordpress.com/2011/01/27/turning-irb-on-its-head-with-pry/)
