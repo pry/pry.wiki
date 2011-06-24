@@ -8,10 +8,10 @@ The `cd` command is used to move into a new object (or scope) inside a Pry sessi
 
 As in unix shells you use `cd ..` to go back to the previous scope and `cd /` to return to the top-level scope for the Pry session (usually `main` but does not have to be).
 
+Pry does not currently accept complex syntax like `cd @x/Const/@y` but support for this is coming soon.
+
 Example:
 ```
-pry(main)> self
-=> main
 pry(main)> self
 => main
 pry(main)> cd Pry
@@ -20,5 +20,47 @@ pry(Pry):1> self
 pry(Pry):1> cd ..
 => Pry
 pry(main)> 
+```
+
+**Learning about your context with the ls command**
+
+The `ls` command is a very convenient and powerful tool to learn about an object. It is essentially a unified wrapper to a number of Ruby's introspection mechanisms, including (but not limited to) the following methods: `methods`, `instance_variables`, `constants`, `local_variables`, `instance_methods`, `class_variables` and all the various permutations thereof.
+
+You can also be explicitly provide the context if you're interested in an object other than the current context, e.g `ls -m obj` will return the list of public methods defined on `obj`.
+
+By default typing `ls` will return a list of just the local and instance variables available in the current context.
+
+The options supported by `ls` include:
+
+The `-M` option selects public instance methods (if available).
+
+The `-m` option selects public methods.
+
+The `-c` option selects constants.
+
+The `-i` option select just instance variables.
+
+The `-l` option selects just local variables.
+
+The `-s` option modified the `-c` and `-m` and `-M` options to go up the superclass chain (excluding Object).
+
+The `--grep REGEX` prunes the list to items that match the regex.
+
+A few other options are available, see [ls --help](https://gist.github.com/c0fc686ef923c8b87715) for the full list.
+
+Note that the options can be combined and so `ls -Mi` will return the list of instance methods and instance variables for the current context.
+
+Example:
+```
+pry(main)> cd Grit
+pry(Grit):1> ls -c --grep R
+[:GitRuby, :InvalidGitRepositoryError, :Ref, :Remote, :Repo, :VERSION]
+pry(Grit):1> ls -M Repo --grep ^b
+[:bare, :batch, :blame, :blame_tree, :blob, :branches]
+pry(Grit):1> cd Repo
+pry(Grit::Repo):2> ls -c
+[:BATCH_PARSERS, :DAEMON_EXPORT_FILE]
+pry(Grit::Repo):2> ls -m
+[:allocate, :init, :init_bare, :init_bare_or_open, :new, :superclass, :yaml_tag_subclasses?]
 ```
 
