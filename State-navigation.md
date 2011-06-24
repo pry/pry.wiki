@@ -24,7 +24,7 @@ pry(main)>
 
 **Learning about your context with the ls command**
 
-The `ls` is essentially a unified wrapper to a number of Ruby's introspection mechanisms, including (but not limited to) the following methods: `methods`, `instance_variables`, `constants`, `local_variables`, `instance_methods`, `class_variables` and all the various permutations thereof.
+The `ls` command is essentially a unified wrapper to a number of Ruby's introspection mechanisms, including (but not limited to) the following methods: `methods`, `instance_variables`, `constants`, `local_variables`, `instance_methods`, `class_variables` and all the various permutations thereof.
 
 You can also be explicitly provide the context if you're interested in an object other than the current context, e.g `ls -m obj` will return the list of public methods defined on `obj`.
 
@@ -56,5 +56,43 @@ pry(Grit::Repo):2> ls -c
 [:BATCH_PARSERS, :DAEMON_EXPORT_FILE]
 pry(Grit::Repo):2> ls -m
 [:allocate, :init, :init_bare, :init_bare_or_open, :new, :superclass, :yaml_tag_subclasses?]
+```
+
+**Seeing the nested contexts**
+
+The `nesting` command displays the currently open contexts and their nesting level. 
+
+Example:
+```
+pry(Grit::Git::CommandFailed):3> nesting
+Nesting status:
+--
+0. main (Pry top level)
+1. Grit
+2. Grit::Git
+3. Grit::Git::CommandFailed
+pry(Grit::Git::CommandFailed):3> 
+```
+
+**Jump to another context**
+
+Using the `jump-to` command in concert with the `nesting` command we can identify an earlier context to jump back to; all contexts between the current and the target and exited.
+
+Example:
+```
+pry(Grit::Git::CommandFailed):3> nesting
+Nesting status:
+--
+0. main (Pry top level)
+1. Grit
+2. Grit::Git
+3. Grit::Git::CommandFailed
+pry(Grit::Git::CommandFailed):3> jump-to 1
+=> Grit::Git
+pry(Grit):1> nesting
+Nesting status:
+--
+0. main (Pry top level)
+1. Grit
 ```
 
