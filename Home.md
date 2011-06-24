@@ -1,3 +1,9 @@
+Introductory Material:
+
+* [Entering input](https://github.com/banister/pry/wiki/User-Input)
+* [Navigating around Pry](https://github.com/banister/pry/wiki/State-navigation)
+* [Accessing the system shell](https://github.com/banister/pry/wiki/Shell-Integration)
+
 Further documentation on Pry can be found here:
 
 * [Customizing Pry](https://github.com/banister/pry/wiki/Customizing-pry)
