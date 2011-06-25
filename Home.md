@@ -8,6 +8,12 @@
 * [Navigating around Pry](https://github.com/pry/pry/wiki/State-navigation)
 * [Accessing the system shell](https://github.com/pry/pry/wiki/Shell-Integration)
 * [Viewing method source and documentation](https://github.com/pry/pry/wiki/Source-and-documentation-browsing)
+* [The .pryrc file]()
+* [Plugins]()
+* [Customization and configuration]()
+* [The command system]()
+* [Runtime invocation]()
+* [Managing your history]()
 
 **Screencasts**
 
