@@ -91,7 +91,7 @@ pry(main)>
 
 **View basic method information**
 
-The `stat` command displays basic information about a method, including: its arity, its owner, its signature (if possible), and itss type (i.e whether its bound or unbound).
+The `stat` command displays basic information about a method, including: its arity, its owner, its signature (if possible), and its type (i.e whether it's bound or unbound).
 
 Example:
 ```
