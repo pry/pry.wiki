@@ -1,5 +1,7 @@
 # User Input
 
+**Overview**
+
 Unlike some REPLs, where a single mistake can force you to reenter the whole expression, or worse still - get stuck in an endless read loop - Pry has a number of features designed to make entering input a less frustrating experience.
 
 **Clear the input buffer**
