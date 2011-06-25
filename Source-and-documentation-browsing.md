@@ -117,6 +117,29 @@ Method Signature: r(target=?, eval_string=?)
 pry(main)> 
 ```
 
+**Access ri documentation**
+
+The standard `ri` shell command can be accessed from within a Pry session using exactly the same syntax it has on the command line.
+
+Example:
+```
+pry(main)> ri Fixnum#+
+Fixnum#+
+
+(from ruby site)
+------------------------------------------------------------------------------
+  fix + numeric  ->  numeric_result
+
+------------------------------------------------------------------------------
+
+Performs addition: the class of the resulting object depends on the class of
+numeric and on the magnitude of the result.
+
+
+pry(main)> 
+```
+
+
 **View the source code for Pry commands**
 
 In keeping with Pry's mantra ('get to the code') even command source is easily accessible. 
@@ -154,9 +177,5 @@ command "gem-list", "List/search installed gems. (Optional parameter: a regexp t
 end
 pry(main)> 
 ```
-
-
-
-
 
 
