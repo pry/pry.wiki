@@ -140,7 +140,7 @@ pry(main)> hide
 => "_spec\.rb$,spec_helper\.rb$,ruby_lex\.rb$,autoload\.rb$"
 ```
 
-Note that we have just scratched the surface of what's possible with the `play` command - the combination of `play`, `amend-line` and `show-method` form a trilogy of commands that work together to support some very powerful possibilities. Other possibilities including: transplanting methods from one context to another, and re-opening methods (using `play -m meth --open`) for easy monkey-patching directly in Pry.
+Note that we have just scratched the surface of what's possible with the `play` command - the combination of `play`, `amend-line` and `show-input` form a trilogy of commands that work together to support some very powerful possibilities. Other possibilities including: transplanting methods from one context to another, and re-opening methods (using `play -m meth --open`) for easy monkey-patching directly in Pry.
 
 **The inp and out cache**
 
