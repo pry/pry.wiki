@@ -1,5 +1,7 @@
 # Source and documentation browsing
 
+**Overview**
+
 One of Pry's killer features is its ability to display source code and documentation for methods. Pry does this without relying on any external utilities, it simply extracts what it needs at run-time from the source file.
 
 **Viewing a method's source code with show-method**
