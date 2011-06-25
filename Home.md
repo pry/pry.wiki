@@ -9,6 +9,7 @@
 * [Accessing the system shell](https://github.com/pry/pry/wiki/Shell-Integration)
 * [Viewing method source and documentation](https://github.com/pry/pry/wiki/Source-and-documentation-browsing)
 * [The .pryrc file]()
+* [The live help system]()
 * [Plugins]()
 * [Customization and configuration]()
 * [The command system]()
