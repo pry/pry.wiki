@@ -50,6 +50,8 @@ To retrieve a method's documentation use the `show-doc` command. `show-doc` acce
 
 `show-doc` has a basic understanding of both the `rdoc` and `YARD` documentation formats and will attempt to render the documentation properly and with syntax highlighting. Note that in Ruby 1.9.2+ the method signature is also displayed.
 
+Aliases: `?`
+
 Example: rdoc
 ```
 pry(main)> show-doc Set#add
