@@ -12,6 +12,38 @@ The `ri` method syntax is also supported. This enables you to specify both a con
 
 Note that the context and method are resolved dynamically (with respect to the current context) and so constructions such as `MyClass.new.my_method` are valid.
 
+Example:
+```
+pry(main)> cd Pry
+pry(Pry):1> show-method rep
+
+From: /Users/john/ruby/projects/pry/lib/pry/pry_instance.rb @ line 191:
+Number of lines: 6
+
+def rep(target=TOPLEVEL_BINDING)
+  target = Pry.binding_for(target)
+  result = re(target)
+
+  show_result(result) if should_print?
+end
+pry(Pry):1> 
+```
+
+Example: with `ri` syntax
+```
+pry(main)> show-method Grit::Blob#data
+
+From: /Users/john/.rvm/gems/ruby-1.9.2-p180/gems/grit-2.4.1/lib/grit/blob.rb @ line 42:
+Number of lines: 3
+
+def data
+  @data ||= @repo.git.cat_file({:p => true}, id)
+end
+pry(main)> 
+```
+
+
+
 
 
 
