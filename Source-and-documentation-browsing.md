@@ -12,6 +12,8 @@ The `ri` method syntax is also supported. This enables you to specify both a con
 
 Note that the context and method are resolved dynamically (with respect to the current context) and so constructions such as `MyClass.new.my_method` are valid.
 
+Aliases: `$`
+
 Example:
 ```
 pry(main)> cd Pry
@@ -42,7 +44,48 @@ end
 pry(main)> 
 ```
 
+**Viewing a method's documentation**
 
+To retrieve a method's documentation use the `show-doc` command. `show-doc` accepts the same options as the `show-method` command and, like `show-method` extracts what it needs at run-time. 
+
+`show-doc` has a basic understanding of both the `rdoc` and `YARD` documentation formats and will attempt to render the documentation properly and with syntax highlighting. Note that in Ruby 1.9.2+ the method signature is also displayed.
+
+Example: rdoc
+```
+pry(main)> show-doc Set#add
+
+From: /Users/john/.rvm/rubies/ruby-1.9.2-p180/lib/ruby/1.9.1/set.rb @ line 228:
+Number of lines: 2
+
+signature: add(o)
+
+Adds the given object to the set and returns self.  Use merge to
+add many elements at once.
+pry(main)> 
+```
+
+Example: YARD
+```
+pry(main)> show-doc Pry#r
+
+From: /Users/john/ruby/projects/pry/lib/pry/pry_instance.rb @ line 249:
+Number of lines: 10
+
+signature: r(target=?, eval_string=?)
+
+Perform a read.
+If no parameter is given, default to top-level (main).
+This is a multi-line read; so the read continues until a valid
+Ruby expression is received.
+Pry commands are also accepted here and operate on the target.
+param [Object, Binding] target The receiver of the read.
+param [String] eval_string Optionally Prime eval_string with a start value.
+return [String] The Ruby expression.
+example
+  Pry.new.r(Object.new)
+pry(main)> 
+
+```
 
 
 
