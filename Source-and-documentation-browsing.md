@@ -35,15 +35,16 @@ pry(Pry):1>
 
 Example: with `ri` syntax
 ```
-pry(main)> show-method Grit::Blob#data
+pry(main)> show-method Grit::Blob#data -l
 
 From: /Users/john/.rvm/gems/ruby-1.9.2-p180/gems/grit-2.4.1/lib/grit/blob.rb @ line 42:
 Number of lines: 3
 
-def data
-  @data ||= @repo.git.cat_file({:p => true}, id)
-end
+42: def data
+43:   @data ||= @repo.git.cat_file({:p => true}, id)
+44: end
 pry(main)> 
+
 ```
 
 **Viewing a method's documentation**
