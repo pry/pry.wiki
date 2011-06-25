@@ -26,8 +26,6 @@ pry(main)>
 
 The `ls` command is essentially a unified wrapper to a number of Ruby's introspection mechanisms, including (but not limited to) the following methods: `methods`, `instance_variables`, `constants`, `local_variables`, `instance_methods`, `class_variables` and all the various permutations thereof.
 
-You can also explicitly provide the context if you're interested in an object other than the current context, e.g `ls -m obj` will return the list of public methods defined on `obj`.
-
 By default typing `ls` will return a list of just the local and instance variables available in the current context.
 
 The options supported by `ls` include:
@@ -43,6 +41,8 @@ The options supported by `ls` include:
 A few other options are available, see [ls --help](https://gist.github.com/c0fc686ef923c8b87715) for the full list.
 
 Note that the options can be combined and so `ls -Mi` will return the list of instance methods and instance variables for the current context.
+
+You can also explicitly provide the context if you're interested in an object other than the current context, e.g `ls -m obj` will return the list of public methods defined on `obj`.
 
 Example:
 ```
