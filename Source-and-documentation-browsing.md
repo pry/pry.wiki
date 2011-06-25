@@ -12,6 +12,8 @@ The `ri` method syntax is also supported. This enables you to specify both a con
 
 Note that the context and method are resolved dynamically (with respect to the current context) and so constructions such as `MyClass.new.my_method` are valid.
 
+Use the the `-l` option to include line numbers.
+
 Aliases: `$`
 
 Example:
@@ -103,6 +105,44 @@ Owner: Pry
 Type: Unbound
 Arity: -1
 Method Signature: r(target=?, eval_string=?)
+pry(main)> 
+```
+
+**View the source code for Pry commands**
+
+In keeping with Pry's mantra ('get to the code') even command source is easily accessible. 
+
+Simply use `show-command command_name`. 
+
+Use the the `-l` option to include line numbers.
+
+Example:
+```
+pry(main)> show-command gem-list
+
+From: /Users/john/.rvm/gems/ruby-1.9.2-p180/gems/pry-0.9.2/lib/pry/default_commands/gems.rb @ line 27:
+Number of lines: 20
+
+command "gem-list", "List/search installed gems. (Optional parameter: a regexp to limit the search)" do |pattern|
+  pattern = Regexp.new pattern.to_s, Regexp::IGNORECASE
+  gems    = if Gem::Specification.respond_to?(:each)
+              Gem::Specification.select{|spec| spec.name =~ pattern }.group_by(&:name)
+            else
+              Gem.source_index.gems.values.group_by(&:name).select { |gemname, specs| gemname =~ pattern }
+            end
+
+  gems.each do |gem, specs|
+    specs.sort! do |a,b|
+      Gem::Version.new(b.version) <=> Gem::Version.new(a.version)
+    end
+
+    versions = specs.each_with_index.map do |spec, index|
+      index == 0 ? text.bright_green(spec.version.to_s) : text.green(spec.version.to_s)
+    end
+
+    output.puts "#{text.white gem} (#{versions.join ', '})"
+  end
+end
 pry(main)> 
 ```
 
