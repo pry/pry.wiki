@@ -12,7 +12,11 @@ The `ri` method syntax is also supported. This enables you to specify both a con
 
 Note that the context and method are resolved dynamically (with respect to the current context) and so constructions such as `MyClass.new.my_method` are valid.
 
-Use the the `-l` option to include line numbers.
+* Use the `-M` option to select instance methods.
+* Use the `-m` option to select class methods.
+* Use the `-c` switch to select context.
+* Use the `-l` option to include line numbers.
+* Use the `-b` option to include line numbers, but start numbering at 1 (useful when used with `play`).
 
 Aliases: `$`
 
