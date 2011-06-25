@@ -89,6 +89,23 @@ pry(main)>
 
 ```
 
+**View basic method information**
+
+The `stat` command displays basic information about a method, including: its arity, its owner, its signature (if possible), and itss type (i.e whether its bound or unbound).
+
+Example:
+```
+pry(main)> stat Pry#r
+Method Information:
+--
+Name: Pry#r
+Owner: Pry
+Type: Unbound
+Arity: -1
+Method Signature: r(target=?, eval_string=?)
+pry(main)> 
+```
+
 
 
 
