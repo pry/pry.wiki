@@ -93,7 +93,7 @@ end
 pry(main)> 
 ```
 
-**View source for Ruby Core (C code)**
+**View source for Ruby Core (MRI C code)**
 
 When the `pry-doc` plugin is installed (`gem install pry-doc`) the C source for Ruby core methods (MRI) become available. As with pure Ruby methods, the `show-method` command is used to display the code. 
 
@@ -122,3 +122,6 @@ rb_obj_extend(int argc, VALUE *argv, VALUE obj)
 }
 pry(main)> 
 ```
+**RBX**
+
+rbx
