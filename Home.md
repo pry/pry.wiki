@@ -7,7 +7,7 @@
 * [Entering input](https://github.com/pry/pry/wiki/User-Input)
 * [Navigating around Pry](https://github.com/pry/pry/wiki/State-navigation)
 * [Accessing the system shell](https://github.com/pry/pry/wiki/Shell-Integration)
-* [Viewing sourcecode](https://github.com/pry/pry/wiki/Source-browsing)
+* [Viewing source code](https://github.com/pry/pry/wiki/Source-browsing)
 * [Viewing documentation](https://github.com/pry/pry/wiki/Documentation-browsing)
 * [The .pryrc file]()
 * [The live help system]()
