@@ -2,7 +2,7 @@
 
 **Overview**
 
-One of Pry's killer features is its ability to display source code for methods. Pry does this without relying on any external utilities, it simply extracts what it needs at run-time from the source file. Source browsing is an invaluable tool when you are coming to grips with a new code base and it comes into its own when the library you are exploring has little or no documentation.
+One of Pry's killer features is its ability to display source code for methods. Pry does this without relying on any external utilities. Source browsing is an invaluable tool when you are coming to grips with a new code base and it comes into its own when the library you are exploring has little or no documentation.
 
 **Viewing a method's source code with show-method**
 
@@ -13,6 +13,8 @@ You can however force `show-method` to look up just class methods by passing the
 The `ri` method syntax is also supported. This enables you to specify both a context and a method. In `ri` syntax `C#m` specifies the instance method `m` on the class `C`. And `obj.m` selects the method (or class method) `m` on the object `obj`. 
 
 Note that the context and method are resolved dynamically (with respect to the current context) and so constructions such as `MyClass.new.my_method` are valid.
+
+Also note that methods defined inside Pry itself are also viewable using `show-method`.
 
 The following options are supported:
 
@@ -52,7 +54,23 @@ Number of lines: 3
 43:   @data ||= @repo.git.cat_file({:p => true}, id)
 44: end
 pry(main)> 
+```
 
+Example: methods defined inside Pry
+```
+pry(main)> def up_so_floating
+pry(main)*   puts "anyone lives in a pretty how town"
+pry(main)* end
+=> nil
+pry(main)> show-method up_so_floating
+
+From: (pry) @ line 5:
+Number of lines: 3
+
+def up_so_floating
+  puts "anyone lives in a pretty how town"
+end
+pry(main)> 
 ```
 
 **View the source code for Pry commands**
@@ -122,6 +140,31 @@ rb_obj_extend(int argc, VALUE *argv, VALUE obj)
 }
 pry(main)> 
 ```
-**RBX**
 
-rbx
+**View Rubinius core source code**
+
+Rubinius is a great platform for Rubyists as nearly everything is implemented in pure Ruby. Pry takes advantage of this and the `show-method` command can display Rubinius core method source almost as easily as the source for standard methods.
+
+Example:
+```
+pry(main)> show-method Enumerable#group_by
+
+From: /Users/john/.rvm/src/rbx-head/kernel/common/enumerable.rb @ line 493:
+Number of lines: 14
+
+def group_by
+  return to_enum :group_by unless block_given?
+  h = {}
+  i = 0
+  each do |o|
+    key = yield(o)
+    if h.key?(key)
+      h[key] << o
+    else
+      h[key] = [o]
+    end
+  end
+  h
+end
+pry(main)> 
+```
