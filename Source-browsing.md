@@ -97,7 +97,7 @@ pry(main)>
 
 When the `pry-doc` plugin is installed (`gem install pry-doc`) the C source for Ruby core methods (MRI) become available. As with pure Ruby methods, the `show-method` command is used to display the code. 
 
-Example: `show-doc`
+Example: `show-method`
 ```
 pry(main)> show-method Object#extend
 
