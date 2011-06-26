@@ -13,6 +13,7 @@
 * [The live help system]()
 * [Plugins]()
 * [Customization and configuration]()
+* [Editor integration]()
 * [The command system]()
 * [Runtime invocation]()
 * [Managing your history]()
