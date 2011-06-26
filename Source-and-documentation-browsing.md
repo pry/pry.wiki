@@ -178,4 +178,7 @@ end
 pry(main)> 
 ```
 
+**View source and documentation for Ruby Core (C code)**
+
+Discussion of `pry-doc` plugin
 
