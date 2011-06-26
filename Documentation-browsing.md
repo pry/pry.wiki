@@ -6,7 +6,7 @@ The ability to retrieve method documentation is very important when coming to gr
 
 **Viewing a method's documentation**
 
-To retrieve a method's documentation use the `show-doc` command. `show-doc` accepts the same options as the `show-method` command and, like `show-method` extracts what it needs at run-time. 
+To retrieve a method's documentation use the `show-doc` command. `show-doc` accepts the same options as the [`show-method`](https://github.com/pry/pry/wiki/Source-browsing) command and, like `show-method` extracts what it needs at run-time. 
 
 `show-doc` has a basic understanding of both the `rdoc` and `YARD` documentation formats and will attempt to render the documentation properly and with syntax highlighting. Note that in Ruby 1.9.2+ the method signature is also displayed.
 
