@@ -180,5 +180,61 @@ pry(main)>
 
 **View source and documentation for Ruby Core (C code)**
 
-Discussion of `pry-doc` plugin
+When the `pry-doc` plugin is installed (`gem install pry-doc`) the C source and documentation for Ruby core methods (MRI) become available. As with pure Ruby methods, the `show-method` and `show-doc` commands are used to access this information.
 
+Example: `show-doc`
+```
+pry(main)> show-method Object#extend
+
+From: eval.c in Ruby Core (C Method):
+Number of lines: 16
+
+static VALUE
+rb_obj_extend(int argc, VALUE *argv, VALUE obj)
+{
+    int i;
+
+    if (argc == 0) {
+    rb_raise(rb_eArgError, "wrong number of arguments (at least 1)");
+    }
+    for (i = 0; i < argc; i++)
+    Check_Type(argv[i], T_MODULE);
+    while (argc--) {
+    rb_funcall(argv[argc], rb_intern("extend_object"), 1, obj);
+    rb_funcall(argv[argc], rb_intern("extended"), 1, obj);
+    }
+    return obj;
+}
+pry(main)> 
+```
+
+Example: `show-doc`
+```
+pry(main)> show-doc Object#extend
+
+From: eval.c in Ruby Core (C Method):
+Number of lines: 19
+
+signature: extend(*)
+
+Adds to _obj_ the instance methods from each module given as a
+parameter.
+
+   module Mod
+     def hello
+       "Hello from Mod.\n"
+     end
+   end
+
+   class Klass
+     def hello
+       "Hello from Klass.\n"
+     end
+   end
+
+   k = Klass.new
+   k.hello         #=> "Hello from Klass.\n"
+   k.extend(Mod)   #=> #<Klass:0x401b3bc8>
+   k.hello         #=> "Hello from Mod.\n"
+pry(main)> 
+```
