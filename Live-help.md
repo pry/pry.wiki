@@ -72,8 +72,7 @@ documentation system organized around the `help` command.
 
 Typing `help` at the prompt will retrieve a list of all available
 commands. If you pass a parameter to `help` where that parameter is
-the name of a command you will restrict the output to the help for
-that just command.
+the name of a command you will restrict the output to the help for just that command.
 
 Note that `help` only returns a short description of each command,
 but this is sufficient in many cases. For more complex commands the
