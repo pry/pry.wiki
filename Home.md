@@ -12,7 +12,7 @@
 * [The .pryrc file]()
 * [The live help system](https://github.com/pry/pry/wiki/Live-help)
 * [Plugins]()
-* [Customization and configuration]()
+* [Customization and configuration](https://github.com/pry/pry/wiki/Customization-and-configuration)
 * [Editor integration]()
 * [The command system]()
 * [Runtime invocation]()

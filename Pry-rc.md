@@ -1,0 +1,61 @@
+# The .pryrc file
+
+**Overview**
+
+The `.pryrc` file is analogous to the `.irbrc` file for IRB.  You can use the `.pryrc` file to customize Pry.
+
+**Loading and suppression**
+
+The `.pryrc` file is the first file loaded after Pry is initialized but before a session starts. Notably, the `.pryrc` file is loaded *before* plugins and Readline history are loaded, giving you an opportunity to control these two features (this will be discussed in greater depth in the [customization section](https://github.com/pry/pry/wiki/Customization-and-configuration)).
+
+Suppression of `.pryrc` from loading:
+
+* Command line suppression of `.pryrc`:  Invoke the `pry` executable with the the `-f` switch.
+* Runtime invocation and suppression of `.pryrc`:  Ensure that you set `Pry.config.should_load_rc = false` before starting a session.
+
+Example: Command line invocation and .pryrc suppression
+```
+crow:~ john$ pry -f
+pry(main)>
+```
+
+Example: Runtime invocation and .pryrc suppression
+```
+Pry.config.should_load_rc = false
+binding.pry
+```
+
+Example: Changing the Readline history file
+```
+# From .pryrc
+Pry.config.history.file = "~/.irb_history"
+```
+
+**Customize Pry in your .pryrc**
+
+Nearly every aspect of Pry can be customized in the `.pryrc` file; we can change the prompt, add or delete commands, disable certain plugins, configure Readline history loading, turn off colors and paging, and so on.
+
+In the example below we `import` the Experimental command set, turn off paging and color, define a new command, turn off history saving, and change the prompt:
+
+Example:
+```
+Pry.commands.import Pry::ExtendedCommands::Experimental
+
+Pry.config.pager = false
+
+Pry.config.color = false
+
+Pry.commands.command "add", "Add a list of numbers together" do |*args|
+  output.puts "Result is: #{args.map(&:to_i).inject(&:+)}"
+end
+
+Pry.config.history.should_save = false
+
+Pry.config.prompt = [proc { "input> " },
+                                  proc { "     | " }]
+``
+
+
+
+
+
