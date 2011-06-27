@@ -3,10 +3,8 @@
 **Overview**
 
 One of the design goals of Pry was for it to be
-self-documenting. To that end Pry provides commands that yield
+self-documenting. To that end, Pry provides commands that yield
 documentation on nearly every aspect of Pry from within the REPL itself.
-documented in the YARD documentation format and this documentation is
-accessible within Pry itself using the `show-doc` command. 
 
 **Viewing a Pry method's documentation**
 
