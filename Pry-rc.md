@@ -52,8 +52,8 @@ end
 Pry.config.history.should_save = false
 
 Pry.config.prompt = [proc { "input> " },
-                                  proc { "     | " }]
-``
+                     proc { "     | " }]
+```
 
 
 
