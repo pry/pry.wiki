@@ -13,9 +13,10 @@
 * [The live help system](https://github.com/pry/pry/wiki/Live-help)
 
 N/A:
+
 * [Plugins](https://github.com/pry/pry/wiki/Plugins)
 * [Customization and configuration](https://github.com/pry/pry/wiki/Customization-and-configuration)
-* [Editor integration]()
+* [Editor integration](https://github.com/pry/pry/wiki/Editor-integration)
 * [The command system]()
 * [Runtime invocation]()
 * [Managing your history]()
