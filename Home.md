@@ -9,9 +9,11 @@
 * [Accessing the system shell](https://github.com/pry/pry/wiki/Shell-Integration)
 * [Viewing source code](https://github.com/pry/pry/wiki/Source-browsing)
 * [Viewing documentation](https://github.com/pry/pry/wiki/Documentation-browsing)
-* [The .pryrc file]()
+* [The .pryrc file](https://github.com/pry/pry/wiki/Pry-rc)
 * [The live help system](https://github.com/pry/pry/wiki/Live-help)
-* [Plugins]()
+
+N/A:
+* [Plugins](https://github.com/pry/pry/wiki/Plugins)
 * [Customization and configuration](https://github.com/pry/pry/wiki/Customization-and-configuration)
 * [Editor integration]()
 * [The command system]()
