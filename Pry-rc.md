@@ -25,12 +25,6 @@ Pry.config.should_load_rc = false
 binding.pry
 ```
 
-Example: Changing the Readline history file
-```
-# From .pryrc
-Pry.config.history.file = "~/.irb_history"
-```
-
 **Customize Pry in your .pryrc**
 
 Nearly every aspect of Pry can be customized in the `.pryrc` file; we can change the prompt, add or delete commands, disable certain plugins, configure Readline history loading, turn off colors and paging, and so on.
