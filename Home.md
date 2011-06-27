@@ -10,7 +10,7 @@
 * [Viewing source code](https://github.com/pry/pry/wiki/Source-browsing)
 * [Viewing documentation](https://github.com/pry/pry/wiki/Documentation-browsing)
 * [The .pryrc file]()
-* [The live help system]()
+* [The live help system](https://github.com/pry/pry/wiki/Live-help)
 * [Plugins]()
 * [Customization and configuration]()
 * [Editor integration]()
