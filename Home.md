@@ -18,8 +18,9 @@ N/A:
 * [Customization and configuration](https://github.com/pry/pry/wiki/Customization-and-configuration)
 * [Editor integration](https://github.com/pry/pry/wiki/Editor-integration)
 * [The command system]()
-* [Runtime invocation]()
+* [Runtime invocation](https://github.com/pry/pry/wiki/Runtime-invocation)
 * [Managing your history]()
+* [Using Pry with rails]()
 
 **Screencasts**
 
