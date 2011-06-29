@@ -22,7 +22,7 @@ invocation line) are displayed for the user.
 
 Note that we can put `binding.pry` _anywhere_ in our program at the
 point we want the session to start, and the `self` of the session will
-be the self at that point. 
+be the self at that point.
 
 Of course, we can also invoke Pry on _any_ `Binding` object, not just the current one
 returned by the `binding` method.
@@ -140,7 +140,7 @@ Pry session:
 ```
 pry(main)> help
 
-Command List: 
+Command List:
 --
 install           Install a disabled command.
 help              This menu.
@@ -161,13 +161,27 @@ number indicates how much context to show. Passing in the parameter
 "10" will display 10 lines before and 10 lines after the invocation
 line, for example.
 
+Example:
+```
+pry(#<Bacon::Context:0x101136508>)> whereami 5
 
+From: test/test_pry.rb @ line 95 in Bacon::Context#N/A:
 
-**edit-method**
+    90:       it 'should suppress output if input ends in a ";" and is an Exception object (single line)' do
+    91:         o = Object.new
+    92:         str_output = StringIO.new
+    93:
+    94:         pry_tester = Pry.new(:input => InputTester.new("Exception.new;"), :output => str_output)
+ => 95:         binding.pry
+    96:         pry_tester.rep(o)
+    97:         str_output.string.should == ""
+    98:       end
+    99:
+   100:       it 'should suppress output if input ends in a ";" (single line)' do
+pry(#<Bacon::Context:0x101136508>)>
+```
 
-
-
-**runtime use cases**
+**Runtime use cases**
 
 debugging
 hotpatching
