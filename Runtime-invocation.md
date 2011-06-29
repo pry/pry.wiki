@@ -21,7 +21,11 @@ Note that we can put `binding.pry` _anywhere_ in our program at the
 point we want the session to start, and the `self` of the session will
 be the self at that point.
 
-When the session ends the program continues with any modifications you made to it.
+Of course, we can also invoke Pry on _any_ `Binding` object, not just the current one
+returned by the `binding` method.
+
+When the session ends the program continues with any modifications you
+made to it.
 
 Example:
 
@@ -62,7 +66,18 @@ program resumes here.
 ```
 
 **Invoking on an object**
- sfsd
+
+A Pry session does not have to be invoked on a `Binding`; in fact we
+can start a Pry session on any Ruby object, including immediate
+values. The syntax for starting a session on an object is `obj.pry`.
+
+When we invoke `pry` on an object a fresh `Binding`
+for that session will be generated enabling us to get and set
+locals. Note that this `Binding` is just for convenience inside the
+session and has no affect on the locals available outside the
+session. If you want your changes to locals to persist outside the
+session then consider invoking `pry` on a `Binding` object instead.
+
 
 **Customizing your runtime session**
 
