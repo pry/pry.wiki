@@ -32,6 +32,7 @@ Nearly every aspect of Pry can be customized in the `.pryrc` file; we can change
 In the example below we `import` the Experimental command set, turn off paging and color, define a new command, turn off history saving, and change the prompt:
 
 Example:
+
 ```ruby
 Pry.commands.import Pry::ExtendedCommands::Experimental
 
