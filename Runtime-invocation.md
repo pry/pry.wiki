@@ -2,8 +2,6 @@
 
 **Overview**
 
-<a href="#foo">FOO</a>
-
 Pry can be invoked in the middle of a running program. It opens a Pry
 session at the point it's called and makes all program state at that
 point available.
@@ -185,11 +183,20 @@ pry(#<Bacon::Context:0x101136508>)>
 
 **Runtime use cases**
 
-<a name="foo"></a>
+There are a variety of use cases for runtime invocation of a Pry
+session, some include:
 
+Developer Console:
 
-debugging
-hotpatching
-interactive development
+Having Pry run in its own thread giving you interactive access to your
+application while it is running.
 
-link to screencast
+Debugging:
+
+Inserting a `binding.pry` at the point in your program you want to
+debug, making all state at that point available for interactive inspection (including locals).
+
+REPL-oriented development and hot-patching:
+
+Modifying the running program while it is running to provide new
+features.
