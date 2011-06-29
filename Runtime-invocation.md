@@ -2,6 +2,8 @@
 
 **Overview**
 
+<a href="#foo">FOO</a>
+
 Pry can be invoked in the middle of a running program. It opens a Pry
 session at the point it's called and makes all program state at that
 point available.
@@ -182,6 +184,9 @@ pry(#<Bacon::Context:0x101136508>)>
 ```
 
 **Runtime use cases**
+
+<a name="foo"></a>
+
 
 debugging
 hotpatching
