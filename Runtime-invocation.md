@@ -15,11 +15,14 @@ or for using it as a lightweight debugger.
 The standard (and recommended) way to invoke Pry at runtime is to use
 `binding.pry`. Starting Pry this way ensures that all local variables
 and other relevant state (such as [default definee and
-cref](http://yugui.jp/articles/846)) are inherited by the session.
+cref](http://yugui.jp/articles/846)) are inherited by the session. It
+also causes the `whereami` command to be invoked automatically - and
+so the surounding context of the session (a few lines either side of the
+invocation line) are displayed for the user.
 
 Note that we can put `binding.pry` _anywhere_ in our program at the
 point we want the session to start, and the `self` of the session will
-be the self at that point.
+be the self at that point. 
 
 Of course, we can also invoke Pry on _any_ `Binding` object, not just the current one
 returned by the `binding` method.
@@ -74,14 +77,91 @@ values. The syntax for starting a session on an object is `obj.pry`.
 When we invoke `pry` on an object a fresh `Binding`
 for that session will be generated enabling us to get and set
 locals. Note that this `Binding` is just for convenience inside the
-session and has no affect on the locals available outside the
+session and has no effect on the locals available outside the
 session. If you want your changes to locals to persist outside the
 session then consider invoking `pry` on a `Binding` object instead.
 
+Example:
+
+code:
+
+```ruby
+require 'pry'
+
+5.pry
+```
+
+Pry session:
+```
+pry(5)> self
+=> 5
+pry(5)> self + 10
+=> 15
+```
 
 **Customizing your runtime session**
 
+As discussed in the [Customization and
+configuration](https://github.com/pry/pry/wiki/Customization-and-configuration)
+section, Pry can be customized to suit your needs.  Some common
+customizations for runtime invocation include turning off `.pryrc`
+loading,  and turning off history before invoking `binding.pry`
+
+Example:
+
+```ruby
+Pry.should_load_rc = false
+Pry.history.should_save = false
+Pry.history.should_load = false
+
+binding.pry
+```
+
+We can also perform deeper customizations, such as using a different
+command set, or changing the prompt. To perform these customizations we
+need to invoke Pry slightly differently so that we can pass these
+parameters in:
+
+Example:
+
+code:
+
+```ruby
+command_set = Pry::CommandSet.new do
+  command "greet" do |name|
+    output.puts "hello #{name}"
+  end
+end
+
+Pry.start binding, :commands => command_set
+```
+
+Pry session:
+```
+pry(main)> help
+
+Command List: 
+--
+install           Install a disabled command.
+help              This menu.
+greet             No description.
+pry(main)> greet John
+hello John
+```
+
 **whereami command**
+
+When a runtime session is invoked on a `Binding` the `whereami`
+command is automatically executed (as discussed above). However, the command
+can also be invoked explicitly by typing `whereami` in the
+REPL.
+
+You can also pass a single numeric parameter to `whereami`, this
+number indicates how much context to show. Passing in the parameter
+"10" will display 10 lines before and 10 lines after the invocation
+line, for example.
+
+
 
 **edit-method**
 
