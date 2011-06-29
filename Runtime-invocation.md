@@ -2,10 +2,9 @@
 
 **Overview**
 
-Pry can be invoked in the middle of a running program. It opens a Pry
+Pry can be invoked in the middle of a running program. When invoked this way it opens a Pry
 session at the point it's called and makes all program state at that
 point available.
-
 
 The runtime invocation features of Pry make it perfect for implementing a developer console for your application
 or for using it as a lightweight debugger.
