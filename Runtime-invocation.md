@@ -11,12 +11,7 @@
 
 ### Overview
 
-Pry can be invoked in the middle of a running program. When invoked this way it opens a Pry
-session at the point it's called and makes all program state at that
-point available.
-
-The runtime invocation features of Pry make it perfect for implementing a developer console for your application
-or for using it as a lightweight debugger.
+Aside from using Pry as an IRB-alternative it also has the ability to function as a developer console and lightweight debugger. To use Pry in this capacity it must be invoked at runtime in the middle of a running program. This is (as you will see) very easy to do and enables all sorts of interesting possibilities.
 
 <a name="Invoke_on_binding">
 ### Invoking on a binding
