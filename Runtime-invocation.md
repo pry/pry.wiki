@@ -1,10 +1,12 @@
 # Runtime invocation
 
-<a href="#Invoke_on_binding">Invoking on a binding</a>
-<a href="#Invoke_on_object">Invoking on an object</a>
-<a href="#Customize_session">Customizing your runtime session</a>
-<a href="#Whereami">The `whereami` command</a>
-<a href="#Runtime_cases">Invoking on a binding</a>
+Quick Menu:
+
+* <a href="#Invoke_on_binding">Invoking on a binding</a>
+* <a href="#Invoke_on_object">Invoking on an object</a>
+* <a href="#Customize_session">Customizing your runtime session</a>
+* <a href="#Whereami">The `whereami` command</a>
+* <a href="#Runtime_cases">Runtime use cases</a>
 
 ### Overview
 
@@ -15,8 +17,8 @@ point available.
 The runtime invocation features of Pry make it perfect for implementing a developer console for your application
 or for using it as a lightweight debugger.
 
-### Invoking on a binding
 <a name="Invoke_on_binding">
+### Invoking on a binding
 
 The standard (and recommended) way to invoke Pry at runtime is to use
 `binding.pry`. Starting Pry this way ensures that all local variables
@@ -74,8 +76,8 @@ pry(main)> exit
 program resumes here.
 ```
 
-### Invoking on an object
 <a name="Invoke_on_object">
+### Invoking on an object
 
 A Pry session does not have to be invoked on a `Binding`; in fact we
 can start a Pry session on any Ruby object, including immediate
@@ -106,8 +108,8 @@ pry(5)> self + 10
 => 15
 ```
 
-### Customizing your runtime session
 <a name="Customize_session">
+### Customizing your runtime session
 
 As discussed in the [Customization and
 configuration](https://github.com/pry/pry/wiki/Customization-and-configuration)
@@ -157,8 +159,8 @@ pry(main)> greet John
 hello John
 ```
 
-### whereami command
 <a name="Whereami">
+### whereami command
 
 When a runtime session is invoked on a `Binding` the `whereami`
 command is automatically executed (as discussed above). However, the command
@@ -190,8 +192,8 @@ From: test/test_pry.rb @ line 95 in Bacon::Context#N/A:
 pry(#<Bacon::Context:0x101136508>)>
 ```
 
-### Runtime use cases
 <a name="Runtime_cases">
+### Runtime use cases
 
 There are a variety of use cases for runtime invocation of a Pry
 session, some include:
