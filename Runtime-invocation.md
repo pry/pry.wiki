@@ -1,6 +1,7 @@
 # Runtime invocation
 
-Quick Menu:
+<a name="Back_to_top">
+### Quick Menu:
 
 * <a href="#Invoke_on_binding">Invoking on a binding</a>
 * <a href="#Invoke_on_object">Invoking on an object</a>
@@ -76,6 +77,8 @@ pry(main)> exit
 program resumes here.
 ```
 
+<a href="#Back_to_top">Back to top</a>
+
 <a name="Invoke_on_object">
 ### Invoking on an object
 
@@ -107,6 +110,8 @@ pry(5)> self
 pry(5)> self + 10
 => 15
 ```
+
+<a href="#Back_to_top">Back to top</a>
 
 <a name="Customize_session">
 ### Customizing your runtime session
@@ -159,6 +164,8 @@ pry(main)> greet John
 hello John
 ```
 
+<a href="#Back_to_top">Back to top</a>
+
 <a name="Whereami">
 ### whereami command
 
@@ -192,6 +199,8 @@ From: test/test_pry.rb @ line 95 in Bacon::Context#N/A:
 pry(#<Bacon::Context:0x101136508>)>
 ```
 
+<a href="#Back_to_top">Back to top</a>
+
 <a name="Runtime_cases">
 ### Runtime use cases
 
@@ -212,3 +221,5 @@ debug, making all state at that point available for interactive inspection (incl
 
 Modifying the running program while it is running to provide new
 features.
+
+<a href="#Back_to_top">Back to top</a>
