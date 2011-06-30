@@ -2,7 +2,7 @@
 
 (C) John Mair (banisterfiend) 2011
 
-**Introductory Material:**
+**Guides:**
 
 * [Entering input](https://github.com/pry/pry/wiki/User-Input)
 * [Navigating around Pry](https://github.com/pry/pry/wiki/State-navigation)
@@ -10,6 +10,7 @@
 * [Viewing source code](https://github.com/pry/pry/wiki/Source-browsing)
 * [Viewing documentation](https://github.com/pry/pry/wiki/Documentation-browsing)
 * [The .pryrc file](https://github.com/pry/pry/wiki/Pry-rc)
+* [Runtime invocation](https://github.com/pry/pry/wiki/Runtime-invocation)
 * [The live help system](https://github.com/pry/pry/wiki/Live-help)
 
 N/A:
@@ -18,7 +19,6 @@ N/A:
 * [Customization and configuration](https://github.com/pry/pry/wiki/Customization-and-configuration)
 * [Editor integration](https://github.com/pry/pry/wiki/Editor-integration)
 * [The command system]()
-* [Runtime invocation](https://github.com/pry/pry/wiki/Runtime-invocation)
 * [Managing your history]()
 * [Using Pry with rails]()
 
