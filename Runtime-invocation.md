@@ -1,6 +1,6 @@
 # Runtime invocation
 
-**Overview**
+### Overview
 
 Pry can be invoked in the middle of a running program. When invoked this way it opens a Pry
 session at the point it's called and makes all program state at that
@@ -9,7 +9,7 @@ point available.
 The runtime invocation features of Pry make it perfect for implementing a developer console for your application
 or for using it as a lightweight debugger.
 
-**Invoking on a binding**
+### Invoking on a binding**
 
 The standard (and recommended) way to invoke Pry at runtime is to use
 `binding.pry`. Starting Pry this way ensures that all local variables
@@ -67,7 +67,7 @@ pry(main)> exit
 program resumes here.
 ```
 
-**Invoking on an object**
+### Invoking on an object
 
 A Pry session does not have to be invoked on a `Binding`; in fact we
 can start a Pry session on any Ruby object, including immediate
@@ -98,7 +98,7 @@ pry(5)> self + 10
 => 15
 ```
 
-**Customizing your runtime session**
+### Customizing your runtime session
 
 As discussed in the [Customization and
 configuration](https://github.com/pry/pry/wiki/Customization-and-configuration)
@@ -148,7 +148,7 @@ pry(main)> greet John
 hello John
 ```
 
-**whereami command**
+### whereami command
 
 When a runtime session is invoked on a `Binding` the `whereami`
 command is automatically executed (as discussed above). However, the command
@@ -180,22 +180,22 @@ From: test/test_pry.rb @ line 95 in Bacon::Context#N/A:
 pry(#<Bacon::Context:0x101136508>)>
 ```
 
-**Runtime use cases**
+### Runtime use cases
 
 There are a variety of use cases for runtime invocation of a Pry
 session, some include:
 
-Developer Console:
+**Developer Console:**
 
 Having Pry run in its own thread giving you interactive access to your
 application while it is running.
 
-Debugging:
+**Debugging:**
 
 Inserting a `binding.pry` at the point in your program you want to
 debug, making all state at that point available for interactive inspection (including locals).
 
-REPL-oriented development and hot-patching:
+**REPL-oriented development and hot-patching:**
 
 Modifying the running program while it is running to provide new
 features.
