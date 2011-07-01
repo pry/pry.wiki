@@ -1,10 +1,19 @@
 # Shell Integration
 
-**Overview**
+<a name="Back_to_top">
+### Quick Menu:
+
+* <a href="#Execute_shell_commands">Execute arbitrary shell commands</a>
+* <a href="#Shell_mode">Shell mode</a>
+* <a href="#Cat">The `cat` command</a>
+* <a href="#File_dir_locals">The _file_ and _dir_ locals</a>
+
+### Overview
 
 It can be convenient sometimes to access a system shell from within a REPL session. Pry allows arbitrary shell commands to be executed inside the REPL as well as providing a few custom shell commands of its own.
 
-**Execute arbitrary shell commands**
+<a name="Execute_shell_commands">
+### Execute arbitrary shell commands
 
 In Pry a line of input that begins with a '.' will be forwarded to the command shell. This enables us to navigate the file system, spawn editors, and run git and rake directly from within Pry.
 
@@ -44,7 +53,10 @@ VirtualBox VMs
 pry(main)> 
 ```
 
-**Shell mode**
+<a href="#Back_to_top">Back to the top</a>
+
+<a name="Shell_mode">
+### Shell mode
 
 As a further convenience Pry features a `shell-mode` command to incorporate the present working directory into the Pry prompt and bring in (limited at this stage, sorry) file name completion. `shell-mode` makes it easier to make effective use of shell commands. Entering `shell-mode` a second time returns you to the ordinary Pry prompt.
 
@@ -59,7 +71,10 @@ pry main:/Users/john $ shell-mode
 pry(main)>
 ```
 
-**The cat command**
+<a href="#Back_to_top">Back to the top</a>
+
+<a name="Cat">
+### The cat command**
 
 The standard system `cat` command is accessible via `.cat` (note the preceding '.' indicating a shell command) however Pry also features its own `cat` command invoked simply by `cat` (no `.` prefix). 
 
@@ -101,7 +116,10 @@ rescue Racc::ParseError, SyntaxError
 end
 ```
 
-**The \_file\_ and \_dir\_ locals**
+<a href="#Back_to_top">Back to the top</a>
+
+<a name="File_dir_locals">
+### The \_file\_ and \_dir\_ locals**
 
 Some commands such as `show-method`, `show-doc`, `show-command`, `stat` and `cat` update the `_file_` and `_dir_` local variables after they run. These locals contain the full path to the file involved in the last command as well as the directory containing that file.
 
@@ -127,4 +145,4 @@ pry main:/ $ .cd #{_dir_}
 pry main:/Users/john/ruby/projects/pry/lib/pry $ 
 ```
 
-
+<a href="#Back_to_top">Back to the top</a>
