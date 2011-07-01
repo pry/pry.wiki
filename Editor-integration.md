@@ -4,8 +4,10 @@
 ### Quick Menu:
 
 * <a href="#Shell_editor">Invoking an editor through the shell</a>
-* <a href="#Pry_config_docs">Learning about Pry's configuration options</a>
-* <a href="#Pry_command_docs">The `help` command (Pry command documentation)</a>
+* <a href="#Set_editor">Setting the default editor</a>
+* <a href="#Edit_command">Using the `edit` command</a>
+* <a href="#Edit_method">Editing a method</a>
+
 
 [Back to Main Menu](https://github.com/pry/pry/wiki)
 
@@ -22,7 +24,7 @@ This is the simplest way to start an editor from Pry. As stated in the
 [shell integration
 section](https://github.com/pry/pry/wiki/Shell-Integration) any input
 prefixed by a `.` is sent to the shell; so one way to open an editor
-in Pry is just to enter the name of the editor prefixed by a `.`.
+in Pry is just to enter the name of the editor prefixed by a `.`
 
 Example:
 ```
@@ -31,34 +33,86 @@ pry(main)> .vim test_file.rb
 
 Example: Interpolate file name
 ```
-pry(main)> stat Grit.log
-Method Information:
---
-Name: Grit.log
-Owner: #<Class:Grit>
-Type: Bound
-Arity: 1
-Method Signature: log(str)
+pry(main)> _file_
+=> "/Users/john/.rvm/gems/ruby-1.9.2-p180/gems/grit-2.4.1/lib/grit/blob.rb"
 pry(main)> .emacsclient #{_file_}
 ```
 
 <a href="#Back_to_top">Back to top</a>
 
-** Setting the default editor**
+<a name="Set_editor">
+### Setting the default editor
 
 As an alternative to invoking an editor through the shell you can also
-set a default editor for Pry. The `Pry.config.editor` variable
+set a default editor for Pry.
 
+The `Pry.config.editor` variable defaults to `$EDITOR` (or `nano` if
+`$EDITOR` is not defined). If you set it to a `String` then that string is used as the shell
+command to invoke the editor. If you set it to a callable (e.g a `Proc`) then file and line are passed in as parameters and the
+return value of that callable invocation is used as the exact shell command to invoke the editor.
 
+The value of `Pry.config.editor` is then used by commands such as
+`edit` and `edit-method`.
 
+Note that it maybe be convenient to set your desired editor in the `.pryrc` file or else
+in the `$EDITOR` environment variable.
 
-**Opening an editor**
+Example: Setting a String
 
-Using [shell
-integration](https://github.com/pry/pry/wiki/Shell-Integration) any
-editor can easily be opened from a REPL session; simply
+```ruby
+Pry.config.editor = "emacsclient"
+```
 
-**
+Example: Setting a proc
 
+```ruby
+Pry.config.editor = proc { |file, line| "emacsclient #{file} +#{line}"
+```
 
+<a href="#Back_to_top">Back to top</a>
 
+<a name="Edit_command">
+### Using the `edit` command
+
+The `edit` command is used to invoke your default editor. This command
+has some advantages over using shell integration as it supports
+options to eval the file contents immediately after the editor exits as
+well as wrapping the editor in a standard interface.
+
+The `edit` command accepts the file name as parameter as well the following
+options:
+
+* Use the `-r` switch to reload file contents (`eval` it) after editor
+  exits.
+* Use the `-p` switch to reload file contents (using `play`) after
+  editor exits.
+* Use the `-l` switch to jump to the specified line number.
+* Use the `-h` switch to display help.
+
+Example:
+```
+pry(main) edit hello.rb -r -l 10
+```
+
+<a href="#Back_to_top">Back to top</a>
+
+<a name="Edit_method">
+### Editing a method
+
+You can use `edit-method Class#method` or `edit-method my_method` (if
+the method is in scope) to open a method for editing directly in the
+default editor. Pry will attempt to jump to the line in the file where
+the method is defined.
+
+`edit-method` accepts the following options:
+
+* Use the `-n` switch to prevent reloading (using `load`) of the file's
+  contents after editing.
+* Use `--no-jump` to not fast forward editor to first line of method.
+
+Example:
+```
+pry(main)> edit-method -n Grit::Git#apply_patch
+```
+
+<a href="#Back_to_top">Back to top</a>

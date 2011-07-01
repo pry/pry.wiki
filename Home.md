@@ -12,12 +12,12 @@
 * [The .pryrc file](https://github.com/pry/pry/wiki/Pry-rc)
 * [Runtime invocation](https://github.com/pry/pry/wiki/Runtime-invocation)
 * [The live help system](https://github.com/pry/pry/wiki/Live-help)
+* [Editor integration](https://github.com/pry/pry/wiki/Editor-integration)
 
 N/A:
 
 * [Plugins](https://github.com/pry/pry/wiki/Plugins)
 * [Customization and configuration](https://github.com/pry/pry/wiki/Customization-and-configuration)
-* [Editor integration](https://github.com/pry/pry/wiki/Editor-integration)
 * [The command system]()
 * [Managing your history]()
 * [Using Pry with rails]()
