@@ -6,7 +6,7 @@
 * <a href="#Execute_shell_commands">Execute arbitrary shell commands</a>
 * <a href="#Shell_mode">Shell mode</a>
 * <a href="#Cat">The `cat` command</a>
-* <a href="#File_dir_locals">The _file_ and _dir_ locals</a>
+* <a href="#File_dir_locals">The \_file\_ and \_dir\_ locals</a>
 
 ### Overview
 
@@ -74,7 +74,7 @@ pry(main)>
 <a href="#Back_to_top">Back to the top</a>
 
 <a name="Cat">
-### The cat command**
+### The cat command
 
 The standard system `cat` command is accessible via `.cat` (note the preceding '.' indicating a shell command) however Pry also features its own `cat` command invoked simply by `cat` (no `.` prefix). 
 
