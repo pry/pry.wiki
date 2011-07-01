@@ -8,6 +8,8 @@
 * <a href="#Cat">The `cat` command</a>
 * <a href="#File_dir_locals">The \_file\_ and \_dir\_ locals</a>
 
+[Back to Main Menu](https://github.com/pry/pry/wiki)
+
 ### Overview
 
 It can be convenient sometimes to access a system shell from within a REPL session. Pry allows arbitrary shell commands to be executed inside the REPL as well as providing a few custom shell commands of its own.
@@ -36,7 +38,7 @@ Date:   Tue Jun 21 03:17:04 2011 +1200
  CHANGELOG          |    5 +++++
  lib/pry/version.rb |    2 +-
  2 files changed, 6 insertions(+), 1 deletions(-)
-pry(main)> 
+pry(main)>
 ```
 
 Ruby code can also be interpolated into shell commands using the normal `#{}` string interpolation syntax.
@@ -50,7 +52,7 @@ Documents
 Movies
 Music
 VirtualBox VMs
-pry(main)> 
+pry(main)>
 ```
 
 <a href="#Back_to_top">Back to the top</a>
@@ -76,21 +78,21 @@ pry(main)>
 <a name="Cat">
 ### The cat command
 
-The standard system `cat` command is accessible via `.cat` (note the preceding '.' indicating a shell command) however Pry also features its own `cat` command invoked simply by `cat` (no `.` prefix). 
+The standard system `cat` command is accessible via `.cat` (note the preceding '.' indicating a shell command) however Pry also features its own `cat` command invoked simply by `cat` (no `.` prefix).
 
-Pry's built-in `cat` command features automatic syntax highlighting for a number of file types, including: `.rb, .py, .cpp, .java, .json, .php, .xml` and more. Further, a pager is automatically used when the output spans more than one page. 
+Pry's built-in `cat` command features automatic syntax highlighting for a number of file types, including: `.rb, .py, .cpp, .java, .json, .php, .xml` and more. Further, a pager is automatically used when the output spans more than one page.
 
-Pry's `cat` command supports a number of options: 
+Pry's `cat` command supports a number of options:
 
-* The `-l` option causes line numbers to be displayed along side each line. 
+* The `-l` option causes line numbers to be displayed along side each line.
 * The `-t [FILE_TYPE]` forces the file to be syntax highlighted as the specified file type. Accepted types include: `ruby`, `cpp`, `python`, `c`, `html`, `javascript`, `diff`, among others.
-* The `-s [START_LINE]` specifies the line of the file with which to begin the `cat`. Likewise the `-e [END_LINE]` specifies the line of the file to end the `cat`. Note that negative numbers are accepted (as in most Pry commands); and follow the typical Ruby Array approach where `-1` indicates the last line, and `-2` indicates the second-to-last. 
+* The `-s [START_LINE]` specifies the line of the file with which to begin the `cat`. Likewise the `-e [END_LINE]` specifies the line of the file to end the `cat`. Note that negative numbers are accepted (as in most Pry commands); and follow the typical Ruby Array approach where `-1` indicates the last line, and `-2` indicates the second-to-last.
 
-Some use cases for `cat` are for code browsing (facilitated by syntax highlighting, the pager, and line numbers), `cat` is also very useful when combined with the `play` command where lines are extracted from files to replay inside the REPL. 
+Some use cases for `cat` are for code browsing (facilitated by syntax highlighting, the pager, and line numbers), `cat` is also very useful when combined with the `play` command where lines are extracted from files to replay inside the REPL.
 
 Example: `cat` + `play`
-``` 
-pry(main)> cat pry_instance.rb -l -s 470 
+```
+pry(main)> cat pry_instance.rb -l -s 470
 470:     #   valid_expression?("class Hello") #=> false
 471:     #   valid_expression?("class Hello; end") #=> true
 472:     def valid_expression?(code)
@@ -142,7 +144,7 @@ class Object
   # Start a Pry REPL.
 pry(main)> shell-mode
 pry main:/ $ .cd #{_dir_}
-pry main:/Users/john/ruby/projects/pry/lib/pry $ 
+pry main:/Users/john/ruby/projects/pry/lib/pry $
 ```
 
 <a href="#Back_to_top">Back to the top</a>

@@ -12,6 +12,8 @@
 * <a href="#Play">Play files and methods as input</a>
 * <a href="#Inp_out_cache">The `inp` and `out` cache</a>
 
+[Back to Main Menu](https://github.com/pry/pry/wiki)
+
 ### Overview
 
 Unlike some REPLs, where a single mistake can force you to reenter the whole expression, or worse still - get stuck in an endless read loop - Pry has a number of features designed to make entering input a less frustrating experience.
@@ -27,7 +29,7 @@ pry(main)> def hello
 pry(main)*   puts "hrllo"
 pry(main)* !
 Input buffer cleared!
-pry(main)> 
+pry(main)>
 ```
 
 <a href="#Back_to_top">Back to the top</a>
@@ -40,7 +42,7 @@ Put a `;` at the end of a line to suppress the printing of output. This is usefu
 Example:
 ```
 pry(main)> "test" * 1000000;
-pry(main)> 
+pry(main)>
 ```
 
 <a href="#Back_to_top">Back to the top</a>
@@ -59,7 +61,7 @@ pry(main)* show-input
 1: def poem
 2:   puts "I remember silver hours and sunlight by the rivers"
 3:   puts "And our kisses standing on the spicy plains"
-pry(main)* 
+pry(main)*
 ```
 
 <a href="#Back_to_top">Back to the top</a>
@@ -89,7 +91,7 @@ pry(main)*   puts "good evening"
 pry(main)*   puts "au revoir"
 pry(main)* amend-line 2..3 !
 1: def goodbye
-pry(main)* 
+pry(main)*
 ```
 
 As a further time saving feature, if the line number is neglected then
@@ -115,7 +117,7 @@ hello world
 => nil
 goodbye cruel world
 => nil
-pry(main)> 
+pry(main)>
 ```
 
 <a href="#Back_to_top">Back to the top</a>
@@ -123,9 +125,9 @@ pry(main)>
 <a name="Play">
 ### Play files and methods as input
 
-The `play` command enables you to replay code from files and methods as if they were entered directly in the Pry REPL. When `play` is passed the `-m` switch a valid method name must be given (in `ri` method syntax), when the `-m` switch is combined with the `--open` switch then the entire method is replayed except for the final line, effectively leaving it 'open' for modification using `amend-line`. Alternatively when the `-f` switch is used a valid file name must be provided. The optional `--lines A..B` option can be supplied which selects the line (or range of lines) to play from the given source. 
+The `play` command enables you to replay code from files and methods as if they were entered directly in the Pry REPL. When `play` is passed the `-m` switch a valid method name must be given (in `ri` method syntax), when the `-m` switch is combined with the `--open` switch then the entire method is replayed except for the final line, effectively leaving it 'open' for modification using `amend-line`. Alternatively when the `-f` switch is used a valid file name must be provided. The optional `--lines A..B` option can be supplied which selects the line (or range of lines) to play from the given source.
 
-This command is quite powerful and there are many use-cases. Some include: 
+This command is quite powerful and there are many use-cases. Some include:
 
 Stitching together new methods from bits and pieces of other methods:
 ```
@@ -192,7 +194,7 @@ pry(main)> 4 + 2
 => 6
 pry(main)> out[-1] + out[-2]
 => 11
-pry(main)> 
+pry(main)>
 ```
 
 Example: The `inp` cache.
@@ -204,7 +206,7 @@ goodbye
 pry(main)> play #{inp[-1] + inp[-2]}
 goodbye
 hello
-pry(main)> 
+pry(main)>
 ```
 
 <a href="#Back_to_top">Back to the top</a>

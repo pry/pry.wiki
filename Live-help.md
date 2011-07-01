@@ -1,12 +1,22 @@
 # Live help system
 
-**Overview**
+<a name="Back_to_top">
+### Quick Menu:
+
+* <a href="#View_pry_docs">Viewing a Pry method's documentation</a>
+* <a href="#Pry_config_docs">Learning about Pry's configuration options</a>
+* <a href="#Pry_command_docs">The `help` command (Pry command documentation)</a>
+
+[Back to Main Menu](https://github.com/pry/pry/wiki)
+
+### Overview
 
 One of the design goals of Pry was for it to be
 self-documenting. To that end, Pry provides commands that yield
 documentation on nearly every aspect of Pry from within the REPL itself.
 
-**Viewing a Pry method's documentation**
+<a name="View_pry_docs">
+### Viewing a Pry method's documentation
 
 Since Pry is simply Ruby code, all documentation on its methods are
 available using the standard
@@ -29,10 +39,13 @@ return [Boolean] Whether or not the code is a valid Ruby expression.
 example
   valid_expression?("class Hello") #=> false
   valid_expression?("class Hello; end") #=> true
-pry(main)> 
+pry(main)>
 ```
 
-**Learning about Pry's configuration options**
+<a href="#Back_to_top">Back to top</a>
+
+<a name="Pry_config_docs">
+### Learning about Pry's configuration options
 
 Live help may be particularly useful when learning about Pry's
 configuration options. Most of these are documented methods in the
@@ -61,14 +74,17 @@ example String
 example Callable
   Pry.editor = proc { |file, line| "emacsclient #{file} +#{line}" }
 return [String, #call]
-pry(main)> 
+pry(main)>
 ```
 
-**Pry command documentation**
+<a href="#Back_to_top">Back to top</a>
+
+<a name="Pry_command_docs">
+### The `help` command (Pry command documentation)
 
 Pry's commands are not methods and so cannot easily be
 documented in the same way as methods (using `show-doc`). Instead commands have their own
-documentation system organized around the `help` command. 
+documentation system organized around the `help` command.
 
 Typing `help` at the prompt will retrieve a list of all available
 commands. If you pass a parameter to `help` where that parameter is
@@ -84,7 +100,7 @@ Example: A simple command
 ```
 pry(main)> help cd
 Start a Pry session on VAR (use `cd ..` to go back and `cd /` to return to Pry top-level)
-pry(main)> 
+pry(main)>
 ```
 
 Example: A command with further documentation available
@@ -105,11 +121,11 @@ options:
     -f, --flood                 Do not use a pager to view text longer than one screen.
     -c, --context               Select object context to run under.
     -h, --help                  This message.
-pry(main)> 
+pry(main)>
 
 ```
 
-
+<a href="#Back_to_top">Back to top</a>
 
 
 

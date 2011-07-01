@@ -1,10 +1,19 @@
 # The .pryrc file
 
-**Overview**
+<a name="Back_to_top">
+### Quick Menu:
+
+* <a href="#Load_suppress">Loading and suppression</a>
+* <a href="#Customize">Customize Pry in your .pryrc</a>
+
+[Back to Main Menu](https://github.com/pry/pry/wiki)
+
+### Overview
 
 The `.pryrc` file is analogous to the `.irbrc` file for IRB.  You can use the `.pryrc` file to customize Pry.
 
-**Loading and suppression**
+<a name="Load_suppress">
+### Loading and suppression
 
 The `.pryrc` file is the first file loaded after Pry is initialized but before a session starts. Notably, the `.pryrc` file is loaded *before* plugins and Readline history are loaded, giving you an opportunity to control these two features (this will be discussed in greater depth in the [customization section](https://github.com/pry/pry/wiki/Customization-and-configuration)).
 
@@ -25,7 +34,10 @@ Pry.config.should_load_rc = false
 binding.pry
 ```
 
-**Customize Pry in your .pryrc**
+<a href="#Back_to_top">Back to top</a>
+
+<a name="Customize">
+### Customize Pry in your .pryrc
 
 Nearly every aspect of Pry can be customized in the `.pryrc` file; we can change the prompt, add or delete commands, disable certain plugins, configure Readline history loading, turn off colors and paging, and so on.
 
@@ -49,6 +61,8 @@ Pry.config.history.should_save = false
 Pry.config.prompt = [proc { "input> " },
                      proc { "     | " }]
 ```
+
+<a href="#Back_to_top">Back to top</a>
 
 
 

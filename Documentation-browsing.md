@@ -8,6 +8,8 @@
 * <a href="#Ri">Access ri documentation</a>
 * <a href="#C_doc">View documentation for Ruby Core (C code)</a>
 
+[Back to Main Menu](https://github.com/pry/pry/wiki)
+
 ### Overview
 
 The ability to retrieve method documentation is very important when learning a new library or code base. And the ability to read documentation in a REPL environment, where you can interact with the methods on live code is particularly useful. Pry does this without relying on any external utilities, it simply extracts what it needs at run-time from the source file. This makes Pry's native documentation viewer potentially more useful than tools such as `ri` as Pry does not rely on docs being pre-generated when a gem is installed.

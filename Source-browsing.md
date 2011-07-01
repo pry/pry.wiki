@@ -8,6 +8,8 @@
 * <a href="#C_source">View source for Ruby Core (MRI C code)</a>
 * <a href="#Rbx_source">View Rubinius core source code</a>
 
+[Back to Main Menu](https://github.com/pry/pry/wiki)
+
 ### Overview
 
 One of Pry's killer features is its ability to display source code for methods. Pry does this without relying on any external utilities. Source browsing is an invaluable tool when you are coming to grips with a new code base and it comes into its own when the library you are exploring has little or no documentation.

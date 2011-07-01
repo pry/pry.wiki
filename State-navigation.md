@@ -12,6 +12,8 @@
 * <a href="#Exit_all">Exit all nested contexts</a>
 * <a href="#Exit_program">Exit the running program</a>
 
+[Back to Main Menu](https://github.com/pry/pry/wiki)
+
 ### Overview
 
 Taking inspiration from the unix command shell, Pry provides commands to make navigating around your program's runtime state both familiar and natural.
@@ -19,7 +21,7 @@ Taking inspiration from the unix command shell, Pry provides commands to make na
 <a name="Changing_scope">
 ### Changing scope with cd
 
-The `cd` command is used to move into a new object (or scope) inside a Pry session. When inside the new scope it becomes the `self` for the session and all commands and methods will operate on this new self. 
+The `cd` command is used to move into a new object (or scope) inside a Pry session. When inside the new scope it becomes the `self` for the session and all commands and methods will operate on this new self.
 
 As in unix shells you use `cd ..` to go back to the previous scope and `cd /` to return to the top-level scope for the Pry session (usually `main` but does not have to be).
 
@@ -34,7 +36,7 @@ pry(Pry):1> self
 => Pry
 pry(Pry):1> cd ..
 => Pry
-pry(main)> 
+pry(main)>
 ```
 
 <a href="#Back_to_top">Back to the top</a>
@@ -81,7 +83,7 @@ pry(Grit::Repo):2> ls -m
 <a name="Nested_contexts">
 ### Seeing the nested contexts
 
-The `nesting` command displays the currently open contexts and their nesting level. 
+The `nesting` command displays the currently open contexts and their nesting level.
 
 Example:
 ```
@@ -92,7 +94,7 @@ Nesting status:
 1. Grit
 2. Grit::Git
 3. Grit::Git::CommandFailed
-pry(Grit::Git::CommandFailed):3> 
+pry(Grit::Git::CommandFailed):3>
 ```
 
 <a href="#Back_to_top">Back to the top</a>
@@ -126,7 +128,7 @@ pry(Grit):1>
 <a name="Exit_with_value">
 ### Exit a context with a value
 
-Sometimes it can be useful to exit a context with a user-provided value. This is especially useful when Pry is invoked at runtime as the exit value of the Pry session can be used to determine program flow. 
+Sometimes it can be useful to exit a context with a user-provided value. This is especially useful when Pry is invoked at runtime as the exit value of the Pry session can be used to determine program flow.
 
 Note that using `exit` only goes back one nesting level, it doesn't exit Pry altogether. So `exit` is equivalent to `cd ..` except that it can return a user-provided a value.
 
@@ -136,7 +138,7 @@ pry(Grit):1> exit "hello world"
 => "hello world"
 pry(main)> _
 => "hello world"
-pry(main)> 
+pry(main)>
 ```
 
 <a href="#Back_to_top">Back to the top</a>
@@ -159,7 +161,7 @@ pry(Pry::CommandProcessor):2> exit-all 5
 <a name="Exit_program">
 ### Exit the program completely
 
-The `exit-program` command ends the current program, including the program that invoked the Pry session. This command is equivalent  to running the Ruby `exit` method which raises the `SystemExit` exception. 
+The `exit-program` command ends the current program, including the program that invoked the Pry session. This command is equivalent  to running the Ruby `exit` method which raises the `SystemExit` exception.
 
 Aliases: `!!!`
 
