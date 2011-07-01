@@ -28,10 +28,7 @@ invocation line) are displayed for the user.
 
 Note that we can put `binding.pry` _anywhere_ in our program at the
 point we want the session to start, and the `self` of the session will
-be the self at that point.
-
-Of course, we can also invoke Pry on _any_ `Binding` object, not just the current one
-returned by the `binding` method.
+be the self at that point (of course, we can also invoke Pry on _any_ `Binding` object, not just the current one returned by the `binding` method).
 
 When the session ends the program continues with any modifications you
 made to it.
