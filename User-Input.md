@@ -1,10 +1,23 @@
+
 # User Input
 
-**Overview**
+<a name="Back_to_top">
+### Quick Menu:
+
+* <a href="#Clear_input">Clear the input buffer</a>
+* <a href="#Suppress_output">Suppress evaluation output</a>
+* <a href="#Show_input_buffer">Show the contents of the input buffer</a>
+* <a href="#Amend_line">Amend lines of input</a>
+* <a href="#Replay_history">Replay history</a>
+* <a href="#Play">Play files and methods as input</a>
+* <a href="#Inp_out_cache">The `inp` and `out` cache</a>
+
+### Overview
 
 Unlike some REPLs, where a single mistake can force you to reenter the whole expression, or worse still - get stuck in an endless read loop - Pry has a number of features designed to make entering input a less frustrating experience.
 
-**Clear the input buffer**
+<a name="Clear_input">
+### Clear the input buffer
 
 Sometimes the parsing process can go wrong while entering a multi-line expression, and the read loop will never terminate. Entering the `!` character on a line by itself will clear the input buffer and break out of the read loop. Doing this will enable normal input to resume on the next line. The contents of the input buffer will be lost, however.
 
@@ -17,7 +30,10 @@ Input buffer cleared!
 pry(main)> 
 ```
 
-**Suppress evaluation output**
+<a href="#Back_to_top">Back to the top</a>
+
+<a name="Suppress_output">
+### Suppress evaluation output
 
 Put a `;` at the end of a line to suppress the printing of output. This is useful when doing calculations which generate long output you are not interested in seeing. The `_` variable and the `out[]` list do get updated with the contents of the output, even if it is not printed. You can thus still access the generated results this way for further processing.
 
@@ -27,7 +43,10 @@ pry(main)> "test" * 1000000;
 pry(main)> 
 ```
 
-**Show the contents of the input buffer**
+<a href="#Back_to_top">Back to the top</a>
+
+<a name="Show_input_buffer">
+### Show the contents of the input buffer
 
 When entering long multi-line expressions it can be useful to see the Ruby code you've entered so far. The `show-input` command will display the contents of the input buffer with syntax highlighting and line numbers. This command can be very useful when combined with the `amend-line` and `play` commands.
 
@@ -43,7 +62,10 @@ pry(main)* show-input
 pry(main)* 
 ```
 
-**Amend lines of input**
+<a href="#Back_to_top">Back to the top</a>
+
+<a name="Amend_line">
+### Amend lines of input
 
 When entering multi-line expressions sometimes a mistake may be made on an earlier line. Using amend-line you can specify which line in the input buffer you wish to replace with a corrected version. The syntax for replacing a line is `amend-line N replacement code` where `N` is the number of the line (or range of lines using `A..B` syntax) you wish to replace. The `amend-line` command is usually used in concert with `show-input` command (discussed above).
 
@@ -70,9 +92,13 @@ pry(main)* amend-line 2..3 !
 pry(main)* 
 ```
 
-As a further time saving feature, if the line number is neglected then it is the preceding line that is amended. 
+As a further time saving feature, if the line number is neglected then
+it is the preceding line that is amended.
 
-**Replay history**
+<a href="#Back_to_top">Back to the top</a>
+
+<a name="Replay_history">
+### Replay history
 
 A line (or multiple lines) of Readline history can be replayed by using the `hist --replay` command. The `hist` command will be discussed in more detail in another section, but here is a simple example of its use:
 
@@ -92,7 +118,10 @@ goodbye cruel world
 pry(main)> 
 ```
 
-**Play files and methods as input**
+<a href="#Back_to_top">Back to the top</a>
+
+<a name="Play">
+### Play files and methods as input
 
 The `play` command enables you to replay code from files and methods as if they were entered directly in the Pry REPL. When `play` is passed the `-m` switch a valid method name must be given (in `ri` method syntax), when the `-m` switch is combined with the `--open` switch then the entire method is replayed except for the final line, effectively leaving it 'open' for modification using `amend-line`. Alternatively when the `-f` switch is used a valid file name must be provided. The optional `--lines A..B` option can be supplied which selects the line (or range of lines) to play from the given source. 
 
@@ -140,9 +169,18 @@ pry(main)> hide
 => "_spec\.rb$,spec_helper\.rb$,ruby_lex\.rb$,autoload\.rb$"
 ```
 
-Note that we have just scratched the surface of what's possible with the `play` command - the combination of `play`, `amend-line` and `show-input` form a trilogy of commands that work together to support some very powerful possibilities. Other possibilities including: transplanting methods from one context to another, and re-opening methods (using `play -m meth --open`) for easy monkey-patching directly in Pry.
+Note that we have just scratched the surface of what's possible with
+the `play` command - the combination of `play`, `amend-line` and
+`show-input` form a trilogy of commands that work together to support
+some very powerful possibilities. Other possibilities including:
+transplanting methods from one context to another, and re-opening
+methods (using `play -m meth --open`) for easy monkey-patching
+directly in Pry.
 
-**The inp and out cache**
+<a href="#Back_to_top">Back to the top</a>
+
+<a name="Inp_out_cache">
+### The inp and out cache
 
 Output results are automatically stored in a list-like data structure accessible from the `out` local. There is a similar cache for input found in the `inp` local. Note that these lists only contain pure Ruby code and so _exclude_ Pry commands and their results. The last result is accessed through `out[-1]` and the second-to-last as `out[-2]` and so on (the situation is analogous for `inp`). Note that the last result is also accessible through the `_` local for convenience. The size of the `inp` and `out` cache is determined by Pry.config.memory_size`, when this limit is reached newer entries begin to overwrite the older ones.
 
@@ -169,7 +207,7 @@ hello
 pry(main)> 
 ```
 
-
+<a href="#Back_to_top">Back to the top</a>
 
 
 
