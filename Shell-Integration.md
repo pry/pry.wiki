@@ -119,7 +119,7 @@ end
 <a href="#Back_to_top">Back to the top</a>
 
 <a name="File_dir_locals">
-### The \_file\_ and \_dir\_ locals**
+### The \_file\_ and \_dir\_ locals
 
 Some commands such as `show-method`, `show-doc`, `show-command`, `stat` and `cat` update the `_file_` and `_dir_` local variables after they run. These locals contain the full path to the file involved in the last command as well as the directory containing that file.
 
