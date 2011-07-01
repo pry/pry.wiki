@@ -9,6 +9,8 @@
 * <a href="#Whereami">The `whereami` command</a>
 * <a href="#Runtime_cases">Runtime use cases</a>
 
+[Back to Main Menu](https://github.com/pry/pry/wiki)
+
 ### Overview
 
 Aside from using Pry as an IRB-alternative it also has the ability to function as a developer console and lightweight debugger. To use Pry in this capacity it must be invoked at runtime in the middle of a running program. This is (as you will see) very easy to do and enables all sorts of interesting possibilities.
