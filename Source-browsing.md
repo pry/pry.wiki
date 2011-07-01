@@ -1,16 +1,25 @@
 # Source browsing
 
-**Overview**
+<a name="Back_to_top">
+### Quick Menu:
+
+* <a href="#Show_method">View a method's source code with show-method</a>
+* <a href="#Show_command">View the source code for Pry commands</a>
+* <a href="#C_source">View source for Ruby Core (MRI C code)</a>
+* <a href="#Rbx_source">View Rubinius core source code</a>
+
+### Overview
 
 One of Pry's killer features is its ability to display source code for methods. Pry does this without relying on any external utilities. Source browsing is an invaluable tool when you are coming to grips with a new code base and it comes into its own when the library you are exploring has little or no documentation.
 
-**Viewing a method's source code with show-method**
+<a name="Show_method">
+### View a method's source code with show-method
 
 Simply typing `show-method method_name` will pull the source for the method and display it with syntax highlighting. As a convenience, Pry looks up both instance methods and class methods using this syntax, with priority given to instance methods.
 
 You can however force `show-method` to look up just class methods by passing the `-m` switch, and instance methods using `-M`.
 
-The `ri` method syntax is also supported. This enables you to specify both a context and a method. In `ri` syntax `C#m` specifies the instance method `m` on the class `C`. And `obj.m` selects the method (or class method) `m` on the object `obj`. 
+The `ri` method syntax is also supported. This enables you to specify both a context and a method. In `ri` syntax `C#m` specifies the instance method `m` on the class `C`. And `obj.m` selects the method (or class method) `m` on the object `obj`.
 
 Note that the context and method are resolved dynamically (with respect to the current context) and so constructions such as `MyClass.new.my_method` are valid.
 
@@ -40,7 +49,7 @@ def rep(target=TOPLEVEL_BINDING)
 
   show_result(result) if should_print?
 end
-pry(Pry):1> 
+pry(Pry):1>
 ```
 
 Example: with `ri` syntax
@@ -53,7 +62,7 @@ Number of lines: 3
 42: def data
 43:   @data ||= @repo.git.cat_file({:p => true}, id)
 44: end
-pry(main)> 
+pry(main)>
 ```
 
 Example: methods defined inside Pry
@@ -70,14 +79,17 @@ Number of lines: 3
 def up_so_floating
   puts "anyone lives in a pretty how town"
 end
-pry(main)> 
+pry(main)>
 ```
 
-**View the source code for Pry commands**
+<a href="#Back_to_top">Back to top</a>
 
-In keeping with Pry's philosophy of making all source code accessible, even command source is viewable. 
+<a name="Show_command">
+### View the source code for Pry commands
 
-Simply use `show-command command_name`. 
+In keeping with Pry's philosophy of making all source code accessible, even command source is viewable.
+
+Simply use `show-command command_name`.
 
 Use the the `-l` option to include line numbers.
 
@@ -108,14 +120,17 @@ command "gem-list", "List/search installed gems. (Optional parameter: a regexp t
     output.puts "#{text.white gem} (#{versions.join ', '})"
   end
 end
-pry(main)> 
+pry(main)>
 ```
 
-**View source for Ruby Core (MRI C code)**
+<a href="#Back_to_top">Back to top</a>
 
-When the `pry-doc` plugin is installed (`gem install pry-doc`) the C source for Ruby core methods (MRI) become available. As with pure Ruby methods, the `show-method` command is used to display the code. 
+<a name="C_source">
+### View source for Ruby Core (MRI C code)
 
-Example: 
+When the `pry-doc` plugin is installed (`gem install pry-doc`) the C source for Ruby core methods (MRI) become available. As with pure Ruby methods, the `show-method` command is used to display the code.
+
+Example:
 ```
 pry(main)> show-method Object#extend
 
@@ -138,10 +153,13 @@ rb_obj_extend(int argc, VALUE *argv, VALUE obj)
     }
     return obj;
 }
-pry(main)> 
+pry(main)>
 ```
 
-**View Rubinius core source code**
+<a href="#Back_to_top">Back to top</a>
+
+<a name="Rbx_source">
+### View Rubinius core source code
 
 Rubinius is a great platform for Rubyists as nearly everything is implemented in pure Ruby. Pry takes advantage of this and the `show-method` command can display Rubinius core method source almost as easily as the source for standard methods.
 
@@ -166,5 +184,7 @@ def group_by
   end
   h
 end
-pry(main)> 
+pry(main)>
 ```
+
+<a href="#Back_to_top">Back to top</a>
