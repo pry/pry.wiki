@@ -44,7 +44,10 @@ pry(main)> .emacsclient #{_file_}
 
 <a href="#Back_to_top">Back to top</a>
 
-** Setting the editor**
+** Setting the default editor**
+
+As an alternative to invoking an editor through the shell you can also
+set a default editor for Pry. The `Pry.config.editor` variable
 
 
 
