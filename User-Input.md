@@ -184,7 +184,12 @@ directly in Pry.
 <a name="Inp_out_cache">
 ### The inp and out cache
 
-Output results are automatically stored in a list-like data structure accessible from the `out` local. There is a similar cache for input found in the `inp` local. Note that these lists only contain pure Ruby code and so _exclude_ Pry commands and their results. The last result is accessed through `out[-1]` and the second-to-last as `out[-2]` and so on (the situation is analogous for `inp`). Note that the last result is also accessible through the `_` local for convenience. The size of the `inp` and `out` cache is determined by Pry.config.memory_size`, when this limit is reached newer entries begin to overwrite the older ones.
+Output results are automatically stored in a list-like data structure
+accessible from the `out` local and there is a similar cache for input
+found in the `inp` local. These lists only contain pure Ruby code and
+so _exclude_ Pry commands and their results. The last result is
+accessible through `out[-1]` and the second-to-last through `out[-2]`
+and so on, with the situation being analogous for `inp`. Note that the last result is also accessible through the `_` local for convenience. The size of the `inp` and `out` cache is determined by Pry.config.memory_size`, when this limit is reached newer entries begin to overwrite the older ones.
 
 Example: The `out` cache.
 ```

@@ -1,0 +1,225 @@
+
+# Customizing Pry
+
+<a name="Back_to_top">
+### Quick Menu:
+
+* <a href="#Config_color">Color</a>
+* <a href="#Config_pager">Pager</a>
+* <a href="#Config_editor">Editor</a>
+* <a href="#Config_plugin_loading">Plugin loading</a>
+* <a href="#Config_rc_loading">RC-file loading</a>
+* <a href="#Config_inp_out_cache_size">Inp and out cache size</a>
+* <a href="#Config_prompt">The prompt</a>
+* <a href="#Config_input">The input object</a>
+* <a href="#Config_output">The output object</a>
+
+[Back to Main Menu](https://github.com/pry/pry/wiki)
+
+### Overview
+
+Pry allows a fair degree of customization via an easy to use
+API. Such customizations may be inserted in a user's
+[`.pryrc`](https://github.com/pry/pry/wiki/Pry-rc) file, or even
+[distributed as a plugin](https://github.com/pry/pry/wiki/Plugins).
+
+We list below a number of config options and demonstrate how they can be used to
+customize Pry.
+
+<a name="Config_color">
+### Color
+
+`Pry.config.color` is a boolean option determining whether color
+will be used. Setting it to `false` disables color (i.e syntax
+highlighting and other color effects).
+
+Note that the `toggle-color` command can also be used to toggle color
+on and off while in a session.
+
+**Default value:** `true`
+
+Example: Disabling color
+
+```ruby
+Pry.config.color = false
+```
+
+<a href="#Back_to_top">Back to top</a>
+
+<a name="Config_pager">
+### Pager
+
+`Pry.config.pager` is a boolean option determining whether a pager
+will be used for long output. Setting it to `false` disables the
+pager.
+
+Currently only the `less` pager is supported, though a very simple
+custom pager is used if `less` is not available.
+
+It may be necessary to turn paging off if you are running Pry from within
+an emacs shell or similar.
+
+**Default value:** `true`
+
+Example: Disabling paging
+
+```ruby
+Pry.config.pager = false
+```
+
+<a href="#Back_to_top">Back to top</a>
+
+<a name="Config_editor">
+### Editor
+
+`Pry.config.editor` is an option determining which editor will be used
+by default by Pry commands.
+
+It accepts either a string or a callable (i.e a `proc`). More detailed
+information on this config option can be found in the  [Editor
+Integration](https://github.com/pry/pry/wiki/Editor-integration) section.
+
+**Default value:** `$EDITOR` (or `nano` if `$EDITOR` not defined)
+
+Example: Setting a String
+
+```ruby
+Pry.config.editor = "emacsclient"
+```
+
+Example: Setting a proc
+
+```ruby
+Pry.config.editor = proc { |file, line| "emacsclient #{file} +#{line}"
+```
+
+<a href="#Back_to_top">Back to top</a>
+
+<a name="Config_plugin_loading">
+### Plugin loading
+
+`Pry.config.should_load_plugins` is a boolean option determining
+whether plugins should be loaded. Setting it to `false` disables
+plugin loading.
+
+It maybe be useful to set this option in your [`.pryrc`
+file](https://github.com/pry/pry/wiki/Pry-rc) or in your program when [invoking Pry at
+runtime](https://github.com/pry/pry/wiki/Runtime-invocation)
+
+**Default value:** `true`
+
+Example: Disabling plugin loading
+
+```ruby
+Pry.config.should_load_plugins = false
+```
+
+<a href="#Back_to_top">Back to top</a>
+
+<a name="Config_plugin_loading">
+### RC-file loading
+
+`Pry.config.should_load_rc` is a boolean option determining
+whether the rc file (`.pryrc`) should be loaded. Setting it to `false` disables
+RC file loading.
+
+It only makes sense to set this option when [invoking Pry at
+runtime](https://github.com/pry/pry/wiki/Runtime-invocation), however
+RC file loading can be disabled at the command line by running the Pry
+executable with the `-f` option.
+
+**Default value:** `true`
+
+Example: Disabling RC-file loading
+
+```ruby
+Pry.config.should_load_rc = false
+```
+
+<a href="#Back_to_top">Back to top</a>
+
+<a name="Config_inp_out_cache_size">
+### Inp and out cache size
+
+`Pry.config.memory_size` is an option determining the size of the
+`inp` and `out` cache. More detailed information on this option is
+found in the [Entering Input](https://github.com/pry/pry/wiki/User-Input) section.
+
+**Default value:** 100
+
+Example: Increasing the size of the cache
+
+```ruby
+Pry.config.memory_size = 300
+```
+
+<a href="#Back_to_top">Back to top</a>
+
+<a name="Config_prompt">
+### The prompt
+
+`Pry.config.prompt` is an option determining the prompt displayed to
+the user when awaiting input.
+
+Pry can accept two prompt-types for every prompt; the 'main prompt' and the 'wait prompt'. The main prompt is always used for the first line of input; the wait prompt is used in multi-line input to indicate that the current expression is incomplete and more lines of input are required.
+
+A valid Pry prompt is either a single Proc object or a two element array of Proc objects. When an array is used the first element is the 'main prompt' and the last element is the 'wait prompt'. When a single Proc object is used it will be used for both the main prompt and the wait prompt.
+
+Two parameters are passed into the prompt procs when they are invoked,
+the object that is the target of the session, and the current nesting
+level. These objects can be used in the prompt, if desired.
+
+**Default value:** `Pry::DEFAULT_PROMPT`
+
+Example: Using one proc for both main and wait prompts
+
+```ruby
+Pry.prompt = proc { |obj, nest_level| "#{obj}:#{nest_level}> " }
+```
+
+Example: Alternatively, provide two procs; one for main and one for wait
+
+```
+Pry.prompt = [ proc { "ENTER INPUT> " }, proc { "MORE INPUT REQUIRED!*" }]
+```
+
+<a href="#Back_to_top">Back to top</a>
+
+<a name="Config_input">
+### The input object
+
+`Pry.config.input` is an option determining the input object - the
+object from which Pry retrieves its lines of input. Pry accepts any object that implements the `readline` method. This includes `IO` objects, `StringIO`, `Readline`, `File` and custom objects.
+
+Note it is important to ensure that the last line of input is `exit` if you are running non-interactively or the Pry session will hang as it loops indefinitely awaiting new input.
+
+**Default value:** `Readline`
+
+Example: Setting the input object to a `StringIO`
+
+```ruby
+Pry.input = StringIO.new("@x = 10\nexit")
+5.pry
+
+5.instance_variable_get(:@x) #=> 10
+
+```
+
+<a href="#Back_to_top">Back to top</a>
+
+<a name="Config_output">
+### The output object
+
+`Pry.config.output` is an option determining the output object - the
+object to  which Pry writes its lines of output. Pry accepts any object that implements the `puts` method. This includes `IO` objects, `StringIO`, `File` and custom objects.
+
+**Default value:** `$stdout`
+
+Example: Setting the output object to a `StringIO`
+
+```ruby
+Pry.output = StringIO.new
+```
+
+<a href="#Back_to_top">Back to top</a>
+
