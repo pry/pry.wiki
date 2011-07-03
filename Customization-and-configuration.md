@@ -4,7 +4,7 @@
 <a name="Back_to_top">
 ### Quick Menu:
 
-* <a href="#Config_local_vs_global">Local vs global customization</a>
+* <a href="#Config_per_instance">Per-instance customization</a>
 * <a href="#Config_color">Color</a>
 * <a href="#Config_pager">Pager</a>
 * <a href="#Config_history">History</a>
@@ -32,27 +32,24 @@ We list below a number of config options and demonstrate how they can be used to
 customize Pry.
 
 Note that some config options only define a default value which
-specific Pry instances can override. See <a href="#Config_local_vs_global">Local vs global customization</a> for more information.
+specific Pry instances can override. See <a href="#Config_per_instance">Per-instance customization</a> for more information.
 
-<a name="Config_local_vs_global">
-### Local vs global customization
+<a name="Config_per_instance">
+### Per-instance customization
 
-Some configuration options, such as `Pry.config.editor` and
-`Pry.config.pager`, apply globally to all Pry
-instances . Other configuration options, however, only define a global default value that
-specific Pry instances are free to override.
+`Pry.config` settings apply to all Pry instances, but some can be
+overridden for a specific instance. The settings that can be
+overridden are:
 
-The options that define only a global default value are: `Pry.config.input`, `Pry.config.output`,
-`Pry.config.print`, `Pry.config.exception_handler`,
-`Pry.config.prompt`, and `Pry.config.hooks`.
+* `Pry.config.input`
+* `Pry.config.output`
+* `Pry.config.print`
+* `Pry.config.exception_handler`
+* `Pry.config.prompt`
 
-Options that define only a global default will be indicated by the
-words 'global default' in their description below.
+To override a given value, pass a new value as an option to the `Pry.start` method.
 
-In the example that follows the Pry object will not use
-`Pry.config.input` as its input object as a specific input object is provided instead.
-
-Example: Overriding a global default at instantiation
+Example: Overriding a  default at instantiation
 
 ```ruby
 Pry.config.input = File.open("test.rb")
@@ -227,9 +224,6 @@ Two parameters are passed into the prompt procs when they are invoked,
 the object that is the target of the session, and the current nesting
 level. These objects can be used in the prompt, if desired.
 
-**Global default:** This option defines a global default that can be overriden by Pry
-instances. See <a href="#Config_local_vs_global">Local vs global customization</a>
-
 **Default value:** `Pry::DEFAULT_PROMPT`
 
 Example: Using one proc for both main and wait prompts
@@ -244,7 +238,7 @@ Example: Alternatively, provide two procs; one for main and one for wait
 Pry.prompt = [ proc { "ENTER INPUT> " }, proc { "MORE INPUT REQUIRED!*" }]
 ```
 
-Example: Overriding the global default at instantiation
+Example: Overriding the default at instantiation
 
 ```
 Pry.start binding, :prompt => [proc { "ENTER INPUT> " }, proc { "MORE INPUT REQUIRED!*" }]
@@ -259,12 +253,9 @@ Pry.start binding, :prompt => [proc { "ENTER INPUT> " }, proc { "MORE INPUT REQU
 object from which Pry retrieves its lines of input. Pry accepts any object that implements the `readline` method. This includes `IO` objects, `StringIO`, `Readline`, `File` and custom objects.
 
 Note it is important to ensure that the last line of input is `exit`
-if you are running non-interactively or the input object will be reset
+if you are running non-interactively the input object will be reset
 to `Pry.config.input` on `EOF` and potentially loop forever waiting
 for input.
-
-**Global default:** This option defines a global default that can be overriden by Pry
-instances. See <a href="#Config_local_vs_global">Local vs global customization</a>
 
 **Default value:** `Readline`
 
@@ -278,7 +269,7 @@ Pry.input = StringIO.new("@x = 10\nexit")
 
 ```
 
-Example: Overriding the global default at instantiation
+Example: Overriding the default at instantiation
 
 ```
 Pry.start binding, :input => StringIO.new("ls\nexit")
@@ -292,9 +283,6 @@ Pry.start binding, :input => StringIO.new("ls\nexit")
 `Pry.config.output` is an option determining the output object - the
 object to  which Pry writes its output. Pry accepts any object that implements the `puts` method. This includes `IO` objects, `StringIO`, `File` and custom objects.
 
-**Global default:** This option defines a global default that can be overriden by Pry
-instances. See <a href="#Config_local_vs_global">Local vs global customization</a>
-
 **Default value:** `$stdout`
 
 Example: Setting the output object to a `StringIO`
@@ -303,7 +291,7 @@ Example: Setting the output object to a `StringIO`
 Pry.output = StringIO.new
 ```
 
-Example: Overriding the global default at instantiation
+Example: Overriding the default at instantiation
 
 ```
 Pry.start binding, :output => StringIO.new
@@ -322,9 +310,6 @@ object for the current session and the expression value to print. It
 is important that you write to the `output` object instead of just
 stdout so that all Pry output can be redirected if necessary.
 
-**Global default:** This option defines a global default that can be overriden by Pry
-instances. See <a href="#Config_local_vs_global">Local vs global customization</a>
-
 **Default value:** `Pry::DEFAULT_PRINT`
 
 Example: IRB-style evaluation output
@@ -333,7 +318,7 @@ Example: IRB-style evaluation output
 Pry.print = proc { |output, value| output.puts "=> #{value.inspect}" }
 ```
 
-Example: Overriding the global default at instantiation
+Example: Overriding the default at instantiation
 
 ```
 Pry.start binding, :print => proc { |output, value| output.puts "=> #{value.inspect}" }
@@ -354,9 +339,6 @@ raised inside the Pry session. As mentioned in the <a href="#Config_print">print
 section (above) it is important you write to the `output` object and
 not just stdout.
 
-**Global default:** This option defines a global default that can be overriden by Pry
-instances. See <a href="#Config_local_vs_global">Local vs global customization</a>
-
 **Default value:** `Pry::DEFAULT_EXCEPTION_HANDLER`
 
 Example: Show the full backtrace when an exception is raised
@@ -368,7 +350,7 @@ Pry.exception_handler = proc do |output, exception|
                         end
 ```
 
-Example: Overriding the global default at instantiation
+Example: Overriding the default at instantiation
 
 ```
 Pry.start binding, :exception_handler => proc { |output, exception| output.puts exception.backtrace }
@@ -379,9 +361,9 @@ Pry.start binding, :exception_handler => proc { |output, exception| output.puts 
 <a name="Config_runtime">
 ### Runtime customization
 
-As discussed in <a href="#Config_local_vs_global">Local vs global
+As discussed in <a href="#Config_per_instance">Per-instance
 customization</a> some config options can be customized for a specific Pry
-instance.. However, Pry also allows these config
+instance. However, Pry also allows these config
 options to be changed at runtime.
 
 Inside a Pry session there is a special `_pry_` local variable which
