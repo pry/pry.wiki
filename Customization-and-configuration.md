@@ -17,7 +17,7 @@
 * <a href="#Config_output">The output object</a>
 * <a href="#Config_print">The print object</a>
 * <a href="#Config_exception">The exception handler</a>
-* <a href="#Config_exception">Runtime customization</a>
+* <a href="#Config_runtime">Runtime customization</a>
 
 [Back to Main Menu](https://github.com/pry/pry/wiki)
 
@@ -55,6 +55,10 @@ In the example that follows the Pry object will not use
 Example: Overriding a global default at instantiation
 
 ```ruby
+Pry.config.input = File.open("test.rb")
+
+# Note that above `Pry.config.input` default is not used as we
+# provide our own `input` default below:
 Pry.start binding, :input => StringIO.new("ls\nexit")
 ```
 
@@ -254,7 +258,10 @@ Pry.start binding, :prompt => [proc { "ENTER INPUT> " }, proc { "MORE INPUT REQU
 `Pry.config.input` is an option determining the input object - the
 object from which Pry retrieves its lines of input. Pry accepts any object that implements the `readline` method. This includes `IO` objects, `StringIO`, `Readline`, `File` and custom objects.
 
-Note it is important to ensure that the last line of input is `exit` if you are running non-interactively or the Pry session will hang as it loops indefinitely awaiting new input.
+Note it is important to ensure that the last line of input is `exit`
+if you are running non-interactively or the input object will be reset
+to `Pry.config.input` on `EOF` and potentially loop forever waiting
+for input.
 
 **Global default:** This option defines a global default that can be overriden by Pry
 instances. See <a href="#Config_local_vs_global">Local vs global customization</a>
@@ -368,4 +375,36 @@ Pry.start binding, :exception_handler => proc { |output, exception| output.puts 
 ```
 
 <a href="#Back_to_top">Back to top</a>
+
+<a name="Config_runtime">
+### Runtime customization
+
+As discussed in <a href="#Config_local_vs_global">Local vs global
+customization</a> some config options can be customized for a specific Pry
+instance.. However, Pry also allows these config
+options to be changed at runtime.
+
+Inside a Pry session there is a special `_pry_` local variable which
+represents the Pry instance managing the current session. We can
+simply assign to the relevant accessor on the `_pry_` object to
+change the option we want.
+
+Note that for every config option that can be configured on instantiation there is a
+corresponding accessor:
+
+Example: Change the prompt at runtime
+
+```ruby
+_pry_.prompt = proc { "> " }
+```
+
+Example: Change the input object at runtime
+
+```ruby
+_pry_.input = StringIO.new("ls")
+```
+
+<a href="#Back_to_top">Back to top</a>
+
+
 
