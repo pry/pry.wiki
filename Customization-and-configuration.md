@@ -211,7 +211,7 @@ Pry.input = StringIO.new("@x = 10\nexit")
 ### The output object
 
 `Pry.config.output` is an option determining the output object - the
-object to  which Pry writes its lines of output. Pry accepts any object that implements the `puts` method. This includes `IO` objects, `StringIO`, `File` and custom objects.
+object to  which Pry writes its output. Pry accepts any object that implements the `puts` method. This includes `IO` objects, `StringIO`, `File` and custom objects.
 
 **Default value:** `$stdout`
 
