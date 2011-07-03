@@ -19,7 +19,7 @@ N/A:
 * [Plugins](https://github.com/pry/pry/wiki/Plugins)
 * [Customization and configuration](https://github.com/pry/pry/wiki/Customization-and-configuration)
 * [The command system]()
-* [Managing your history]()
+* [Managing history](https://github.com/pry/pry/wiki/History)
 * [Using Pry with rails]()
 
 **Screencasts**

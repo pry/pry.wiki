@@ -4,8 +4,10 @@
 <a name="Back_to_top">
 ### Quick Menu:
 
+* <a href="#Config_local_vs_global">Local vs global customization</a>
 * <a href="#Config_color">Color</a>
 * <a href="#Config_pager">Pager</a>
+* <a href="#Config_history">History</a>
 * <a href="#Config_editor">Editor</a>
 * <a href="#Config_plugin_loading">Plugin loading</a>
 * <a href="#Config_rc_loading">RC-file loading</a>
@@ -13,6 +15,9 @@
 * <a href="#Config_prompt">The prompt</a>
 * <a href="#Config_input">The input object</a>
 * <a href="#Config_output">The output object</a>
+* <a href="#Config_print">The print object</a>
+* <a href="#Config_exception">The exception handler</a>
+* <a href="#Config_exception">Runtime customization</a>
 
 [Back to Main Menu](https://github.com/pry/pry/wiki)
 
@@ -25,6 +30,35 @@ API. Such customizations may be inserted in a user's
 
 We list below a number of config options and demonstrate how they can be used to
 customize Pry.
+
+Note that some config options only define a default value which
+specific Pry instances can override. See <a href="#Config_local_vs_global">Local vs global customization</a> for more information.
+
+<a name="Config_local_vs_global">
+### Local vs global customization
+
+Some configuration options, such as `Pry.config.editor` and
+`Pry.config.pager`, apply globally to all Pry
+instances . Other configuration options, however, only define a global default value that
+specific Pry instances are free to override.
+
+The options that define only a global default value are: `Pry.config.input`, `Pry.config.output`,
+`Pry.config.print`, `Pry.config.exception_handler`,
+`Pry.config.prompt`, and `Pry.config.hooks`.
+
+Options that define only a global default will be indicated by the
+words 'global default' in their description below.
+
+In the example that follows the Pry object will not use
+`Pry.config.input` as its input object as a specific input object is provided instead.
+
+Example: Overriding a global default at instantiation
+
+```ruby
+Pry.start binding, :input => StringIO.new("ls\nexit")
+```
+
+<a href="#Back_to_top">Back to top</a>
 
 <a name="Config_color">
 ### Color
@@ -65,6 +99,26 @@ Example: Disabling paging
 
 ```ruby
 Pry.config.pager = false
+```
+
+<a href="#Back_to_top">Back to top</a>
+
+<a name="Config_history">
+### History
+
+`Pry.config.history` is an option determining various properties of
+Pry history. It has three sub-properties:
+
+* `Pry.config.history.should_save` is a boolean option, it defaults to `true`
+* `Pry.config.history.should_load` is a boolean option, it defaults to `true`
+* `Pry.config.history.file` is a string option, it defaults to `~/.pry_history`
+
+More detailed information on Pry history can be found in the [history section](https://github.com/pry/pry/wiki/History)
+
+Example: Change the history file to `~/.irb_history`
+
+```ruby
+Pry.config.history.file = "~/.irb_history"
 ```
 
 <a href="#Back_to_top">Back to top</a>
@@ -169,6 +223,9 @@ Two parameters are passed into the prompt procs when they are invoked,
 the object that is the target of the session, and the current nesting
 level. These objects can be used in the prompt, if desired.
 
+**Global default:** This option defines a global default that can be overriden by Pry
+instances. See <a href="#Config_local_vs_global">Local vs global customization</a>
+
 **Default value:** `Pry::DEFAULT_PROMPT`
 
 Example: Using one proc for both main and wait prompts
@@ -183,6 +240,12 @@ Example: Alternatively, provide two procs; one for main and one for wait
 Pry.prompt = [ proc { "ENTER INPUT> " }, proc { "MORE INPUT REQUIRED!*" }]
 ```
 
+Example: Overriding the global default at instantiation
+
+```
+Pry.start binding, :prompt => [proc { "ENTER INPUT> " }, proc { "MORE INPUT REQUIRED!*" }]
+```
+
 <a href="#Back_to_top">Back to top</a>
 
 <a name="Config_input">
@@ -192,6 +255,9 @@ Pry.prompt = [ proc { "ENTER INPUT> " }, proc { "MORE INPUT REQUIRED!*" }]
 object from which Pry retrieves its lines of input. Pry accepts any object that implements the `readline` method. This includes `IO` objects, `StringIO`, `Readline`, `File` and custom objects.
 
 Note it is important to ensure that the last line of input is `exit` if you are running non-interactively or the Pry session will hang as it loops indefinitely awaiting new input.
+
+**Global default:** This option defines a global default that can be overriden by Pry
+instances. See <a href="#Config_local_vs_global">Local vs global customization</a>
 
 **Default value:** `Readline`
 
@@ -205,6 +271,12 @@ Pry.input = StringIO.new("@x = 10\nexit")
 
 ```
 
+Example: Overriding the global default at instantiation
+
+```
+Pry.start binding, :input => StringIO.new("ls\nexit")
+```
+
 <a href="#Back_to_top">Back to top</a>
 
 <a name="Config_output">
@@ -213,12 +285,86 @@ Pry.input = StringIO.new("@x = 10\nexit")
 `Pry.config.output` is an option determining the output object - the
 object to  which Pry writes its output. Pry accepts any object that implements the `puts` method. This includes `IO` objects, `StringIO`, `File` and custom objects.
 
+**Global default:** This option defines a global default that can be overriden by Pry
+instances. See <a href="#Config_local_vs_global">Local vs global customization</a>
+
 **Default value:** `$stdout`
 
 Example: Setting the output object to a `StringIO`
 
 ```ruby
 Pry.output = StringIO.new
+```
+
+Example: Overriding the global default at instantiation
+
+```
+Pry.start binding, :output => StringIO.new
+```
+
+<a href="#Back_to_top">Back to top</a>
+
+<a name="Config_print">
+### The print object
+
+`Pry.config.print` is an option determining the print object - the
+`Proc` responsible for displaying expression evaluation output.
+
+Two  parameters are passed to the print Proc: these  are the output
+object for the current session and the expression value to print. It
+is important that you write to the `output` object instead of just
+stdout so that all Pry output can be redirected if necessary.
+
+**Global default:** This option defines a global default that can be overriden by Pry
+instances. See <a href="#Config_local_vs_global">Local vs global customization</a>
+
+**Default value:** `Pry::DEFAULT_PRINT`
+
+Example: IRB-style evaluation output
+
+```ruby
+Pry.print = proc { |output, value| output.puts "=> #{value.inspect}" }
+```
+
+Example: Overriding the global default at instantiation
+
+```
+Pry.start binding, :print => proc { |output, value| output.puts "=> #{value.inspect}" }
+```
+
+<a href="#Back_to_top">Back to top</a>
+
+<a name="Config_exception">
+### The exception handler
+
+`Pry.config.exception_handler` is an option determining the exception handler object - the
+`Proc` responsible for dealing with exceptions raised by user input to
+the REPL.
+
+Two  parameters are passed to the exception handler Proc: these  are the output
+object for the current session and the exception object that was
+raised inside the Pry session. As mentioned in the <a href="#Config_print">print object</a>
+section (above) it is important you write to the `output` object and
+not just stdout.
+
+**Global default:** This option defines a global default that can be overriden by Pry
+instances. See <a href="#Config_local_vs_global">Local vs global customization</a>
+
+**Default value:** `Pry::DEFAULT_EXCEPTION_HANDLER`
+
+Example: Show the full backtrace when an exception is raised
+
+```ruby
+Pry.exception_handler = proc do |output, exception|
+                          output.puts "#{exception.class}: #{exception.message}"
+                          output.puts "backtrace: #{e.backtrace}"
+                        end
+```
+
+Example: Overriding the global default at instantiation
+
+```
+Pry.start binding, :exception_handler => proc { |output, exception| output.puts exception.backtrace }
 ```
 
 <a href="#Back_to_top">Back to top</a>
