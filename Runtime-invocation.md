@@ -22,7 +22,7 @@ The standard (and recommended) way to invoke Pry at runtime is to use
 `binding.pry`. Starting Pry this way ensures that all local variables
 and other relevant state (such as [default definee and
 cref](http://yugui.jp/articles/846)) are inherited by the session. It
-also causes the `whereami` command to be invoked automatically - and
+also causes the <a href="#Whereami">`whereami`</a> command to be invoked automatically - and
 so the surounding context of the session (a few lines either side of the
 invocation line) are displayed for the user.
 
