@@ -253,7 +253,7 @@ Pry.start binding, :prompt => [proc { "ENTER INPUT> " }, proc { "MORE INPUT REQU
 object from which Pry retrieves its lines of input. Pry accepts any object that implements the `readline` method. This includes `IO` objects, `StringIO`, `Readline`, `File` and custom objects.
 
 Note it is important to ensure that the last line of input is `exit`
-if you are running non-interactively the input object will be reset
+if you are running non-interactively as the input object will be reset
 to `Pry.config.input` on `EOF` and potentially loop forever waiting
 for input.
 

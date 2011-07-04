@@ -18,7 +18,7 @@
 N/A:
 
 * [Plugins](https://github.com/pry/pry/wiki/Plugins)
-* [The command system]()
+* [The command system](https://github.com/pry/pry/wiki/Command-system)
 * [Managing history](https://github.com/pry/pry/wiki/History)
 * [Using Pry with rails]()
 
