@@ -17,6 +17,7 @@
 * <a href="#Config_output">The output object</a>
 * <a href="#Config_print">The print object</a>
 * <a href="#Config_exception">The exception handler</a>
+* <a href="#Config_commands">The command set object</a>
 * <a href="#Config_runtime">Runtime customization</a>
 
 [Back to Main Menu](https://github.com/pry/pry/wiki)
@@ -26,9 +27,7 @@
 Pry allows a fair degree of customization via an easy to use
 API. Such customizations may be inserted in a user's
 [`.pryrc`](https://github.com/pry/pry/wiki/Pry-rc) file, or even
-[distributed as a plugin](https://github.com/pry/pry/wiki/Plugins).
-
-We list below a number of config options and demonstrate how they can be used to
+[distributed as a plugin](https://github.com/pry/pry/wiki/Plugins). We list below a number of config options and demonstrate how they can be used to
 customize Pry.
 
 Note that some config options only define a default value which
@@ -354,6 +353,37 @@ Example: Overriding the default at instantiation
 
 ```
 Pry.start binding, :exception_handler => proc { |output, exception| output.puts exception.backtrace }
+```
+
+<a href="#Back_to_top">Back to top</a>
+
+<a name="Config_commands">
+### The command set object
+
+`Pry.config.commands` is an option determining the commands object - the
+command set (`Pry::CommandSet`) responsible for providing the commands
+for the session.
+
+**Default value:** `Pry::Commands`
+
+More detailed information on Pry commands can be found in the [commands section](https://github.com/pry/pry/wiki/Commands-system)
+
+Example: Show the full backtrace when an exception is raised
+
+```ruby
+Pry.config.commands = Pry::CommandSet.new do
+                 import_from Pry::Commands, "ls"
+
+                 command "greet" do |name|
+                   output.puts "hello #{name}"
+                 end
+               end
+```
+
+Example: Overriding the default at instantiation
+
+```
+Pry.start binding, :commands => Pry::ExtendedCommands::Experimental
 ```
 
 <a href="#Back_to_top">Back to top</a>
