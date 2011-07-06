@@ -284,8 +284,7 @@ All commands can access a few special methods:
   session `output` goes to the same place.
 * `target` - The target method returns the Binding object the Pry
   session is currently active on - useful when your commands need to
-  manipulate or examine the state of the object. E.g, the "ls" command
-  is implemented as follows
+  manipulate or examine the state of the object.
 * `eval_string` - The cumulative lines of input for multi-line
   input. Modifying this modifies the input buffer (used by commands
   such as `amend-line`)
