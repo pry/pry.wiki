@@ -326,7 +326,7 @@ command set but do not want to modify that set.
 Example:
 
 ```ruby
-Pry::CommandSet.new do
+cs = Pry::CommandSet.new do
   import Pry::DefaultCommands::Input
   import Pry::ExtendedCommands::Experimental
 end
@@ -347,7 +347,7 @@ commands to import.
 Example:
 
 ```ruby
-Pry::CommandSet.new do
+cs = Pry::CommandSet.new do
   import_from Pry::Commands, "ls", "cd", "show-method"
   import Pry::ExtendedCommands::Experimental
 end
@@ -365,7 +365,7 @@ keep only a portion of the imported commands.
 Example:
 
 ```ruby
-Pry::CommandSet.new do
+cs = Pry::CommandSet.new do
   import Pry::Commands
   delete "nesting", "jump-to"
 end
@@ -381,7 +381,7 @@ The `run` command invokes one command from within another. The first parameter i
 Example:
 
 ```ruby
-Pry::CommandSet.new do
+cs = Pry::CommandSet.new do
   import Pry::Commands
   command "ls-with-hello" do
     output.puts "hello!"
@@ -404,7 +404,7 @@ the description of the original command is used.
 Example:
 
 ```ruby
-Pry::CommandSet.new do
+cs = Pry::CommandSet.new do
   import Pry::Commands
   alias_command "help2", "help", "An alias of help"
 end
@@ -420,7 +420,7 @@ The desc method is used to give a command a new description. The first parameter
 Example:
 
 ```ruby
-Pry::CommandSet.new do
+cs - Pry::CommandSet.new do
   import Pry::Commands
   desc "ls", "I changed the description of ls"
 end
