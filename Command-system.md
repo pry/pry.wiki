@@ -1,4 +1,3 @@
-
 # Command system
 
 <a name="Back_to_top">
@@ -227,8 +226,8 @@ look up the command in `help` and `show-command`.
 <a name="Command_interpolation">
 ### Command Interpolation
 
-As discussed cursorily in [Accessing the system
-shell](https://github.com/pry/pry/wiki/Shell-Integration) we can
+As discussed cursorily in [accessing the system
+shell](https://github.com/pry/pry/wiki/Shell-Integration#Execute_shell_commands) we can
 directly interpolate Ruby code into commands through the use of the
 standard `#{}` syntax.
 
