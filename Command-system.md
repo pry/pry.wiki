@@ -279,12 +279,11 @@ pry(main)>
 All commands can access a few special methods:
 
 * `output` -  The `output` method returns the `output` object for the
-  active pry session. Ensuring that your commands invoke `puts` on
+  active Pry session. Ensuring that your commands invoke `puts` on
   this rather than using the top-level `puts` will ensure that all your
   session `output` goes to the same place.
-* `target` - The target method returns the Binding object the Pry
-  session is currently active on - useful when your commands need to
-  manipulate or examine the state of the object.
+* `target` - The `target` method returns the `Binding` object for the
+  active Pry session.
 * `eval_string` - The cumulative lines of input for multi-line
   input. Modifying this modifies the input buffer (used by commands
   such as `amend-line`)
