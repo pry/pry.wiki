@@ -14,11 +14,11 @@
 * [The live help system](https://github.com/pry/pry/wiki/Live-help)
 * [Editor integration](https://github.com/pry/pry/wiki/Editor-integration)
 * [Customization and configuration](https://github.com/pry/pry/wiki/Customization-and-configuration)
+* [The command system](https://github.com/pry/pry/wiki/Command-system)
 
 N/A:
 
 * [Plugins](https://github.com/pry/pry/wiki/Plugins)
-* [The command system](https://github.com/pry/pry/wiki/Command-system)
 * [Managing history](https://github.com/pry/pry/wiki/History)
 * [Using Pry with rails]()
 

@@ -366,9 +366,9 @@ for the session.
 
 **Default value:** `Pry::Commands`
 
-More detailed information on Pry commands can be found in the [commands section](https://github.com/pry/pry/wiki/Commands-system)
+More detailed information on Pry commands can be found in the [commands section](https://github.com/pry/pry/wiki/Command-system)
 
-Example: Show the full backtrace when an exception is raised
+Example:
 
 ```ruby
 Pry.config.commands = Pry::CommandSet.new do
