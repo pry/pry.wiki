@@ -2,15 +2,18 @@
 # Command system
 
 <a name="Back_to_top">
-## Quick Menu:
+### Quick Menu:
 
 * <a href="#Invoking_commands">Invoking commands</a>
 * <a href="#Commandset">Command Sets</a>
-* <a href="#Command_method">The `command` method</a>
+* <a href="#Command_method">The `command` method (overview)</a>
+* <a href="#Command_options">Command options</a>
+* <a href="#Command_regexp">Regexp commands</a>
+* <a href="#Command_interpolation">Command interpolation</a>
 
 [Back to Main Menu](https://github.com/pry/pry/wiki)
 
-## Overview
+### Overview
 
 The command system is a unique feature that sets Pry apart from other
 REPLs. Pry commands are not methods, instead they are special strings that
@@ -24,7 +27,7 @@ are parsed and processed before normal Ruby code. Commands were chosen over meth
   lines of input in the multi-line buffer.
 
 <a name="Invoking_commands">
-## Invoking commands
+### Invoking commands
 
 Simply enter the name of the command at the prompt with no preceding
 space and the command will be invoked:
@@ -54,7 +57,7 @@ pry(main)>  ls
 <a href="#Back_to_top">Back to top</a>
 
 <a name="Commandset">
-## Command sets
+### Command sets
 
 Commands are organized into command sets. We define a new command set
 using `Pry::CommandSet.new`. We can optionally pass a block defining the commands we want in that set, if no block is passed we simply get an empty set (which we can
@@ -75,8 +78,8 @@ end
 ```
 
 Command sets also allow you to define helper modules. These are
-modules that define auxillary methods for use by commands in that
-command set:
+modules with auxillary methods for use by commands in that
+set:
 
 Example:
 
@@ -94,10 +97,10 @@ command_set = Pry::CommandSet.new do
 end
 ```
 
-<a name="Command_method">
-## The `command` method
+<a href="#Back_to_top">Back to top</a>
 
-### Overview
+<a name="Command_method">
+### The `command` method (an overview)
 
 The `command` method is an instance method of `Pry::CommandSet` and it
 defines a new command. The first parameter to `command` is the name of the command
@@ -122,7 +125,10 @@ command "hello" do |x, y, z|
 end
 ```
 
-### Options
+<a href="#Back_to_top">Back to top</a>
+
+<a name="Command_options">
+### Command Options
 
 The `command` method also accepts an options hash after the
 description parameter, the supported options are as follows:
@@ -153,6 +159,7 @@ pry(main)> add-numbers 1 2 3 4 5
 pry(main)>
 ```
 
+<a name="Command_regexp">
 ### Regexp commands
 
 As well as strings, commands can also be regular expressions. When the
@@ -188,6 +195,55 @@ From above, it is important to provide a `:listing` option when
 defining Regexp commands, without a `:listing` it is impossible to
 look up the command in `help` and `show-command`.
 
+<a href="#Back_to_top">Back to top</a>
 
+<a name="Command_interpolation">
+### Command Interpolation
 
+As discussed cursorily in [Accessing the system
+shell](https://github.com/pry/pry/wiki/Shell-Integration) we can
+directly interpolate Ruby code into commands through the use of the
+standard `#{}` syntax.
+
+If you do not wish your command to support interpolation then simply pass the `:interpolation => false` option when defining the command.
+
+Example:
+
+```
+pry(main)> x = "Pry#rep"
+=> "Pry#rep"
+pry(main)> show-method #{x}
+
+From: /Users/john/.rvm/gems/ruby-1.9.2-p180/gems/pry-0.9.2/lib/pry/pry_instance.rb @ line 191:
+Number of lines: 6
+
+def rep(target=TOPLEVEL_BINDING)
+  target = Pry.binding_for(target)
+  result = re(target)
+
+  show_result(result) if should_print?
+end
+```
+
+Example: We can even interpolate the command name itself
+
+```
+pry(main)> x = "show"
+=> "show"
+pry(main)> y = "doc"
+=> "doc"
+pry(main)> #{x}-#{y} puts
+
+From: io.c in Ruby Core (C Method):
+Number of lines: 3
+
+signature: puts(*)
+
+Equivalent to
+
+    $stdout.puts(obj, ...)
+pry(main)>
+```
+
+<a href="#Back_to_top">Back to top</a>
 
