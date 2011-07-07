@@ -16,6 +16,7 @@
 * <a href="#Command_run">The `run` method</a>
 * <a href="#Command_alias">The `alias_command` method</a>
 * <a href="#Command_desc">The `desc` method</a>
+* <a href="#Command_conventions">Command conventions</a>
 
 [Back to Main Menu](https://github.com/pry/pry/wiki)
 
@@ -424,6 +425,103 @@ cs - Pry::CommandSet.new do
   import Pry::Commands
   desc "ls", "I changed the description of ls"
 end
+```
+
+<a href="#Back_to_top">Back to top</a>
+
+<a name="Command_conventions">
+### Command conventions
+
+When you define your own commands and especially if you distribute
+them as plugins it is important you follow a few conventions.
+
+**Ensure all output goes to the `output` object**
+
+Ensuring that you use `output.puts` and not just the top-level `puts`
+allows all Pry output to be redirected by the user.
+
+Example:
+
+```ruby
+command "greet" do |name|
+  output.puts "hello #{name}"
+end
+```
+
+**Provide non-color variation**
+
+If your command uses colored output please ensure that you provide a
+non-color variation. Use the `Pry.config.color` option to determine
+whether color should be used.
+
+```ruby
+command "greet" do |text|
+  output.puts Pry.config.color ? "\e[1m#{text}\e[0m" : text
+end
+```
+
+**Use hyphens not underscores for long command names**
+
+Commands are not methods, so to further distinguish them from
+methods (and avoid conflict) it is recommended to segment long names
+with hyphens rather than underscores.
+
+```ruby
+command "long-command-name" do
+  output.puts "a long name"
+end
+```
+
+**Provide a `listing` for Regexp commands**
+
+<a href="#Command_regexp">Regexp commands</a> need a 'listing' name if they are to be looked up by
+commands such as `help` and `show-command`.
+
+Example:
+
+```ruby
+command /\.(.*)/, "Invoke a shell command", :listing => "shell-command" do |cmd|
+  system(cmd)
+end
+
+```
+
+**Use Slop for option parsing**
+
+If your command needs to perform option parsing it is recommended you
+use [Slop](http://github.com/injekt/slop). Also note that you need to
+set the arguments to `*args`.
+
+Example:
+
+Code:
+
+```ruby
+command "hello", "Command to test options"  do |*args|
+  Slop.parse!(args.compact) do |opt|
+    opt.on :t, :test, "Testing options." do
+      output.puts "Testing 1,2,3..."
+    end
+    opt.on :h, :help, "This message." do
+      output.puts opt
+    end
+  end
+end
+```
+
+Pry session:
+
+```
+pry(main)> help hello
+Command to test options
+pry(main)> hello -t
+Testing 1,2,3...
+pry(main)> hello -h
+options:
+
+    -t, --test      Testing options.
+    -h, --help      This message.
+pry(main)>
 ```
 
 <a href="#Back_to_top">Back to top</a>
