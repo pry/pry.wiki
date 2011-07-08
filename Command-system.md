@@ -342,7 +342,7 @@ end
 
 The `import_from` method enables you to specifically select which
 commands will be copied across from another command set. Useful when
-you only want a small number of commands and so inheriting and then
+you only want a small number of commands and so importing and then
 deleting would be inefficient. The first parameter to `import_from` is
 the class to import from and the other paramters are the names of the
 commands to import.
