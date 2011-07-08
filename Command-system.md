@@ -189,7 +189,7 @@ pry(main)>
 <a name="Command_regexp">
 ### Regexp commands
 
-As well as strings, commands can also be regular expressions. When the
+As well as strings, commands can be regular expressions. When the
 command is a regular expression the capture groups are passed as
 parameters into the associated command block. Note that the capture
 groups are passed to the block before the ordinary parameters.
