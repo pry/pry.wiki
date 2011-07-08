@@ -186,6 +186,8 @@ pry(main)> add-numbers 1 2 3 4 5
 pry(main)>
 ```
 
+<a href="#Back_to_top">Back to top</a>
+
 <a name="Command_regexp">
 ### Regexp commands
 
