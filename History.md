@@ -22,10 +22,8 @@
 
 The ability to control history is a useful feature in itself, but it
 becomes indispensable when your REPL sessions become large or
-complicated.
-
-Pry provides rich history management, enabling you to load, save,
-view, and replay history, amongst other things.
+complicated. As a result, Pry provides rich history management, enabling you to load, save,
+view, and replay history, among other things.
 
 <a name="History_file">
 ### The history file
