@@ -13,6 +13,7 @@
 * <a href="#Hist_replay">The `replay` option</a>
 * <a href="#Hist_exclude">The `exclude` option</a>
 * <a href="#Hist_save">The `save` option</a>
+* <a href="#Hist_show">The `show` option</a>
 * <a href="#Hist_clear">The `clear` option</a>
 
 [Back to Main Menu](https://github.com/pry/pry/wiki)
@@ -162,4 +163,144 @@ pry(main)> hist --head 3
 2: ? describe
 ```
 
+<a href="#Back_to_top">Back to top</a>
 
+<a name="#Hist_replay">
+### The `replay` option
+
+The `--replay A..B` option allows us to replay lines of history. It
+accepts either a single line number or a range of numbers. It even
+allows replaying of incomplete multi line expressions.
+
+Example:
+
+```
+pry(main)> hist --tail 3
+7000: puts "hello world";
+7001: puts "good evening world";
+7002: hist --tail 3
+pry(main)> hist --replay 7000
+hello world
+```
+
+Example: Replaying an incomplete multi-line expression
+
+```
+pry(main)> hist --tail 6
+7008: class Evening
+7009:   def sundown
+7010:     puts "goodnight"
+7011:   end
+7012: end
+7013: hist --tail 6
+pry(main)> hist --replay 7008..7011
+pry(main)*   def moonout
+pry(main)*     puts "dog's bark"
+pry(main)*   end
+pry(main)* end;
+pry(main)> Evening.new.moonout;
+dog's bark
+pry(main)>
+```
+
+<a href="#Back_to_top">Back to top</a>
+
+<a name="#Hist_exclude">
+### The `exclude` option
+
+The `--exclude` option displays all lines of history except those that
+are Pry commands.
+
+Example: Comparision of `hist` with and without `--exclude`
+
+```
+pry(main)> hist
+0: hist
+1: ls -m
+2: show-method Gem.ruby
+3: hist
+4: puts "testing: 1, 2, 3..."
+5: 1 + 3
+6: hist
+pry(main)> hist --exclude
+4: puts "testing: 1, 2, 3..."
+5: 1 + 3
+pry(main)>
+```
+
+<a href="#Back_to_top">Back to top</a>
+
+<a name="#Hist_save">
+### The `save` option
+
+The `--save [A..B] FILE` option allows you to save lines from the
+history buffer to a file. If the range is left out the entire history is
+saved to the specified file. Note that an implied `--exclude` is
+performed on the lines before saving -- only valid Ruby code is saved.
+
+Example:
+
+```
+pry(main)> hist
+0: hist
+1: ls -m
+2: show-method Gem.ruby
+3: hist
+4: puts "testing: 1, 2, 3..."
+5: 1 + 3
+6: hist
+7: hist --exclude
+8: hist -h
+9: hist
+pry(main)> hist --save 4..5 test.rb
+Saving history in /Users/john/ruby/projects/pry.wiki/test.rb ...
+... history saved.
+pry(main)> cat test.rb
+puts "testing: 1, 2, 3..."
+1 + 3
+pry(main)>
+```
+
+<a href="#Back_to_top">Back to top</a>
+
+<a name="#Hist_show">
+### The `show` option
+
+The `--show A..B` options displays the line or range of lines to the
+user. May be useful when used after the `--grep` option and before the
+`--replay` option.
+
+Example:
+
+```
+pry(main)> hist --show 2..5
+2: show-method Gem.ruby
+3: hist
+4: puts "testing: 1, 2, 3..."
+5: 1 + 3
+pry(main)>
+```
+
+<a href="#Back_to_top">Back to top</a>
+
+<a name="#Hist_clear">
+### The `clear` option
+
+The `--clear` option clears all history. Be careful when using this as
+exiting the session with `Pry.config.history.should_save` set to `true`
+will also clear your on-disk history.
+
+If you want to clear history just for the session then ensure that you
+set `Pry.config.history.should_save = false` before ending the session.
+
+Example:
+
+```
+pry(main)> hist --clear
+History cleared.
+pry(main)> hist
+0: hist
+pry(main)>
+```
+
+<a href="#Back_to_top">Back to top</a>
