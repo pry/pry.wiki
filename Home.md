@@ -9,6 +9,7 @@
 * [Accessing the system shell](https://github.com/pry/pry/wiki/Shell-Integration)
 * [Viewing source code](https://github.com/pry/pry/wiki/Source-browsing)
 * [Viewing documentation](https://github.com/pry/pry/wiki/Documentation-browsing)
+* [Managing history](https://github.com/pry/pry/wiki/History)
 * [The .pryrc file](https://github.com/pry/pry/wiki/Pry-rc)
 * [Runtime invocation](https://github.com/pry/pry/wiki/Runtime-invocation)
 * [The live help system](https://github.com/pry/pry/wiki/Live-help)
@@ -19,7 +20,6 @@
 N/A:
 
 * [Plugins](https://github.com/pry/pry/wiki/Plugins)
-* [Managing history](https://github.com/pry/pry/wiki/History)
 * [Using Pry with rails]()
 
 **Screencasts**

@@ -20,9 +20,14 @@
 
 ### Overview
 
-Pry provides fairly comprehensive control over hisotry
+The ability to control history is a useful feature in itself, but it
+becomes indispensable when your REPL sessions become large or
+complicated.
 
-<a name="#History_file">
+Pry provides rich history management, enabling you to load, save,
+view, and replay history, amongst other things.
+
+<a name="History_file">
 ### The history file
 
 As stated in the <a href="https://github.com/pry/pry/wiki/Customization-and-configuration#Config_history">customization</a> section
@@ -44,7 +49,7 @@ Pry.config.history.file = "~/.irb_history"
 
 <a href="#Back_to_top">Back to top</a>
 
-<a name="#Loading_history">
+<a name="Loading_history">
 ### Loading history
 
 The `Pry.config.history.should_load` option determines whether history
@@ -66,7 +71,7 @@ Pry.config.history.should_load = false
 
 <a href="#Back_to_top">Back to top</a>
 
-<a name="#Saving_history">
+<a name="Saving_history">
 ### Saving history
 
 The `Pry.config.history.should_save` option determines whether history
@@ -85,7 +90,7 @@ Pry.config.history.should_save = false
 
 <a href="#Back_to_top">Back to top</a>
 
-<a name="#Hist_overview">
+<a name="Hist_overview">
 ### The `hist` command (overview)
 
 The `hist` command is the primary interface to your Pry history. The
@@ -113,7 +118,7 @@ pry(main)> hist
 
 <a href="#Back_to_top">Back to top</a>
 
-<a name="#Hist_grep">
+<a name="Hist_grep">
 ### The `grep` option
 
 When the `--grep REGEX` option is passed to `hist` only those lines
@@ -127,7 +132,7 @@ pry(main)> hist --grep desc
 
 <a href="#Back_to_top">Back to top</a>
 
-<a name="#Hist_tail">
+<a name="Hist_tail">
 ### The `tail` option
 
 When the `--tail N` option is passed to `hist` only the last `N` lines
@@ -147,7 +152,7 @@ pry(main) hist --tail 5
 
 <a href="#Back_to_top">Back to top</a>
 
-<a name="#Hist_head">
+<a name="Hist_head">
 ### The `head` option
 
 When the `--head N` option is passed to `hist` only the first `N` lines
@@ -165,7 +170,7 @@ pry(main)> hist --head 3
 
 <a href="#Back_to_top">Back to top</a>
 
-<a name="#Hist_replay">
+<a name="Hist_replay">
 ### The `replay` option
 
 The `--replay A..B` option allows us to replay lines of history. It
@@ -205,7 +210,7 @@ pry(main)>
 
 <a href="#Back_to_top">Back to top</a>
 
-<a name="#Hist_exclude">
+<a name="Hist_exclude">
 ### The `exclude` option
 
 The `--exclude` option displays all lines of history except those that
@@ -230,7 +235,7 @@ pry(main)>
 
 <a href="#Back_to_top">Back to top</a>
 
-<a name="#Hist_save">
+<a name="Hist_save">
 ### The `save` option
 
 The `--save [A..B] FILE` option allows you to save lines from the
@@ -263,7 +268,7 @@ pry(main)>
 
 <a href="#Back_to_top">Back to top</a>
 
-<a name="#Hist_show">
+<a name="Hist_show">
 ### The `show` option
 
 The `--show A..B` options displays the line or range of lines to the
@@ -283,7 +288,7 @@ pry(main)>
 
 <a href="#Back_to_top">Back to top</a>
 
-<a name="#Hist_clear">
+<a name="Hist_clear">
 ### The `clear` option
 
 The `--clear` option clears all history. Be careful when using this as
