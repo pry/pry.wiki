@@ -14,7 +14,7 @@
 Pry can be extended by way of plugins. A plugin is very simple - it is
 just a gem that is automatically required when a Pry session starts.
 
-<a name="Plugin_creations">
+<a name="Plugin_what_is">
 ### What is a plugin?
 
 A valid Pry plugin is a gem that has the `pry-` prefix (such as the
@@ -110,6 +110,6 @@ All of the above applies equally when invoking Pry at runtime, simply
 put the relevants calls to the `Pry.plugins` API before you first
 invoke Pry.
 
-
+<a href="#Back_to_top">Back to top</a>
 
 
