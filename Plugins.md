@@ -85,7 +85,7 @@ Pry.config.should_load_plugins = false
 
 For finer grained control over plugins, individual plugin loading can
 be turned on and off. The following can be performed in either your
-`.pryec` file or in the code before you start your session (when
+`.pryrc` file or in the code before you start your session (when
 invoking at runtime).
 
 **Disabling a specific plugin**
