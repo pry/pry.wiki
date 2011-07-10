@@ -156,7 +156,7 @@ Pry.config.editor = proc { |file, line| "emacsclient #{file} +#{line}"
 whether plugins should be loaded. Setting it to `false` disables
 plugin loading.
 
-It maybe be useful to set this option in your [`.pryrc`
+It may be useful to set this option in your [`.pryrc`
 file](https://github.com/pry/pry/wiki/Pry-rc) or in your program when [invoking Pry at
 runtime](https://github.com/pry/pry/wiki/Runtime-invocation)
 
