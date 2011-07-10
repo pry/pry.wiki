@@ -16,10 +16,10 @@
 * [Editor integration](https://github.com/pry/pry/wiki/Editor-integration)
 * [Customization and configuration](https://github.com/pry/pry/wiki/Customization-and-configuration)
 * [The command system](https://github.com/pry/pry/wiki/Command-system)
+* [Plugins](https://github.com/pry/pry/wiki/Plugins)
 
 N/A:
 
-* [Plugins](https://github.com/pry/pry/wiki/Plugins)
 * [Using Pry with rails]()
 
 **Screencasts**

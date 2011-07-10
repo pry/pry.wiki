@@ -3,46 +3,113 @@
 <a name="Back_to_top">
 ### Quick Menu:
 
-* <a href="#Plugin_creation">Creating a plugin</a>
-* <a href="#Load_suppress">Loading and suppression</a>
+* <a href="#Plugin_what_is">What is a plugin?</a>
+* <a href="#Load_suppress">Loading and suppression (all plugins)</a>
+* <a href="#Load_suppress_per_plugin">Loading and suppression (per plugin)</a>
 
 [Back to Main Menu](https://github.com/pry/pry/wiki)
 
 ### Overview
 
-Pry can be extended by way of plugins. A plugin is just a gem that is
-automatically required when a Pry session starts.
+Pry can be extended by way of plugins. A plugin is very simple - it is
+just a gem that is automatically required when a Pry session starts.
 
 <a name="Plugin_creations">
 ### What is a plugin?
 
 A valid Pry plugin is a gem that has the `pry-` prefix (such as the
 [`pry-doc`](https://rubygems.org/gems/pry-doc) gem). There must also
-be a `pry-PLUGINNAME.rb` file in the `lib/` folder of the gem.
-
-The functionality provided by a plugin is typically by way of the Pry
+be a `pry-PLUGINNAME.rb` file in the `lib/` folder of the gem. The
+functionality provided by a plugin is typically implemented by way of the
 [customization](https://github.com/pry/pry/wiki/Customization-and-configuration)
-and [command system](https://github.com/pry/pry/wiki/Command-system)
-APIs.
+and [command system](https://github.com/pry/pry/wiki/Command-system) APIs.
 
 In the following example, assume we have created a gem called
-`pry-plugin_sample` that has the file `pry-plugin_sample.rb` in the
+`pry-sample` that has the file `pry-sample.rb` in the
 `lib/` folder.
 
-Example: Contents of `pry-plugin_sample.rb`
+Example: Contents of `lib/pry-sample.rb`
 
 ```ruby
-Pry.prompt = proc { "Sample Plugin Prompt> " }
+Pry.config.prompt = proc { "Sample Plugin Prompt> " }
 ```
 
-From above, the `pry-plugin_sample` gem is a valid Pry plugin. Once it
+From above, the `pry-sample` gem is a valid Pry plugin. Once it
 is installed it will be required automatically by Pry and the Pry
 prompt will be set to `Sample Plugin Prompt>`
 
 <a href="#Back_to_top">Back to top</a>
 
 <a name="Load_suppress">
-### Loading and suppression
+### Loading and suppression (all plugins)
+
+If a Pry plugin is installed (i.e a gem with the `pry-` prefix) it will be
+loaded automatically when a session starts. As stated in the [`.pryrc`
+section](https://github.com/pry/pry/wiki/Pry-rc#Load_suppress),
+plugins are loaded _after_ the `.pryrc` file is loaded but _before_
+history is loaded; this means that plugin loading can be controlled in
+the `.pryrc` file; it also means that plugins can control the
+configuration of [history](https://github.com/pry/pry/wiki/History).
+
+As plugins are loaded automatically, suppression of plugin
+loading must be explicit:
+
+**Command line suppression**
+
+From the command-line all plugin loading can be suppressed using the
+`--no-plugins` switch:
+
+Example: Suppress all plugin loading from command line
+
+```
+crow:~ john$ pry --no-plugins
+```
+
+**Runtime suppression**
+
+If [invoking Pry at runtime](https://github.com/pry/pry/wiki/Runtime-invocation) you can
+disable Plugin loading by using the `Pry.config.should_load_plugins`
+configuration option:
+
+Example: Disable plugin loading at runtime
+
+```ruby
+Pry.config.should_load_plugins = false
+```
+
+<a href="#Back_to_top">Back to top</a>
+
+<a name="Load_suppress_per_plugin">
+### Loading and suppression (per plugin)
+
+For finer grained control over plugins, individual plugin loading can
+be turned on and off.
+
+**Disabling a specific plugin**
+
+An individual plugin can be disabled (leaving other plugins enabled) by using the `Pry.plugins` API:
+
+Example: Disable only the `pry-doc` plugin
+
+```ruby
+Pry.plugins["doc"].disable!
+```
+
+**Forcing activation of specific plugins**
+
+Alternatively, if you invoke the Pry executable with the
+`--no-plugins` switch you can still activate specific plugins.
+
+Example:
+
+```ruby
+Pry.plugins["doc"].activate!
+```
+
+All of the above applies equally when invoking Pry at runtime, simply
+put the relevants calls to the `Pry.plugins` API before you first
+invoke Pry.
+
 
 
 
