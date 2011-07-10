@@ -15,7 +15,7 @@ The `.pryrc` file is analogous to the `.irbrc` file for IRB.  You can use the `.
 <a name="Load_suppress">
 ### Loading and suppression
 
-The `.pryrc` file is the first file loaded after Pry is initialized but before a session starts. Notably, the `.pryrc` file is loaded *before* plugins and Readline history are loaded, giving you an opportunity to control these two features (this will be discussed in greater depth in the [customization section](https://github.com/pry/pry/wiki/Customization-and-configuration)).
+The `.pryrc` file is the first file loaded after Pry is initialized but before a session starts. Notably, the `.pryrc` file is loaded *before* plugins and Readline history are loaded, giving you an opportunity to control these two features.
 
 Suppression of `.pryrc` from loading:
 
@@ -41,7 +41,13 @@ binding.pry
 
 Nearly every aspect of Pry can be customized in the `.pryrc` file; we can change the prompt, add or delete commands, disable certain plugins, configure Readline history loading, turn off colors and paging, and so on.
 
-In the example below we `import` the Experimental command set, turn off paging and color, define a new command, turn off history saving, and change the prompt:
+In the example below we
+[`import`](https://github.com/pry/pry/wiki/Command-system#Command_import)
+the Experimental command set, turn off paging and color, define a new
+command, turn off history saving, and change the prompt (these options
+explained further in the
+[customization](https://github.com/pry/pry/wiki/Customization-and-configuration)
+and [commands](https://github.com/pry/pry/wiki/Command-system) sections):
 
 Example:
 
