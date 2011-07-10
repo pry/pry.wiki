@@ -52,13 +52,13 @@ and [commands](https://github.com/pry/pry/wiki/Command-system) sections):
 Example:
 
 ```ruby
-Pry.commands.import Pry::ExtendedCommands::Experimental
+Pry.config.commands.import Pry::ExtendedCommands::Experimental
 
 Pry.config.pager = false
 
 Pry.config.color = false
 
-Pry.commands.command "add", "Add a list of numbers together" do |*args|
+Pry.config.commands.command "add", "Add a list of numbers together" do |*args|
   output.puts "Result is: #{args.map(&:to_i).inject(&:+)}"
 end
 

@@ -283,7 +283,7 @@ All commands can access a few special methods:
 
 * `output` -  The `output` method returns the `output` object for the
   active Pry session. Ensuring that your commands invoke `puts` on
-  this rather than using the top-level `puts` will ensure that all your
+  this rather than using the top-level `puts` will make sure that all your
   session `output` goes to the same place.
 * `target` - The `target` method returns the `Binding` object for the
   active Pry session.
@@ -379,7 +379,7 @@ end
 <a name="Command_run">
 ### The `run` method
 
-The `run` command invokes one command from within another. The first parameter is the name of the command to invoke and the remainder of the parameters will be passed on to the command being invoked:
+The `run` method invokes one command from within another. The first parameter is the name of the command to invoke and the remainder of the parameters will be passed on to the command being invoked:
 
 Example:
 
