@@ -43,7 +43,7 @@ prompt will be set to `Sample Plugin Prompt>`
 <a name="Load_suppress">
 ### Loading and suppression (all plugins)
 
-If a Pry plugin is installed (i.e a gem with the `pry-` prefix) it will be
+If a Pry plugin is installed (i.e a gem with the `pry-` prefix is installed) it will be
 loaded automatically when a session starts. As stated in the [`.pryrc`
 section](https://github.com/pry/pry/wiki/Pry-rc#Load_suppress),
 plugins are loaded _after_ the `.pryrc` file is loaded but _before_
@@ -107,7 +107,7 @@ Pry.plugins["doc"].activate!
 ```
 
 All of the above applies equally when invoking Pry at runtime, simply
-put the relevants calls to the `Pry.plugins` API before you first
+put the relevant calls to the `Pry.plugins` API before you first
 invoke Pry.
 
 <a href="#Back_to_top">Back to top</a>
