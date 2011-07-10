@@ -127,7 +127,7 @@ binding.pry
 ```
 
 We can also perform deeper customizations, such as using a different
-command set, or changing the prompt. To perform these customizations we
+[command set](https://github.com/pry/pry/wiki/Command-system#Commandset), or changing the prompt. To perform these customizations we
 need to invoke Pry slightly differently so that we can pass these
 parameters in:
 

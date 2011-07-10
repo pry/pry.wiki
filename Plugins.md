@@ -13,14 +13,16 @@
 ### Overview
 
 Pry can be extended by way of plugins. A plugin is very simple - it is
-just a gem that is automatically required when a Pry session starts.
+just a gem that is automatically loaded  when a Pry session starts.
+Plugins can be used to modify almost any aspect of Pry.
+
 
 <a name="Plugin_what_is">
 ### What is a plugin?
 
 A valid Pry plugin is a gem that has the `pry-` prefix (such as the
 [`pry-doc`](https://rubygems.org/gems/pry-doc) gem). There must also
-be a `pry-PLUGINNAME.rb` file in the `lib/` folder of the gem. The
+be a `.rb` file of the same name in the `lib/` folder of the gem. The
 functionality provided by a plugin is typically implemented by way of the
 [customization](https://github.com/pry/pry/wiki/Customization-and-configuration)
 and [command system](https://github.com/pry/pry/wiki/Command-system) APIs.

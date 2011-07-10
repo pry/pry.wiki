@@ -39,7 +39,7 @@ of these places. You can also change it any point before you start Pry when [inv
 
 The default history file is `~/.pry_history`
 
-Example: Use irb's history file
+Example: Use irb's history file instead
 
 ```ruby
 Pry.config.history.file = "~/.irb_history"
