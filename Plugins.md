@@ -6,6 +6,7 @@
 * <a href="#Plugin_what_is">What is a plugin?</a>
 * <a href="#Load_suppress">Loading and suppression (all plugins)</a>
 * <a href="#Load_suppress_per_plugin">Loading and suppression (per plugin)</a>
+* <a href="#Plugin_listing">List installed plugins</a>
 
 [Back to Main Menu](https://github.com/pry/pry/wiki)
 
@@ -83,7 +84,9 @@ Pry.config.should_load_plugins = false
 ### Loading and suppression (per plugin)
 
 For finer grained control over plugins, individual plugin loading can
-be turned on and off.
+be turned on and off. The following can be performed in either your
+`.pryec` file or in the code before you start your session (when
+invoking at runtime).
 
 **Disabling a specific plugin**
 
@@ -106,10 +109,23 @@ Example:
 Pry.plugins["doc"].activate!
 ```
 
-All of the above applies equally when invoking Pry at runtime, simply
-put the relevant calls to the `Pry.plugins` API before you first
-invoke Pry.
-
 <a href="#Back_to_top">Back to top</a>
 
+<a name="Plugin_listing">
+### List installed plugins
 
+Simply invoke the Pry executable with the `--installed-plugins`
+switch.
+
+Example:
+
+```
+crow:~ john$ pry --installed-plugins
+Installed Plugins:
+--
+doc               Provides YARD and extended documentation support for Pry
+git               A Ruby-aware git layer
+crow:~ john$
+```
+
+<a href="#Back_to_top">Back to top</a>
