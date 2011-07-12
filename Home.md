@@ -18,10 +18,6 @@
 * [The command system](https://github.com/pry/pry/wiki/Command-system)
 * [Plugins](https://github.com/pry/pry/wiki/Plugins)
 
-N/A:
-
-* [Using Pry with rails]()
-
 **Screencasts**
 
 * [Introductory screencast on the basics](http://vimeo.com/23535249)
@@ -29,5 +25,4 @@ N/A:
 
 **Further Resources**
 
-* [Customizing Pry](https://github.com/pry/pry/wiki/Customizing-pry)
 * [Blog post: Turning IRB on its head with Pry](http://banisterfiend.wordpress.com/2011/01/27/turning-irb-on-its-head-with-pry/)
