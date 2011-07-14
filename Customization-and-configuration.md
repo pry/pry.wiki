@@ -1,4 +1,3 @@
-
 # Customizing Pry
 
 <a name="Back_to_top">
@@ -170,7 +169,7 @@ Pry.config.should_load_plugins = false
 
 <a href="#Back_to_top">Back to top</a>
 
-<a name="Config_plugin_loading">
+<a name="Config_rc_loading">
 ### RC-file loading
 
 `Pry.config.should_load_rc` is a boolean option determining
