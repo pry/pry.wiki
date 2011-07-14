@@ -22,6 +22,7 @@
 
 * [Introductory screencast on the basics](http://vimeo.com/23535249)
 * [Invoking Pry at runtime for basic REPL-oriented development](http://vimeo.com/23634437)
+* [joshuacheek explains what a REPL is and how Pry fits in in this nice screencast](http://vimeo.com/26391171)
 
 **Further Resources**
 
