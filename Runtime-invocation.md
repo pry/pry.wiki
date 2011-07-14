@@ -119,9 +119,9 @@ loading,  and turning off history before invoking `binding.pry`
 Example:
 
 ```ruby
-Pry.should_load_rc = false
-Pry.history.should_save = false
-Pry.history.should_load = false
+Pry.config.should_load_rc = false
+Pry.config.history.should_save = false
+Pry.config.history.should_load = false
 
 binding.pry
 ```
