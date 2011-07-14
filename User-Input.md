@@ -102,7 +102,9 @@ it is the preceding line that is amended.
 <a name="Replay_history">
 ### Replay history
 
-A line (or multiple lines) of Readline history can be replayed by using the `hist --replay` command. The `hist` command will be discussed in more detail in another section, but here is a simple example of its use:
+A line (or multiple lines) of Readline history can be replayed by
+using the `hist --replay` command. The `hist` command will be
+discussed in more detail in the [history section](https://github.com/pry/pry/wiki/History), but here is a simple example of its use:
 
 Example:
 ```
