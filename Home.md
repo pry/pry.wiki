@@ -2,6 +2,18 @@
 
 (C) John Mair (banisterfiend) 2011
 
+**Note that JRuby is not yet supported in this release, but will be soon.**
+
+**Overview:**
+
+Welcome to the official wiki for Pry: a powerful IRB alternative and
+runtime developer console for Ruby. Note that not every  aspect of Pry is
+covered in the material below, just a very significant chunk. For
+basic information on getting started it is recommended you [visit the website](http://pry.github.com).
+If you have any problems or queries [contact me](http://github.com/banister) or [file an issue](http://github.com/pry/pry/issues).
+
+Thanks!
+
 **Guides:**
 
 * [Entering input](https://github.com/pry/pry/wiki/User-Input)
@@ -29,3 +41,12 @@
 * [Pry website](http://pry.github.com)
 * [Blog post: Turning IRB on its head with Pry](http://banisterfiend.wordpress.com/2011/01/27/turning-irb-on-its-head-with-pry/)
 * [API docs (YARD)](http://rdoc.info/github/pry/pry/master/file/README.markdown)
+* [Using Pry with Rails](http://rdoc.info/github/pry/pry/master/file/README.markdown#Use_Pry_as_your_Rails_Console)
+* [The README file](http://rdoc.info/github/pry/pry/master/file/README.markdown)
+
+**The Pry team:**
+
+* [banisterfiend](http://github.com/banister)
+* [Rob Gleeson](https://github.com/robgleeson)
+* [Mon_Ouie](http://github.com/mon-ouie)
+* [injekt](http://github.com/injekt)
