@@ -6,10 +6,11 @@
 
 **Overview:**
 
-Welcome to the official wiki for Pry: a powerful IRB alternative and
+Welcome to the official wiki for Pry REPL: a powerful IRB alternative and
 runtime developer console for Ruby. Note that not every  aspect of Pry is
 covered in the material below, just a very significant chunk. For
-basic information on getting started it is recommended you [visit the website](http://pry.github.com).
+basic information on getting started it is recommended you watch the
+[introductory screencast](http://vimeo.com/26391171).
 If you have any problems or queries [contact me](http://github.com/banister) or [file an issue](http://github.com/pry/pry/issues).
 
 Thanks!
@@ -30,11 +31,12 @@ Thanks!
 * [The command system](https://github.com/pry/pry/wiki/Command-system)
 * [Plugins](https://github.com/pry/pry/wiki/Plugins)
 
+<a name="Screencasts">
 **Screencasts**
 
-* [Introductory screencast on the basics](http://vimeo.com/23535249)
+* [Joshua Cheek's Introductory screencast](http://vimeo.com/26391171)
+* [Another introductory screencast on the basics](http://vimeo.com/23535249)
 * [Invoking Pry at runtime for basic REPL-oriented development](http://vimeo.com/23634437)
-* [joshuacheek explains what a REPL is and how Pry fits in in this nice screencast](http://vimeo.com/26391171)
 
 **Further Resources**
 
