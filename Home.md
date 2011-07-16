@@ -6,7 +6,7 @@
 
 **Overview:**
 
-Welcome to the official wiki for Pry REPL: a powerful IRB alternative and
+Welcome to the official wiki for the Pry REPL: a powerful IRB alternative and
 runtime developer console for Ruby. Note that not every  aspect of Pry is
 covered in the material below, just a very significant chunk. For
 basic information on getting started it is recommended you watch the
