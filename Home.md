@@ -40,6 +40,7 @@ Thanks!
 
 **Further Resources**
 
+* [[FAQ]]
 * [Pry website](http://pry.github.com)
 * [Blog post: Turning IRB on its head with Pry](http://banisterfiend.wordpress.com/2011/01/27/turning-irb-on-its-head-with-pry/)
 * [API docs (YARD)](http://rdoc.info/github/pry/pry/master/file/README.markdown)
