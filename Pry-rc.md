@@ -5,6 +5,7 @@
 
 * <a href="#Load_suppress">Loading and suppression</a>
 * <a href="#Customize">Customize Pry in your .pryrc</a>
+* <a href="#awesome_print">Use with awesome_print</a>
 
 [Back to Main Menu](https://github.com/pry/pry/wiki)
 
@@ -66,6 +67,19 @@ Pry.config.history.should_save = false
 
 Pry.config.prompt = [proc { "input> " },
                      proc { "     | " }]
+```
+
+<a name="awesome_print">
+### Use with awesome_print
+Append this code to .pryrc
+
+```ruby
+begin
+  require 'awesome_print' 
+  Pry.print = proc { |output, value| output.puts value.ai }
+rescue LoadError => err
+  puts "no awesome_print :("
+end
 ```
 
 <a href="#Back_to_top">Back to top</a>
