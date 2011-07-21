@@ -4,6 +4,8 @@
 * <a href="#awesome_print">How can I use awesome_print with Pry?</a>
 * <a href="#readline">How can I get readline support (ctrl+r etc) for Pry in OSX?</a>
 
+[Back to Main Menu](/pry/pry/wiki)
+
 <a name="awesome_print">
 ### How can I use awesome_print with Pry?
 If you miss awesome_print's way of formatting output, here's how you can use it in place of the formatting which comes with pry.
@@ -32,4 +34,4 @@ You can now use ctrl+r to do a reverse history search.
 
 Ref: http://hints.macworld.com/article.php?story=20080313113705760
 
-[Back to Main Menu](https://github.com/pry/pry/wiki)
+<a href="#Back_to_top">Back to top</a>
