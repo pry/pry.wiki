@@ -69,20 +69,6 @@ Pry.config.prompt = [proc { "input> " },
                      proc { "     | " }]
 ```
 
-<a name="awesome_print">
-### Use with awesome_print
-If you miss awesome_print's way of formatting output, here's how you can use it in place of the formatting which comes with pry.
-
-Append this code to .pryrc
-
-```ruby
-begin
-  require 'awesome_print' 
-  Pry.print = proc { |output, value| output.puts value.ai }
-rescue LoadError => err
-  puts "no awesome_print :("
-end
-```
 
 <a href="#Back_to_top">Back to top</a>
 
