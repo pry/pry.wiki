@@ -71,6 +71,8 @@ Pry.config.prompt = [proc { "input> " },
 
 <a name="awesome_print">
 ### Use with awesome_print
+If you miss awesome_print's way of formatting output, here's how you can still get and use it.
+
 Append this code to .pryrc
 
 ```ruby
