@@ -37,7 +37,7 @@ Ref: http://hints.macworld.com/article.php?story=20080313113705760
 
 <a name="rails">
 ### Why does pry-doc break in my Rails environment?</a>
-If you try to run `pry -r./config/environment` without adding anything to your Gemfile, Pry won't be able to load plugins like pry-doc. For now, the solution is to explicitly require any plugins:
+If you try to run `pry -r./config/environment` without adding anything to your Gemfile, Pry won't be able to load plugins like pry-doc. For now, the solution is to either add pry and pry-doc to your Gemfile or to explicitly require any plugins:
 ```
 pry -rpry-doc -r./config/environment
 ```
