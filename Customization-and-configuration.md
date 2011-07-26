@@ -227,13 +227,13 @@ level. These objects can be used in the prompt, if desired.
 Example: Using one proc for both main and wait prompts
 
 ```ruby
-Pry.prompt = proc { |obj, nest_level| "#{obj}:#{nest_level}> " }
+Pry.config.prompt = proc { |obj, nest_level| "#{obj}:#{nest_level}> " }
 ```
 
 Example: Alternatively, provide two procs; one for main and one for wait
 
 ```
-Pry.prompt = [ proc { "ENTER INPUT> " }, proc { "MORE INPUT REQUIRED!*" }]
+Pry.config.prompt = [ proc { "ENTER INPUT> " }, proc { "MORE INPUT REQUIRED!*" }]
 ```
 
 Example: Overriding the default at instantiation
@@ -260,7 +260,7 @@ for input.
 Example: Setting the input object to a `StringIO`
 
 ```ruby
-Pry.input = StringIO.new("@x = 10\nexit")
+Pry.config.input = StringIO.new("@x = 10\nexit")
 5.pry
 
 5.instance_variable_get(:@x) #=> 10
@@ -286,7 +286,7 @@ object to  which Pry writes its output. Pry accepts any object that implements t
 Example: Setting the output object to a `StringIO`
 
 ```ruby
-Pry.output = StringIO.new
+Pry.config.output = StringIO.new
 ```
 
 Example: Overriding the default at instantiation
@@ -313,7 +313,7 @@ stdout so that all Pry output can be redirected if necessary.
 Example: IRB-style evaluation output
 
 ```ruby
-Pry.print = proc { |output, value| output.puts "=> #{value.inspect}" }
+Pry.config.print = proc { |output, value| output.puts "=> #{value.inspect}" }
 ```
 
 Example: Overriding the default at instantiation
@@ -342,7 +342,7 @@ not just stdout.
 Example: Show the full backtrace when an exception is raised
 
 ```ruby
-Pry.exception_handler = proc do |output, exception|
+Pry.config.exception_handler = proc do |output, exception|
                           output.puts "#{exception.class}: #{exception.message}"
                           output.puts "backtrace: #{e.backtrace}"
                         end
