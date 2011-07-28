@@ -87,6 +87,8 @@ Pry's `cat` command supports a number of options:
 * The `-l` option causes line numbers to be displayed along side each line.
 * The `-t [FILE_TYPE]` forces the file to be syntax highlighted as the specified file type. Accepted types include: `ruby`, `cpp`, `python`, `c`, `html`, `javascript`, `diff`, among others.
 * The `-s [START_LINE]` specifies the line of the file with which to begin the `cat`. Likewise the `-e [END_LINE]` specifies the line of the file to end the `cat`. Note that negative numbers are accepted (as in most Pry commands); and follow the typical Ruby Array approach where `-1` indicates the last line, and `-2` indicates the second-to-last.
+* The `--ex [NUM_LINES]` option displays `NUM_LINES` lines either side
+of the line that generated the last exception.
 
 Some use cases for `cat` are for code browsing (facilitated by syntax highlighting, the pager, and line numbers), `cat` is also very useful when combined with the `play` command where lines are extracted from files to replay inside the REPL.
 
@@ -116,6 +118,24 @@ def valid_expression?(code)
 rescue Racc::ParseError, SyntaxError
   false
 end
+```
+
+Example: cat -l --ex (note the line that caused the exception has an arrow pointing to it)
+```
+pry(main)> hello
+invisible green ideas slept furiously
+potato
+NameError: undefined local variable or method `error' for main:Object
+from /Users/john/blah.rb:7:in `hello'
+pry(main)> cat -l --ex
+1:   def hello
+2:     puts "invisible green ideas slept furiously"
+3:     puts "potato"
+4:     99
+5: =>  this line will generate an error
+6:   end
+7:
+8:   o = 10
 ```
 
 <a href="#Back_to_top">Back to the top</a>
