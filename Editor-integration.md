@@ -46,7 +46,7 @@ pry(main)> .emacsclient #{_file_}
 As an alternative to invoking an editor through the shell you can also
 set a default editor for Pry.
 
-The `Pry.config.editor` variable defaults to `$EDITOR` (or `nano` if
+The `Pry.config.editor` variable defaults to the environment variable `$EDITOR` (or `nano` if
 `$EDITOR` is not defined). If you set it to a `String` then that string is used as the shell
 command to invoke the editor. If you set it to a callable (e.g a `Proc`) then file and line are passed in as parameters and the
 return value of that callable invocation is used as the exact shell command to invoke the editor.
