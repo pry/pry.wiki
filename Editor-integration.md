@@ -87,11 +87,21 @@ options:
 * Use the `-p` switch to reload file contents (using `play`) after
   editor exits.
 * Use the `-l` switch to jump to the specified line number.
+* Use the `-t` switch to open a temporary file in an editor and eval it in the current context after saving and closing.
+* Use the `--ex` switch to open the relevant file at the line that generated the last exception.
 * Use the `-h` switch to display help.
 
 Example:
 ```
 pry(main) edit hello.rb -r -l 10
+```
+
+Example: `edit --ex` causes the file `blah.rb` to be opened at line 7
+```
+pry(main)> hello
+NameError: undefined local variable or method `error' for main:Object
+from /Users/john/blah.rb:7:in `hello'
+pry(main)> edit --ex
 ```
 
 <a href="#Back_to_top">Back to top</a>
