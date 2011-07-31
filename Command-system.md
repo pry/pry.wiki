@@ -4,6 +4,7 @@
 ### Quick Menu:
 
 * <a href="#Invoking_commands">Invoking commands</a>
+* <a href="#Command_prefix">The command prefix</a>
 * <a href="#Commandset">Command Sets</a>
 * <a href="#Command_method">The `command` method (overview)</a>
 * <a href="#Command_options">Command options</a>
@@ -24,7 +25,8 @@
 
 The command system is a unique feature that sets Pry apart from other
 REPLs. Pry commands are not methods, instead they are special strings that
-are parsed and processed before normal Ruby code. Commands were chosen over methods for the following reasons:
+are parsed and processed before normal Ruby code (giving them
+precedence over normal Ruby code). Commands were chosen over methods for the following reasons:
 
 * Command vs method conflicts are easier to resolve than method vs
   method conflicts.
@@ -45,7 +47,6 @@ Example:
 pry(main)> ls
 ["_", "_ex_", "_pry_", "inp", "out", "version"]
 pry(main)>
-
 ```
 
 If you want to prevent a command from being executed (to resolve a
@@ -59,6 +60,37 @@ pry(main)>  ls = "hello"
 => "hello"
 pry(main)>  ls
 => "hello"
+```
+
+<a href="#Back_to_top">Back to top</a>
+
+<a name="Command_prefix">
+### The command prefix
+
+As stated above, command evaluation takes precedence over normal Ruby
+code execution. This precedence order should not normally be an issue, but if turns out
+to be, you can define a `command prefix` - a short string that must be
+prepended before a command to further disambiguate it from actual Ruby code.
+
+Note that two commands ignore this prefix (for convenience)- [shell
+commands](https://github.com/pry/pry/wiki/Shell-integration#Execute_shell_commands)
+(strings prefixed by a `.`) and the ['clear input
+buffer'
+command](https://github.com/pry/pry/wiki/User-Input#Clear_input) -
+`!`.
+
+The `Pry.config.command_prefix` option defaults to `""` (no prefix).
+
+Example:
+```
+pry(main)> Pry.config.command_prefix = "%"
+=> "%"
+pry(main)> ls
+NameError: undefined local variable or method `ls' for main:Object
+from (pry):2:in `<main>'
+pry(main)> %ls
+[:_, :_ex_, :_pry_, :inp, :out, :version]
+pry(main)>
 ```
 
 <a href="#Back_to_top">Back to top</a>
