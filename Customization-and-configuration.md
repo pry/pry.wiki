@@ -6,6 +6,7 @@
 * <a href="#Config_per_instance">Per-instance customization</a>
 * <a href="#Config_color">Color</a>
 * <a href="#Config_pager">Pager</a>
+* <a href="#Config_prefix">The command prefix</a>
 * <a href="#Config_history">History</a>
 * <a href="#Config_editor">Editor</a>
 * <a href="#Config_plugin_loading">Plugin loading</a>
@@ -98,6 +99,25 @@ Example: Disabling paging
 
 ```ruby
 Pry.config.pager = false
+```
+
+<a href="#Back_to_top">Back to top</a>
+
+<a name="Command_prefix">
+### The command prefix
+
+`Pry.config.command_prefix` is an option determining which command
+prefix (if any) should be used.
+
+More detailed information on the command prefix can be found in the
+[Command system section](https://github.com/pry/pry/wiki/Command-system#Command_prefix)
+
+**Default value:** `""` (no prefix)
+
+Example: Change the command prefix to `%`
+
+```ruby
+Pry.config.command_prefix = "%"
 ```
 
 <a href="#Back_to_top">Back to top</a>
