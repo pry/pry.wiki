@@ -46,7 +46,7 @@ pry -rpry-doc -r./config/environment
 <a name="clear_screen">
 ### How do I clear the screen in a Pry session?
 
-You can use the [shell integration features](https://github.com/pry/pry/wiki/Shell-Integration) to do this.
+You can use Pry's [shell integration features](https://github.com/pry/pry/wiki/Shell-Integration) to accomplish this:
 
 In *nix systems:
 
@@ -54,7 +54,7 @@ In *nix systems:
 pry(main)> .clear
 ```
 
-In Windows system:
+In Windows systems:
 
 ```
 pry(main)> .cls
