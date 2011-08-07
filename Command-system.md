@@ -193,10 +193,10 @@ The `command` method also accepts an options hash after the
 description parameter, the supported options are as follows:
 
 * **:keep_retval** (Boolean) — Whether or not to use return value of the block for return of command or just to return nil (the default).
-* **:requires_gem** (Array<String>) — Whether the command has any gem dependencies, if it does and dependencies not met then command is disabled and a stub proc giving instructions to install command is provided. Note only use this option if you want your command to be optional; use of this option should be rare.
+* **:requires_gem** (Array<String>) — Whether this command is an optional command contingent upon any gem dependencies. If it is and dependencies not met then command is disabled and a stub proc giving instructions to install command is provided. Note only use this option if you want your command to be optional; use of this option should be rare.
 * **:interpolate** (Boolean) — Whether string `#{}` based interpolation is applied to the command arguments before executing the command. Defaults to true.
+* **:use_prefix** (Boolean) — Whether or not the command responds to the <a href="#Command_prefix">command prefix</a>) config option. Defaults to true.
 * **:listing** (String) — The listing name of the command. That is the name by which the command is looked up by `help` and by `show-command`. Necessary for regex based commands.
-
 
 Example: With a description and keeping the return value
 
