@@ -455,7 +455,7 @@ The desc method is used to give a command a new description. The first parameter
 Example:
 
 ```ruby
-cs - Pry::CommandSet.new do
+cs = Pry::CommandSet.new do
   import Pry::Commands
   desc "ls", "I changed the description of ls"
 end
