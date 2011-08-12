@@ -38,6 +38,7 @@ The following options are supported:
 Aliases: `$`
 
 Example:
+
 ```
 pry(main)> cd Pry
 pry(Pry):1> show-method rep
@@ -55,6 +56,7 @@ pry(Pry):1>
 ```
 
 Example: with `ri` syntax
+
 ```
 pry(main)> show-method Grit::Blob#data -l
 
@@ -68,6 +70,7 @@ pry(main)>
 ```
 
 Example: methods defined inside Pry
+
 ```
 pry(main)> def up_so_floating
 pry(main)*   puts "anyone lives in a pretty how town"
@@ -96,6 +99,7 @@ Simply use `show-command command_name`.
 Use the the `-l` option to include line numbers.
 
 Example:
+
 ```
 pry(main)> show-command gem-list
 
@@ -133,6 +137,7 @@ pry(main)>
 When the `pry-doc` plugin is installed (`gem install pry-doc`) the C source for Ruby core methods (MRI) become available. As with pure Ruby methods, the `show-method` command is used to display the code.
 
 Example:
+
 ```
 pry(main)> show-method Object#extend
 
@@ -166,6 +171,7 @@ pry(main)>
 Rubinius is a great platform for Rubyists as nearly everything is implemented in pure Ruby. Pry takes advantage of this and the `show-method` command can display Rubinius core method source almost as easily as the source for standard methods.
 
 Example:
+
 ```
 pry(main)> show-method Enumerable#group_by
 
