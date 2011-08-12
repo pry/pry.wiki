@@ -82,6 +82,7 @@ command](https://github.com/pry/pry/wiki/User-Input#Clear_input) -
 The `Pry.config.command_prefix` option defaults to `""` (no prefix).
 
 Example:
+
 ```
 pry(main)> Pry.config.command_prefix = "%"
 => "%"
