@@ -27,11 +27,13 @@ prefixed by a `.` is sent to the shell; so one way to open an editor
 in Pry is just to enter the name of the editor prefixed by a `.`
 
 Example:
+
 ```
 pry(main)> .vim test_file.rb
 ```
 
 Example: Interpolate file name
+
 ```
 pry(main)> _file_
 => "/Users/john/.rvm/gems/ruby-1.9.2-p180/gems/grit-2.4.1/lib/grit/blob.rb"
@@ -92,11 +94,13 @@ options:
 * Use the `-h` switch to display help.
 
 Example:
+
 ```
 pry(main) edit hello.rb -r -l 10
 ```
 
 Example: `edit --ex` causes the file `blah.rb` to be opened at line 7
+
 ```
 pry(main)> hello
 NameError: undefined local variable or method `error' for main:Object
@@ -121,6 +125,7 @@ the method is defined.
 * Use `--no-jump` to not fast forward editor to first line of method.
 
 Example:
+
 ```
 pry(main)> edit-method -n Grit::Git#apply_patch
 ```
