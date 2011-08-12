@@ -24,6 +24,7 @@ To retrieve a method's documentation use the `show-doc` command. `show-doc` acce
 Aliases: `?`
 
 Example: rdoc
+
 ```
 pry(main)> show-doc Set#add
 
@@ -38,6 +39,7 @@ pry(main)>
 ```
 
 Example: YARD
+
 ```
 pry(main)> show-doc Pry#r
 
@@ -68,6 +70,7 @@ pry(main)>
 The `stat` command displays basic information about a method, including: its arity, its owner, its signature (if possible), and its type (i.e whether it's bound or unbound).
 
 Example:
+
 ```
 pry(main)> stat Pry#r
 Method Information:
@@ -88,6 +91,7 @@ pry(main)>
 The standard `ri` shell command can be accessed from within a Pry session using exactly the same syntax it has on the command line.
 
 Example:
+
 ```
 pry(main)> ri Fixnum#+
 Fixnum#+
@@ -112,6 +116,7 @@ pry(main)>
 When the `pry-doc` plugin is installed (`gem install pry-doc`) the C documentation for Ruby core methods (MRI) become available. As with pure Ruby methods, the `show-doc` command is used to display the documentation.
 
 Example:
+
 ```
 pry(main)> show-doc Object#extend
 
