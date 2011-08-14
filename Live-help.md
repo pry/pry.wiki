@@ -24,6 +24,7 @@ available using the standard
 command.
 
 Example:
+
 ```
 pry(main)> ? Pry#valid_expression?
 
@@ -52,6 +53,7 @@ configuration options. Most of these are documented methods in the
 `Pry.config` namespace.
 
 Example:
+
 ```
 pry(main)> ls -m Pry.config
 [:__binding_impl__, :color, :color=, :commands, :commands=, :editor, :editor=, :exception_handler, :exception_handler=, :has_pry_doc, :has_pry_doc=, :history, :history=, :hooks, :hooks=, :input, :input=, :memory_size, :memory_size=, :output, :output=, :pager, :pager=, :plugins, :plugins=, :print, :print=, :prompt, :prompt=, :result_pager, :result_pager=, :results_pager, :results_pager=, :should_load_plugins, :should_load_plugins=, :should_load_rc, :should_load_rc=]
@@ -97,6 +99,7 @@ documentation is available by passing the `--help` switch to the
 command itself.
 
 Example: A simple command
+
 ```
 pry(main)> help cd
 Start a Pry session on VAR (use `cd ..` to go back and `cd /` to return to Pry top-level)
@@ -104,6 +107,7 @@ pry(main)>
 ```
 
 Example: A command with further documentation available
+
 ```
 pry(main)> help show-method
 Show the source for METH. Type `show-method --help` for more info. Aliases: $, show-source
@@ -122,7 +126,6 @@ options:
     -c, --context               Select object context to run under.
     -h, --help                  This message.
 pry(main)>
-
 ```
 
 <a href="#Back_to_top">Back to top</a>

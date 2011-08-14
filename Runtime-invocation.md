@@ -36,6 +36,7 @@ made to it.
 Example:
 
 code:
+
 ```ruby
 # test.rb
 require 'pry'
@@ -98,6 +99,7 @@ require 'pry'
 ```
 
 Pry session:
+
 ```
 pry(5)> self
 => 5
@@ -146,6 +148,7 @@ Pry.start binding, :commands => command_set
 ```
 
 Pry session:
+
 ```
 pry(main)> help
 
@@ -174,6 +177,7 @@ number indicates how much context to show. Passing in the parameter
 line, for example.
 
 Example:
+
 ```
 pry(#<Bacon::Context:0x101136508>)> whereami 5
 

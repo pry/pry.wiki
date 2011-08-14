@@ -24,12 +24,14 @@ Suppression of `.pryrc` from loading:
 * Runtime invocation and suppression of `.pryrc`:  Ensure that you set `Pry.config.should_load_rc = false` before starting a session.
 
 Example: Command line invocation and .pryrc suppression
+
 ```
 crow:~ john$ pry -f
 pry(main)>
 ```
 
 Example: Runtime invocation and .pryrc suppression
+
 ```
 Pry.config.should_load_rc = false
 binding.pry

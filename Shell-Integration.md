@@ -20,6 +20,7 @@ It can be convenient sometimes to access a system shell from within a REPL sessi
 In Pry a line of input that begins with a '.' will be forwarded to the command shell. This enables us to navigate the file system, spawn editors, and run git and rake directly from within Pry.
 
 Example:
+
 ```
 pry(main)> .ls -l
 total 104
@@ -44,6 +45,7 @@ pry(main)>
 Ruby code can also be interpolated into shell commands using the normal `#{}` string interpolation syntax.
 
 Example:
+
 ```
 pry(main)> x = "[mM]"
 => "[mM]"
@@ -63,6 +65,7 @@ pry(main)>
 As a further convenience Pry features a `shell-mode` command to incorporate the present working directory into the Pry prompt and bring in (limited at this stage, sorry) file name completion. `shell-mode` makes it easier to make effective use of shell commands. Entering `shell-mode` a second time returns you to the ordinary Pry prompt.
 
 Example:
+
 ```
 pry(main)> shell-mode
 pry main:/Users/john/ruby/projects/pry $ .cd ..
@@ -93,6 +96,7 @@ of the line that generated the last exception.
 Some use cases for `cat` are for code browsing (facilitated by syntax highlighting, the pager, and line numbers), `cat` is also very useful when combined with the `play` command where lines are extracted from files to replay inside the REPL.
 
 Example: `cat` + `play`
+
 ```
 pry(main)> cat pry_instance.rb -l -s 470
 470:     #   valid_expression?("class Hello") #=> false
@@ -121,6 +125,7 @@ end
 ```
 
 Example: cat -l --ex (note the line that caused the exception has an arrow pointing to it)
+
 ```
 pry(main)> hello
 invisible green ideas slept furiously
@@ -148,6 +153,7 @@ Some commands such as `show-method`, `show-doc`, `show-command`, `stat` and `cat
 You can then use these special locals in conjunction with Pry commands to do such things as change directory into the directory containing the file, open the file in an editor, display the file using `cat`, and so on.
 
 Example:
+
 ```
 pry(main)> show-method pry
 

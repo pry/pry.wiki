@@ -213,6 +213,7 @@ pry(main)>
 ```
 
 Example: The `inp` cache.
+
 ```
 pry(main)> puts "hello";
 hello

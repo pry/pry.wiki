@@ -28,6 +28,7 @@ As in unix shells you use `cd ..` to go back to the previous scope and `cd /` to
 Pry does not currently accept complex syntax like `cd @x/Const/@y` but support for this is coming soon.
 
 Example:
+
 ```
 pry(main)> self
 => main
@@ -65,6 +66,7 @@ Note that the options can be combined and so `ls -Mi` will return the list of in
 You can also explicitly provide the context if you're interested in an object other than the current context, e.g `ls -m obj` will return the list of public methods defined on `obj`.
 
 Example:
+
 ```
 pry(main)> cd Grit
 pry(Grit):1> ls -c --grep R
@@ -86,6 +88,7 @@ pry(Grit::Repo):2> ls -m
 The `nesting` command displays the currently open contexts and their nesting level.
 
 Example:
+
 ```
 pry(Grit::Git::CommandFailed):3> nesting
 Nesting status:
@@ -105,6 +108,7 @@ pry(Grit::Git::CommandFailed):3>
 Using the `jump-to` command in concert with the `nesting` command we can identify an earlier context to jump back to; all contexts between the current and the target are exited.
 
 Example:
+
 ```
 pry(Grit::Git::CommandFailed):3> nesting
 Nesting status:
@@ -133,6 +137,7 @@ Sometimes it can be useful to exit a context with a user-provided value. This is
 Note that using `exit` only goes back one nesting level, it doesn't exit Pry altogether. So `exit` is equivalent to `cd ..` except that it can return a user-provided a value.
 
 Example:
+
 ```
 pry(Grit):1> exit "hello world"
 => "hello world"
@@ -151,6 +156,7 @@ The `exit-all` command is normally used when Pry is invoked at runtime by a runn
 Aliases: `!!@`
 
 Example:
+
 ```
 pry(Pry::CommandProcessor):2> exit-all 5
 # Returns to calling process here with the value 5
@@ -166,6 +172,7 @@ The `exit-program` command ends the current program, including the program that 
 Aliases: `!!!`
 
 Example:
+
 ```
 pry(Pry::CommandProcessor):2> !!!
 crow:pry john$
