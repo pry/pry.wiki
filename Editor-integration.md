@@ -68,7 +68,7 @@ Pry.config.editor = "emacsclient"
 Example: Setting a proc
 
 ```ruby
-Pry.config.editor = proc { |file, line| "emacsclient #{file} +#{line}"
+Pry.config.editor = proc { |file, line| "emacsclient +#{line} #{file}" }
 ```
 
 <a href="#Back_to_top">Back to top</a>
