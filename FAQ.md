@@ -4,6 +4,7 @@
 * <a href="#awesome_print">How can I use awesome_print with Pry?</a>
 * <a href="#readline">How can I get readline support (ctrl+r etc) for Pry in OSX?</a>
 * <a href="#clear_screen">How do I clear the screen in a Pry session?</a>
+* <a href="#hirb">How can I use the Hirb gem with Pry?</a>
 
 [Back to Main Menu](/pry/pry/wiki)
 
@@ -50,6 +51,20 @@ In Windows systems:
 
 ```
 pry(main)> .cls
+```
+
+<a name="hirb">
+### How can I use the Hirb gem with Pry?
+
+To use [Hirb](https://github.com/cldwalker/hirb) with Pry add the following code to your `.pryrc` file:
+
+```ruby
+require 'hirb'
+
+old_print = Pry.config.print
+Pry.config.print = proc do |output, value|
+  Hirb::View.view_or_page_output(value) || old_print.call(output, value)
+end
 ```
 
 
