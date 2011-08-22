@@ -93,7 +93,7 @@ options:
 * Use the `--ex` switch to open the relevant file at the line that generated the last exception.
 * Use the `-h` switch to display help.
 
-Example:
+Example: Jump to line 10 in the file and eval the file in Ruby after editing.
 
 ```
 pry(main) edit hello.rb -r -l 10
