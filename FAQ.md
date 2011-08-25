@@ -68,7 +68,7 @@ Pry.config.print = proc do |output, value|
 end
 ```
 
-<a name="rails_console_commands"></a>
+<a name="rails_console_commands">
 
 ### How can I access Rails console commands (reload!, etc) using Pry?</a>
 
