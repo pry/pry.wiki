@@ -47,6 +47,7 @@ Thanks!
 * [API docs (YARD)](http://rdoc.info/github/pry/pry/master/file/README.markdown)
 * [Using Pry with Rails](http://rdoc.info/github/pry/pry/master/file/README.markdown#Use_Pry_as_your_Rails_Console)
 * [The README file](http://rdoc.info/github/pry/pry/master/file/README.markdown)
+* [Pry with Padrino](https://github.com/dariocravero/padrino-framework/tree/pry)
 
 **The Pry team:**
 
