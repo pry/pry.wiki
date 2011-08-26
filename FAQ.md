@@ -74,7 +74,8 @@ Hirb.enable
 ### How can I access Rails console commands (reload!, etc) using Pry?</a>
 
 
-You can find a sample `.pryrc` loading the Rails 2 or 3 environment(including the console commands such as reload!) [here](https://github.com/robgleeson/dotfiles/blob/master/.pryrc).
+You can find a sample `.pryrc` loading the Rails 2 or 3 environment(including the console commands such as reload!) [here](https://github.com/robgleeson/dotfiles/blob/master/.pryrc).  
+This setup makes the assumption that Pry isn't in your Gemfile, but if you're lucky enough to have it in your Gemfile, you can go with an easier solution and get console commands loaded for you for free using the blog post linked [here](http://www.dotnetguy.co.uk/post/2011/08/23/replace-the-rails-console-with-pry).
 
 * Rails2
 
@@ -90,5 +91,6 @@ require 'rails/console/app'
 require 'rails/console/helpers'
 ```
 
+Enjoy Pry on Rails!
 
 <a href="#Back_to_top">Back to top</a>
