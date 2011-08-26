@@ -31,7 +31,7 @@ Thanks!
 * [Customization and configuration](https://github.com/pry/pry/wiki/Customization-and-configuration)
 * [The command system](https://github.com/pry/pry/wiki/Command-system)
 * [Plugins](https://github.com/pry/pry/wiki/Plugins)
-* [Using Pry with Rails](https://github.com/pry/pry/wiki/Rails-Setup)
+* [Using Pry with Rails](https://github.com/pry/pry/wiki/Setting-up-Rails-to-use-Pry)
 
 <a name="Screencasts">
 **Screencasts**
