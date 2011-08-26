@@ -5,7 +5,7 @@
 * <a href="#readline">How can I get readline support (ctrl+r etc) for Pry in OSX?</a>
 * <a href="#clear_screen">How do I clear the screen in a Pry session?</a>
 * <a href="#hirb">How can I use the Hirb gem with Pry?</a>
-* <a href="#rails_console_commands">How can I access Rails console commands (reload!, etc) using Pry?</a>
+* <a href="https://github.com/pry/pry/wiki/Rails-Setup">Using Pry with Rails</a>
 
 [Back to Main Menu](/pry/pry/wiki)
 
@@ -69,29 +69,5 @@ Pry.config.print = proc do |output, value|
   Hirb::View.view_or_page_output(value) || old_print.call(output, value)
 end
 ```
-
-<a name="rails_console_commands">
-
-### How can I access Rails console commands (reload!, etc) using Pry?</a>
-
-
-You can find a sample `.pryrc` loading the Rails 2 or 3 environment(including the console commands such as reload!) [here](https://github.com/robgleeson/dotfiles/blob/master/.pryrc).  
-This setup makes the assumption that Pry isn't in your Gemfile, but if you're lucky enough to have it in your Gemfile, you can go with an easier solution and get console commands loaded for you for free using the blog post linked [here](http://www.dotnetguy.co.uk/post/2011/08/23/replace-the-rails-console-with-pry).
-
-* Rails2
-
-```ruby
-require 'console_app'
-require 'console_with_helpers'
-```
-
-* Rails3
-
-```ruby
-require 'rails/console/app'
-require 'rails/console/helpers'
-```
-
-Enjoy Pry on Rails!
 
 <a href="#Back_to_top">Back to top</a>
