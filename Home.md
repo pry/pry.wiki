@@ -36,9 +36,9 @@ Thanks!
 **Screencasts**
 
 * [Joshua Cheek's Introductory screencast](http://vimeo.com/26391171)
+* [Pry with Rails (Railscasts)](http://railscasts.com/episodes/280-pry-with-rails)
 * [Another introductory screencast on the basics](http://vimeo.com/23535249)
 * [Invoking Pry at runtime for basic REPL-oriented development](http://vimeo.com/23634437)
-* [Pry with Rails (Railscasts)](http://railscasts.com/episodes/280-pry-with-rails)
 
 **Further Resources**
 
