@@ -52,5 +52,6 @@ Thanks!
 
 * [banisterfiend](http://github.com/banister)
 * [Rob Gleeson](https://github.com/robgleeson)
-* [Mon_Ouie](http://github.com/mon-ouie)
-* [injekt](http://github.com/injekt)
+* [Mon_Ouie](https://github.com/mon-ouie)
+* [injekt](https://github.com/injekt)
+* [cirwin](https://github.com/conradirwin)
