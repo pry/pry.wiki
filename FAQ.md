@@ -5,7 +5,7 @@
 * <a href="#readline">How can I get readline support (ctrl+r etc) for Pry in OSX?</a>
 * <a href="#clear_screen">How do I clear the screen in a Pry session?</a>
 * <a href="#hirb">How can I use the Hirb gem with Pry?</a>
-* <a href="https://github.com/pry/pry/wiki/Rails-Setup">Using Pry with Rails</a>
+* <a href="https://github.com/pry/pry/wiki/Setting-up-Rails-to-use-Pry">Using Pry with Rails</a>
 
 [Back to Main Menu](/pry/pry/wiki)
 
