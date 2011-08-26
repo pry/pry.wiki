@@ -62,11 +62,12 @@ To use [Hirb](https://github.com/cldwalker/hirb) with Pry add the following code
 ```ruby
 require 'hirb'
 
+Hirb.enable
+
 old_print = Pry.config.print
 Pry.config.print = proc do |output, value|
   Hirb::View.view_or_page_output(value) || old_print.call(output, value)
 end
-Hirb.enable
 ```
 
 <a name="rails_console_commands">
