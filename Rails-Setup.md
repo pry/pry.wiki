@@ -3,7 +3,7 @@
 
 ### Use Pry in your Rails 2/3 application instead of IRB
 
-This page will show you how to configure your Rails application to use Pry instead of IRB for your Rails Application.
+This page will show you how to configure your Rails application to use Pry instead of IRB for your Rails Application. It is also recommended to read [this](http://www.dotnetguy.co.uk/post/2011/08/23/replace-the-rails-console-with-pry) blog post about the subject.
 
 ### Quick Menu:
 
@@ -38,6 +38,8 @@ if File.exist?(rails) && ENV['SKIP_RAILS'].nil?
   end
 end
 ```
+
+Take a look at [this](https://github.com/robgleeson/dotfiles/blob/master/.pryrc) .pryrc file for more guidance.
 
 <a name="gemfile">
 ### Setting up the Gemfile
