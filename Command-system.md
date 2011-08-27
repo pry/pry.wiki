@@ -31,6 +31,7 @@ precedence over normal Ruby code). Commands were chosen over methods for the fol
 * Command vs method conflicts are easier to resolve than method vs
   method conflicts.
 * No monkeypatches or top-level methods required.
+* Better scoping - Commands are *only* accessible within the REPL.
 * Command syntax is nice, mimicking shell syntax.
 * Commands can do things that methods cannot do: such as amending
   lines of input in the multi-line buffer.
