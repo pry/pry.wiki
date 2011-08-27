@@ -17,7 +17,9 @@ It can be convenient sometimes to access a system shell from within a REPL sessi
 <a name="Execute_shell_commands">
 ### Execute arbitrary shell commands
 
-In Pry a line of input that begins with a '.' will be forwarded to the command shell. This enables us to navigate the file system, spawn editors, and run git and rake directly from within Pry.
+In Pry a line of input that begins with a '.' will be forwarded to the command shell. This enables us to navigate the file system, spawn editors, and run git and rake directly from within Pry. 
+
+Note that Ruby code can also be interpolated into the shell command using the `#{}` interpolation syntax - see the [command system](https://github.com/pry/pry/wiki/Command-system#wiki-Command_interpolation) section for more information.
 
 Example:
 
@@ -42,9 +44,7 @@ Date:   Tue Jun 21 03:17:04 2011 +1200
 pry(main)>
 ```
 
-Ruby code can also be interpolated into shell commands using the normal `#{}` string interpolation syntax.
-
-Example:
+Example: Ruby code can also be interpolated into shell commands using the normal `#{}` string interpolation syntax.
 
 ```
 pry(main)> x = "[mM]"
