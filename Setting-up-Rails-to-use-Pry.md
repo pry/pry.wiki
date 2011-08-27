@@ -1,16 +1,15 @@
 <a name="Back_to_top">
 [Back to Main Menu](/pry/pry/wiki)
 
-### Use Pry in your Rails 2/3 application instead of IRB
-
-This page will show you how to configure your Rails application to use Pry instead of IRB for your Rails Application. 
-
 ### Quick Menu:
 
 * <a href="#rails_console_commands">Including the Rails console commands to use with Pry</a>
 * <a href="#gemfile">Setting up the Gemfile</a>
 * <a href="#console_replacement">Replace IRB with Pry when using rails console command</a>
 
+### Overview
+
+This page will show you how to configure your Rails application to use Pry instead of IRB. 
 
 <a name="rails_console_commands">
 ### Including the Rails console commands to use with Pry
