@@ -17,7 +17,7 @@ One of Pry's killer features is its ability to display source code for methods. 
 <a name="Show_method">
 ### View a method's source code with show-method
 
-Simply typing `show-method method_name` will pull the source for the method and display it with syntax highlighting. As a convenience, Pry looks up both instance methods and class methods using this syntax, with priority given to instance methods.
+Simply typing `show-method method_name` will pull the source for the method and display it with syntax highlighting. Also you can look up for sources of multiple methods at the same time, by typing something like `show-method method1 method2`. As a convenience, Pry looks up both instance methods and class methods using this syntax, with priority given to instance methods.
 
 You can however force `show-method` to look up just class methods by passing the `-m` switch, and instance methods using `-M`.
 
