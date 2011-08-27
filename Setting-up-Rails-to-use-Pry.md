@@ -9,7 +9,7 @@
 
 ### Overview
 
-This page will show you how to configure your Rails application to use Pry instead of IRB. 
+This page will show you how to configure your Rails application to use Pry instead of IRB. It is recommended you watch this [this Railscast](http://railscasts.com/episodes/280-pry-with-rails) screencast first.
 
 <a name="rails_console_commands">
 ### Including the Rails console commands to use with Pry
