@@ -30,7 +30,7 @@ Note that we can put `binding.pry` _anywhere_ in our program at the
 point we want the session to start, and the `self` of the session will
 be the self at that point (of course, we can also invoke Pry on _any_ `Binding` object, not just the current one returned by the `binding` method).
 
-Also note that we are not limited to remaining in the scope where the `binding.pry` call was invoked - using Pry's [state navigation](https://github.com/pry/pry/wiki/State-navigation) abilities we can navigate to any part of the program we wish and examine the state there. 
+Also note that we are not limited to remaining in the scope where the `binding.pry` call was invoked - using Pry's [state navigation](https://github.com/pry/pry/wiki/State-navigation) abilities we can navigate to any part of the program we wish and examine the state there (see [this](http://vimeo.com/23634437) screencast for more information).
 
 When the session ends the program continues with any modifications you
 made to it.
