@@ -77,7 +77,7 @@ if defined? Hirb
     end
 
     def disable_output_method
-      Pry.config.print = proc { |output, value| Pry::DEFAULT_PRINT.call(output, value) }
+      Pry.config.print = Pry::DEFAULT_PRINT
       @output_method = nil
     end
   end
