@@ -60,6 +60,35 @@ pry(main)> .cls
 To use [Hirb](https://github.com/cldwalker/hirb) with Pry add the following code to your `.pryrc` file:
 
 ```ruby
+begin
+  require 'hirb'
+rescue LoadError
+  # Missing goodies, bummer
+end
+
+if defined? Hirb
+  # Slightly dirty hack to fully support in-session Hirb.disable/enable toggling
+  Hirb::View.instance_eval do
+    def enable_output_method
+      @output_method = true
+      Pry.config.print = proc do |output, value|
+        Hirb::View.view_or_page_output(value) || Pry::DEFAULT_PRINT.call(output, value)
+      end
+    end
+
+    def disable_output_method
+      Pry.config.print = proc { |output, value| Pry::DEFAULT_PRINT.call(output, value) }
+      @output_method = nil
+    end
+  end
+
+  Hirb.enable
+end
+```
+
+If you'd rather not have a monkey patch to maintain, the following will work as well, without the ability to disable Hirb during a session:
+
+```ruby
 require 'hirb'
 
 Hirb.enable
@@ -69,5 +98,4 @@ Pry.config.print = proc do |output, value|
   Hirb::View.view_or_page_output(value) || old_print.call(output, value)
 end
 ```
-
 <a href="#Back_to_top">Back to top</a>
