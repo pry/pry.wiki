@@ -162,7 +162,7 @@ explaining its functionality. If more information is available (via
 `command -h` for example) then this should be indicated in the description.
 
 Please read [Customization and
-configuration](https://github.com/pry/pry/wiki/Customization-and-configuration#Config_commands)
+configuration](https://github.com/pry/pry/wiki/Customization-and-configuration#wiki-Config_commands)
 for information on how to use your command set from within Pry. The
 examples below are elided for clarity.
 
@@ -178,7 +178,7 @@ end
 
 Pry session:
 
-```ruby
+```
 pry(main)> help hello
 No description.
 pry(main)> hello john kilian rob
