@@ -5,7 +5,6 @@
 
 * <a href="#Load_suppress">Loading and suppression</a>
 * <a href="#Customize">Customize Pry in your .pryrc</a>
-* <a href="#awesome_print">Use with awesome_print</a>
 
 [Back to Main Menu](https://github.com/pry/pry/wiki)
 
