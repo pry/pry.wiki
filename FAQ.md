@@ -24,6 +24,18 @@ rescue LoadError => err
 end
 ```
 
+If you would like to use Pry's pager with awesome_print a slight modification to the above is needed:
+
+```ruby
+begin
+  require 'awesome_print' 
+  Pry.config.print = proc { |output, value| Pry::Helpers::BaseHelpers.stagger_output("=> #{value.ai}", output) }
+
+rescue LoadError => err
+  puts "no awesome_print :("
+end
+```
+
 <a name="readline">
 ### How can I get readline support (ctrl+r etc) for Pry in OSX?
 Technically for OSX you don't need readline, and we'll focus on using libedit which OSX comes with instead.
