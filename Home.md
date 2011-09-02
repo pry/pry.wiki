@@ -61,3 +61,7 @@ Thanks!
 * [Mon_Ouie](https://github.com/mon-ouie)
 * [injekt](https://github.com/injekt)
 * [cirwin](https://github.com/conradirwin)
+
+
+**Don't forget** to  [DONATE](http://www.pledgie.com/campaigns/15899) to the Pry project - Pry was a **huge** amount of work and every donation received is encouraging and supports Pry's continued development!
+
