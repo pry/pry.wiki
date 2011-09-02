@@ -1,3 +1,5 @@
+**Please** [DONATE](http://www.pledgie.com/campaigns/15899) to the Pry project - Pry was a **huge** amount of work and every donation received is encouraging and supports Pry's continued development!
+
 ![Alt text](http://dl.dropbox.com/u/26521875/pry_logo_350.png)
 
 (C) John Mair (banisterfiend) 2011
@@ -15,9 +17,6 @@ basic information on getting started it is recommended you watch the
 If you have any problems or queries first check the [FAQ](https://github.com/pry/pry/wiki/FAQ) and if you do not find what you need there [file an issue](http://github.com/pry/pry/issues) or [contact me](http://github.com/banister).
 
 Thanks!
-
-**Please** [DONATE](http://www.pledgie.com/campaigns/15899) to the Pry project - Pry was a **huge** amount of work and every donation received is encouraging and supports Pry's continued development!
-
 
 **Guides:**
 
