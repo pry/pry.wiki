@@ -16,7 +16,7 @@ If you have any problems or queries first check the [FAQ](https://github.com/pry
 
 Thanks!
 
-**Don't forget** to  [DONATE](http://www.pledgie.com/campaigns/15899) to the Pry project - Pry was a **huge** amount of work and every donation received is encouraging and supports Pry's continued development!
+**Please** [DONATE](http://www.pledgie.com/campaigns/15899) to the Pry project - Pry was a **huge** amount of work and every donation received is encouraging and supports Pry's continued development!
 
 
 **Guides:**
