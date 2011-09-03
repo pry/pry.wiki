@@ -1,8 +1,10 @@
-**Please** [DONATE](http://www.pledgie.com/campaigns/15899) to the Pry project - Pry was a **huge** amount of work and every donation received is encouraging and supports Pry's continued development!
 
 ![Alt text](http://dl.dropbox.com/u/26521875/pry_logo_350.png)
 
 (C) John Mair (banisterfiend) 2011
+<br><br><br>
+
+**Please [DONATE](http://www.pledgie.com/campaigns/15899) to the Pry project - Pry was a huge amount of work and every donation received is encouraging and supports Pry's continued development!**<br><br>
 
 **Note that JRuby is not yet supported in this release, but will be soon.**
 
