@@ -35,7 +35,7 @@ This page will show you how to configure your Rails application to use Pry inste
 <a name="without_gemfile"></a>
 ### Without Pry in your Gemfile.
 
-To have access to the entire Rails stack, with access to helpful Rails console commands such as `reload!`, you can use this snippet:
+To have access to the entire Rails stack, with access to helpful Rails console commands such as `reload!`, you can use this snippet (placing in your `~/.pryrc` file):
 
 ```ruby
 # Load plugins (only those I whitelist)
