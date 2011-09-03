@@ -61,5 +61,6 @@ Thanks!
 * [injekt](https://github.com/injekt)
 * [cirwin](https://github.com/conradirwin)
 
+**Don't forget** to [DONATE](http://www.pledgie.com/campaigns/15899) to the Pry project - every donation received is encouraging and supports Pry's continued development! :)
 
 
