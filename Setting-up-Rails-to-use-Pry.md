@@ -35,7 +35,32 @@ This page will show you how to configure your Rails application to use Pry inste
 <a name="without_gemfile"></a>
 ### Without Pry in your Gemfile.
 
-To have access to the entire Rails stack, with access to helpful Rails console commands such as `reload!`, you can use this [example .pryrc](https://github.com/robgleeson/dotfiles/blob/master/.pryrc) file.  
+To have access to the entire Rails stack, with access to helpful Rails console commands such as `reload!`, you can use this snippet:
+
+```ruby
+# Load plugins (only those I whitelist)
+Pry.config.should_load_plugins = false
+Pry.plugins["doc"].activate!
+
+# Launch Pry with access to the entire Rails stack.
+# If you have Pry in your Gemfile, you can pass: ./script/console --irb=pry instead.
+# If you don't, you can load it through the lines below :)
+rails = File.join Dir.getwd, 'config', 'environment.rb'
+
+if File.exist?(rails) && ENV['SKIP_RAILS'].nil?
+  require rails
+  
+  if Rails.version[0..0] == "2"
+    require 'console_app'
+    require 'console_with_helpers'
+  elsif Rails.version[0..0] == "3"
+    require 'rails/console/app'
+    require 'rails/console/helpers'
+  else
+    warn "[WARN] cannot load Rails console commands (Not on Rails2 or Rails3?)"
+  end
+```
+  
 It will boot the Rails environment by loading `RAILS_ROOT/config/environment.rb`, and then load any helper commands Rails provides you with. This is a solution you can use for Rails2, or Rails3.
 
 After you've setup the `.pryrc` file, you can invoke Pry normally in the root of your Rails project, with the added bonus that the Rails stack is loaded for you, plus all the useful helper console commands:
