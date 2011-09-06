@@ -1,4 +1,3 @@
-
 ![Alt text](http://dl.dropbox.com/u/26521875/pry_logo_350.png)
 
 (C) John Mair (banisterfiend) 2011
@@ -62,6 +61,7 @@ Thanks!
 * [Mon_Ouie](https://github.com/mon-ouie)
 * [injekt](https://github.com/injekt)
 * [cirwin](https://github.com/conradirwin)
+* [ryanf](https://github.com/rwfitzge/)
 
 **Don't forget** to [DONATE](http://www.pledgie.com/campaigns/15899) to the Pry project - every donation received is encouraging and supports Pry's continued development! :)
 
