@@ -59,6 +59,7 @@ if File.exist?(rails) && ENV['SKIP_RAILS'].nil?
   else
     warn "[WARN] cannot load Rails console commands (Not on Rails2 or Rails3?)"
   end
+end
 ```
   
 It will boot the Rails environment by loading `RAILS_ROOT/config/environment.rb`, and then load any helper commands Rails provides you with. This is a solution you can use for Rails2, or Rails3.
