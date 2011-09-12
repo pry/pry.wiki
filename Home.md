@@ -3,7 +3,7 @@
 (C) John Mair (banisterfiend) 2011
 <br><br><br>
 
-**The wiki is currently out of date for the 0.9.5 release, it will be updated soon, in the meantime see the [CHANGELOG](https://github.com/pry/pry/blob/master/CHANGELOG)**
+** Version 0.9.5 has just been released, see the [CHANGELOG](https://github.com/pry/pry/blob/master/CHANGELOG) for information on what's changed **
 
 **Please [DONATE](http://www.pledgie.com/campaigns/15899) to the Pry project - Pry was a huge amount of work and every donation received is encouraging and supports Pry's continued development!**<br><br>
 
