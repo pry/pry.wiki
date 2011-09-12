@@ -141,7 +141,7 @@ From: /Users/john/blah.rb @ line 7
       2:     puts "invisible green ideas slept furiously"
       3:     puts "potato"
       4:     99
-=> 5:     this line will generate an error
+=>    5:     this line will generate an error
       6:   end
       7:
       8:   o = 10
