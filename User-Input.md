@@ -7,9 +7,10 @@
 * <a href="#Suppress_output">Suppress evaluation output</a>
 * <a href="#Show_input_buffer">Show the contents of the input buffer</a>
 * <a href="#Amend_line">Amend lines of input</a>
+* <a href="#Edit_input_buffer">Editing the contents of the input buffer with an editor</a>
 * <a href="#Replay_history">Replay history</a>
 * <a href="#Play">Play files and methods as input</a>
-* <a href="#Inp_out_cache">The `inp` and `out` cache</a>
+* <a href="#Inp_out_cache">The `_in_` and `_out_` cache</a>
 
 [Back to Main Menu](https://github.com/pry/pry/wiki)
 
@@ -26,7 +27,7 @@ Example:
 
 ```
 pry(main)> def hello
-pry(main)*   puts "hrllo"
+pry(main)*   puts "hello"
 pry(main)* !
 Input buffer cleared!
 pry(main)>
@@ -103,6 +104,34 @@ it is the preceding line that is amended.
 
 <a href="#Back_to_top">Back to the top</a>
 
+<a name="Edit_input_buffer">
+### Editing the contents of the input buffer with an editor
+
+When the `edit` command is invoked (with no arguments) in a non-empty
+input buffer your editor will open a temp file with the buffer contents. When you later save and exit the editor, the input
+buffer will be replaced with the contents of the temp file.
+
+This is great for when you're entering long input, which can become
+unwieldy in a REPL. It is also an alternative to [`amend-line`](https://github.com/pry/pry/wiki/User-Input#wiki-Amend_line) as you can
+correct any input errors while in the editor.
+
+Example: We invoke an editor in an input buffer and rearrange the lines and add a new one
+
+```
+pry(main)> def lorca
+pry(main)*   puts "because dawn will throw fistfuls of ants at me"
+pry(main)*   puts "cover me at dawn in a veil"
+pry(main)* edit
+pry(main)* show-input
+1: def lorca
+2:   puts "cover me at dawn in a veil"
+3:   puts "because dawn will throw fistfuls of ants at me"
+4:   puts "and sprinkle my shoes with hard-water so the pincers of the scorpion slide"
+pry(main)* 
+```
+
+<a href="#Back_to_top">Back to the top</a>
+
 <a name="Replay_history">
 ### Replay history
 
@@ -170,17 +199,25 @@ end
 Extract lines of code out of a file you're browsing:
 
 ```
-pry(main)> cat Rakefile -l -s 35 -e 37
-35:   hide = '_spec\.rb$,spec_helper\.rb$,ruby_lex\.rb$,autoload\.rb$'
-36:   if YARD::Parser::SourceParser.parser_type == :ruby
-37:     hide += ',legacy\/.+_handler'
-pry(main)> play -f Rakefile --lines 35
-=> "_spec\.rb$,spec_helper\.rb$,ruby_lex\.rb$,autoload\.rb$"
-pry(main)> hide
-=> "_spec\.rb$,spec_helper\.rb$,ruby_lex\.rb$,autoload\.rb$"
+pry(main)> cat FAQ.md -l -s 18 -e 25
+18: ```ruby
+19: begin
+20:   require 'awesome_print' 
+21:   Pry.config.print = proc { |output, value| output.puts value.ai }
+22: rescue LoadError => err
+23:   puts "no awesome_print :("
+24: end
+25: ```
+pry(main)> play -f #{_file_} --lines 19..24
+no awesome_print :(
+=> nil
+pry(main)> 
 ```
 
-Note that we have just scratched the surface of what's possible with
+Note that in the above we are interpolating the special local `_file_`
+into the `play` command: see more on interpolation [here](https://github.com/pry/pry/wiki/Command-system#wiki-Command_interpolation)
+
+We have just scratched the surface of what's possible with
 the `play` command - the combination of `play`, `amend-line` and
 `show-input` form a trilogy of commands that work together to support
 some very powerful possibilities. Other possibilities including:
@@ -191,38 +228,57 @@ directly in Pry.
 <a href="#Back_to_top">Back to the top</a>
 
 <a name="Inp_out_cache">
-### The inp and out cache
+### The \_in\_ and \_out\_ cache
 
-Output results are automatically stored in a list-like data structure
-accessible from the `out` local and there is a similar cache for input
-found in the `inp` local. These lists only contain pure Ruby code and
-so _exclude_ Pry commands and their results. The last result is
-accessible through `out[-1]` and the second-to-last through `out[-2]`
-and so on, with the situation being analogous for `inp`. Note that the last result is also accessible through the `_` local for convenience. The size of the `inp` and `out` cache is determined by `Pry.config.memory_size`, when this limit is reached newer entries begin to overwrite the older ones.
+Output results are automatically stored in an array-like data structure
+accessible from the `_out_` local and there is a similar cache for input
+found in the `_in_` local. These lists only contain pure Ruby code and
+so _exclude_ Pry commands and their results. Also note that the `_in_`
+cache stores full *expressions* not just lines of code.
 
-Example: The `out` cache.
+The last result is accessible through `_out_[-1]` and the second-to-last through `_out_[-2]`
+and so on, with the situation being analogous for `_in_`. Note that
+the last result is also accessible through the `_` local for
+convenience. The size of the `_in_` and `_out_` cache is determined by
+`Pry.config.memory_size`, when this limit is reached newer entries
+begin to overwrite the older ones.
+
+When using the prompt `Pry::NAV_PROMPT` (initialized by putting
+`Pry.config.prompt = Pry::NAV_PROMPT` in your `.pryrc`)  the current
+`_in_` and `_out_` index is displayed on the far left; you can use
+this number to recover past input and output. Note that examples below
+use the `Pry::NAV_PROMPT`
+
+Please note that if we want to  replay an expression from the `_in_`
+cache it is best to use the <a href="#Play">play</a>  command. We use
+it like this: `play _in_[5]`. Note we do NOT interpolate the
+expression into the command.
+
+Example: The `_out_` cache. 
 
 ```
-pry(main)> 2 + 3
+[25] (pry) main: 0> 1 + 1
+=> 2.
+[26] (pry) main: 0> 2 + 3
 => 5
-pry(main)> 4 + 2
-=> 6
-pry(main)> out[-1] + out[-2]
-=> 11
-pry(main)>
+[27] (pry) main: 0> _out_[25] + _out_[26]
+=> 7
+[28] (pry) main: 0> 
 ```
 
-Example: The `inp` cache.
+Example: The `_in_` cache.
 
 ```
-pry(main)> puts "hello";
-hello
-pry(main)> puts "goodbye";
-goodbye
-pry(main)> play #{inp[-1] + inp[-2]}
-goodbye
-hello
-pry(main)>
+[15] (pry) main: 0> def poem
+[15] (pry) main: 0*   puts "come back to me brutal, empty room"
+[15] (pry) main: 0*   puts "thin byzantine face"
+[15] (pry) main: 0* end;
+[16] (pry) main: 0> _in_[15]
+=> "def poem\n  puts \"come back to me brutal, empty room\"\n  puts \"thin byzantine face\"\nend;\n"
+[17] (pry) main: 0> play _in_[15] --lines 2..3
+come back to me brutal, empty room
+thin byzantine face
+=> nil
 ```
 
 <a href="#Back_to_top">Back to the top</a>
