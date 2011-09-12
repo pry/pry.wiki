@@ -8,6 +8,7 @@
 * <a href="#Ls">Learning about your context with the ls command</a>
 * <a href="#Nested_contexts">Seeing the nested contexts</a>
 * <a href="#Jump_to_context">Jump to another context</a>
+* <a href="#Switch_to_context">Switch to another context</a>
 * <a href="#Exit_with_value">Exit a context with a value</a>
 * <a href="#Exit_all">Exit all nested contexts</a>
 * <a href="#Exit_program">Exit the running program</a>
@@ -25,9 +26,18 @@ The `cd` command is used to move into a new object (or scope) inside a Pry sessi
 
 As in unix shells you use `cd ..` to go back to the previous scope and `cd /` to return to the top-level scope for the Pry session (usually `main` but does not have to be).
 
-Pry does not currently accept complex syntax like `cd @x/Const/@y` but support for this is coming soon.
+The `cd` command also accepts complex syntax like `cd ../@x/Const/@y`
+where the `..` represents the context one level further up the
+stack. The above example can be translated into English as the
+following: "pop the current context off the
+stack, look up @x in the prior context and push it onto the stack,
+look up Const in the context of @x and push it onto the stack, look up
+@y in the context of Const and push it onto the stack".
 
-Example:
+This extended `cd` syntax is known as "object path syntax".
+
+
+Example: Basic use
 
 ```
 pry(main)> self
@@ -38,6 +48,38 @@ pry(Pry):1> self
 pry(Pry):1> cd ..
 => Pry
 pry(main)>
+```
+
+Example: Extended example showing off object path syntax. 
+
+```
+pry(Pry::CommandSet::Command):3> nesting
+Nesting status:
+--
+0. main (Pry top level)
+1. Pry
+2. Pry::CommandSet
+3. Pry::CommandSet::Command
+pry(Pry::CommandSet::Command):3> ls Pry -c --grep ^C
+CLIPPED_PRINT  CommandContext  CommandProcessor  CommandSet  Commands  Config  
+pry(Pry::CommandSet::Command):3> cd ../../Config
+pry(Pry::Config):2> nesting
+Nesting status:
+--
+0. main (Pry top level)
+1. Pry
+2. Pry::Config
+pry(Pry::Config):2> ls -c Pry::CommandProcessor
+Result  
+pry(Pry::Config):2> cd ../CommandProcessor/Result
+pry(Pry::CommandProcessor::Result):3> nesting
+Nesting status:
+--
+0. main (Pry top level)
+1. Pry
+2. Pry::CommandProcessor
+3. Pry::CommandProcessor::Result
+pry(Pry::CommandProcessor::Result):3> 
 ```
 
 <a href="#Back_to_top">Back to the top</a>
@@ -70,14 +112,14 @@ Example:
 ```
 pry(main)> cd Grit
 pry(Grit):1> ls -c --grep R
-[:GitRuby, :InvalidGitRepositoryError, :Ref, :Remote, :Repo, :VERSION]
+GitRuby  InvalidGitRepositoryError  Ref  Remote  Repo  VERSION
 pry(Grit):1> ls -M Repo --grep ^b
-[:bare, :batch, :blame, :blame_tree, :blob, :branches]
+bare  batch  blame  blame_tree  blob  branches
 pry(Grit):1> cd Repo
 pry(Grit::Repo):2> ls -c
-[:BATCH_PARSERS, :DAEMON_EXPORT_FILE]
+BATCH_PARSERS  DAEMON_EXPORT_FILE
 pry(Grit::Repo):2> ls -m
-[:allocate, :init, :init_bare, :init_bare_or_open, :new, :superclass, :yaml_tag_subclasses?]
+allocate  init  init_bare  init_bare_or_open  new  superclass  yaml_tag_subclasses?
 ```
 
 <a href="#Back_to_top">Back to the top</a>
@@ -128,6 +170,47 @@ pry(Grit):1>
 ```
 
 <a href="#Back_to_top">Back to the top</a>
+
+<a name="Switch_to_context">
+### Switch to another context
+
+Unlike the `jump-to` command (discussed above) which exits out of
+nested contexts, the `switch-to` command does not exit contexts but starts a new `Pry` instance to
+manage the session on the selected binding. Using `switch-to` you can
+temporaily switch to a Binding further up the stack, work on it, then
+exit out, returning you to your exact position on the original binding
+(even if you were mid-expression).
+
+This functionality can be useful when you are writing a method in one
+context, but need to quickly look up some information on another
+context further up the stack (and you do not wish to lose your current
+work on the method as you would if you had used `jump-to`).
+
+Example:
+
+```
+pry(Pry::CommandSet::Command):3> def test_method
+pry(Pry::CommandSet::Command):3*   puts "this is a test"
+pry(Pry::CommandSet::Command):3* nesting
+Nesting status:
+--
+0. main (Pry top level)
+1. Pry
+2. Pry::CommandSet
+3. Pry::CommandSet::Command
+pry(Pry::CommandSet::Command):3* switch-to 2
+pry(Pry::CommandSet)> ls -m
+allocate  new  superclass  yaml_tag  
+pry(Pry::CommandSet)> exit
+pry(Pry::CommandSet::Command):3* show-input
+1: def test_method
+2:   puts "this is a test"
+pry(Pry::CommandSet::Command):3*
+```
+
+<a href="#Back_to_top">Back to the top</a>
+
+
 
 <a name="Exit_with_value">
 ### Exit a context with a value
