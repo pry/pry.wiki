@@ -18,6 +18,7 @@
 * <a href="#Command_alias">The `alias_command` method</a>
 * <a href="#Command_desc">The `desc` method</a>
 * <a href="#Command_conventions">Command conventions</a>
+* <a href="#Command_example">Example commands</a>
 
 [Back to Main Menu](https://github.com/pry/pry/wiki)
 
@@ -46,7 +47,7 @@ Example:
 
 ```
 pry(main)> ls
-["_", "_ex_", "_pry_", "inp", "out", "version"]
+_  _ex_  _pry_  _in_  _out_  _file_  _dir_
 pry(main)>
 ```
 
@@ -91,7 +92,7 @@ pry(main)> ls
 NameError: undefined local variable or method `ls' for main:Object
 from (pry):2:in `<main>'
 pry(main)> %ls
-[:_, :_ex_, :_pry_, :inp, :out, :version]
+_  _ex_  _pry_  _in_  _out_  _file_  _dir_
 pry(main)>
 ```
 
@@ -194,10 +195,13 @@ pry(main)>
 The `command` method also accepts an options hash after the
 description parameter, the supported options are as follows:
 
-* **:keep_retval** (Boolean) — Whether or not to use return value of the block for return of command or just to return nil (the default).
+* **:keep_retval** (Boolean) — Whether or not to use return value of
+the block for return of command or just to return `void` (the
+default). If your command returns `void` even if it has :keep_retval set to true, the command will have no return value
+and will show no eval output (e.g `=> result`)
 * **:requires_gem** (Array<String>) — Whether this command is an optional command contingent upon any gem dependencies. If it is and dependencies not met then command is disabled and a stub proc giving instructions to install command is provided. Note only use this option if you want your command to be optional; use of this option should be rare.
 * **:interpolate** (Boolean) — Whether string `#{}` based interpolation is applied to the command arguments before executing the command. Defaults to true.
-* **:use_prefix** (Boolean) — Whether or not the command responds to the <a href="#Command_prefix">command prefix</a>) config option. Defaults to true.
+* **:use_prefix** (Boolean) — Whether or not the command responds to the <a href="#Command_prefix">command prefix</a> config option. Defaults to true.
 * **:listing** (String) — The listing name of the command. That is the name by which the command is looked up by `help` and by `show-command`. Necessary for regex based commands.
 
 Example: With a description and keeping the return value
@@ -286,26 +290,6 @@ def rep(target=TOPLEVEL_BINDING)
 
   show_result(result) if should_print?
 end
-```
-
-Example: We can even interpolate the command name itself
-
-```
-pry(main)> x = "show"
-=> "show"
-pry(main)> y = "doc"
-=> "doc"
-pry(main)> #{x}-#{y} puts
-
-From: io.c in Ruby Core (C Method):
-Number of lines: 3
-
-signature: puts(*)
-
-Equivalent to
-
-    $stdout.puts(obj, ...)
-pry(main)>
 ```
 
 <a href="#Back_to_top">Back to top</a>
@@ -558,6 +542,76 @@ options:
     -t, --test      Testing options.
     -h, --help      This message.
 pry(main)>
+```
+
+<a href="#Back_to_top">Back to top</a>
+
+<a name="Command_example">
+### Command examples
+
+Let's pull a few things together and write a couple of interesting
+example commands. Note these commands can be created just by typing
+the code given below verbatim into a Pry session - they are being
+defined on the active command set.
+
+**First command**
+
+For our first command let's replicate the Bash shell syntax for
+replaying a line of history: `!<history_line>`
+
+```ruby
+Pry.commands.command(/!(\d+)/, "Replay a line of history", :listing => "!hist") do |line|
+  run "history --replay #{line}"
+end
+```
+
+Let's now use it:
+
+```
+pry(main)> hist --tail 6
+893: puts 'midnight, beauty, vision, dies.'
+894: ls -m
+895: ls -i
+pry(main)> !893
+midnight, beauty, vision, dies.
+=> nil
+pry(main)>
+```
+
+**Second command**
+
+For our second command let's implement the sed tool's `s/expr1/expr2`
+substitution syntax.
+
+```ruby
+Pry.commands.command /s\/(.*?)\/(.*?)/ do |source, dest|
+  eval_string.gsub!(/#{source}/) { dest }
+  run "show-input"
+end
+```
+
+Now let's see how it's used:
+
+```
+pry(main)> def hello(friends)
+pry(main)*   puts "my friends i have come here to say hello"
+pry(main)*   puts "hello is an unusual word, but is appropriate at a time like this"
+pry(main)*   puts "when it has been so long since we last met"
+pry(main)*   puts "before the dogs were put to sleep"
+pry(main)* s/hello/goodbye
+1: def goodbye(friends)
+2:   puts "my friends i have come here to say goodbye"
+3:   puts "goodbye is an unusual word, but is appropriate at a time like this"
+4:   puts "when it has been so long since we last met"
+5:   puts "before the dogs were put to sleep"
+pry(main)* s/dogs/cats
+1: def goodbye(friends)
+2:   puts "my friends i have come here to say goodbye"
+3:   puts "goodbye is an unusual word, but is appropriate at a time like this"
+4:   puts "when it has been so long since we last met"
+5:   puts "before the cats were put to sleep"
+pry(main)* end
+=> nil
 ```
 
 <a href="#Back_to_top">Back to top</a>
