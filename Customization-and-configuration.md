@@ -11,7 +11,7 @@
 * <a href="#Config_editor">Editor</a>
 * <a href="#Config_plugin_loading">Plugin loading</a>
 * <a href="#Config_rc_loading">RC-file loading</a>
-* <a href="#Config_inp_out_cache_size">Inp and out cache size</a>
+* <a href="#Config_inp_out_cache_size"> The \_in\_ and \_out\_ cache size</a>
 * <a href="#Config_prompt">The prompt</a>
 * <a href="#Config_input">The input object</a>
 * <a href="#Config_output">The output object</a>
@@ -212,10 +212,10 @@ Pry.config.should_load_rc = false
 <a href="#Back_to_top">Back to top</a>
 
 <a name="Config_inp_out_cache_size">
-### Inp and out cache size
+### The \_in\_ and \_out\_ cache size
 
 `Pry.config.memory_size` is an option determining the size of the
-`inp` and `out` cache. More detailed information on this option is
+`_in_` and `_out_` cache. More detailed information on this option is
 found in the [Entering Input](https://github.com/pry/pry/wiki/User-Input) section.
 
 **Default value:** 100
@@ -238,16 +238,16 @@ Pry can accept two prompt-types for every prompt; the 'main prompt' and the 'wai
 
 A valid Pry prompt is either a single Proc object or a two element array of Proc objects. When an array is used the first element is the 'main prompt' and the last element is the 'wait prompt'. When a single Proc object is used it will be used for both the main prompt and the wait prompt.
 
-Two parameters are passed into the prompt procs when they are invoked,
-the object that is the target of the session, and the current nesting
-level. These objects can be used in the prompt, if desired.
+Three parameters are passed into the prompt procs,
+the object that is the target of the session, the current nesting
+level, and a reference to the associated Pry instance. These objects can be used in the prompt, if desired.
 
 **Default value:** `Pry::DEFAULT_PROMPT`
 
 Example: Using one proc for both main and wait prompts
 
 ```ruby
-Pry.config.prompt = proc { |obj, nest_level| "#{obj}:#{nest_level}> " }
+Pry.config.prompt = proc { |obj, nest_level, _| "#{obj}:#{nest_level}> " }
 ```
 
 Example: Alternatively, provide two procs; one for main and one for wait
@@ -351,9 +351,9 @@ Pry.start binding, :print => proc { |output, value| output.puts "=> #{value.insp
 `Proc` responsible for dealing with exceptions raised by user input to
 the REPL.
 
-Two  parameters are passed to the exception handler Proc: these  are the output
-object for the current session and the exception object that was
-raised inside the Pry session. As mentioned in the <a href="#Config_print">print object</a>
+Three parameters are passed to the exception handler Proc: these are the output
+object for the current session, the exception object that was
+raised inside the Pry session, and a reference to the associated Pry instance. As mentioned in the <a href="#Config_print">print object</a>
 section (above) it is important you write to the `output` object and
 not just stdout.
 
@@ -362,16 +362,24 @@ not just stdout.
 Example: Show the full backtrace when an exception is raised
 
 ```ruby
-Pry.config.exception_handler = proc do |output, exception|
+Pry.config.exception_handler = proc do |output, exception, _|
                           output.puts "#{exception.class}: #{exception.message}"
                           output.puts "backtrace: #{e.backtrace}"
+                        end
+```
+
+Example: Show a window of code around the line that generated the exception
+
+```ruby
+Pry.config.exception_handler = proc do |output, exception, _pry_|
+                          _pry_.run_command "cat --ex"
                         end
 ```
 
 Example: Overriding the default at instantiation
 
 ```
-Pry.start binding, :exception_handler => proc { |output, exception| output.puts exception.backtrace }
+Pry.start binding, :exception_handler => proc { |output, exception, _| output.puts exception.backtrace }
 ```
 
 <a href="#Back_to_top">Back to top</a>
