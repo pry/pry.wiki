@@ -1,4 +1,3 @@
-
 # State navigation
 
 <a name="Back_to_top">
@@ -46,7 +45,6 @@ pry(main)> cd Pry
 pry(Pry):1> self
 => Pry
 pry(Pry):1> cd ..
-=> Pry
 pry(main)>
 ```
 
