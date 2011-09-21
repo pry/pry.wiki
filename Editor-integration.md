@@ -77,26 +77,24 @@ Pry.config.editor = proc { |file, line| "emacsclient +#{line} #{file}" }
 ### Using the `edit` command
 
 The `edit` command is used to invoke your default editor. This command
-has some advantages over using shell integration as it supports
-options to eval the file contents immediately after the editor exits as
-well as wrapping the editor in a standard interface.
+has some advantages over using shell integration as it can immediately
+"eval" or "require" your file once you have finished editing it. 
+Pry also has some short-cuts for opening files you might need.
 
-The `edit` command accepts the file name as parameter as well the following
-options:
+The `edit` command, as well as changing Pry's [recent input](User-Input#wiki-Edit_input_buffer), can be used to open any file. You can:
 
-* Use the `-r` switch to reload file contents (`eval` it) after editor
-  exits.
-* Use the `-p` switch to reload file contents (using `play`) after
-  editor exits.
-* Use the `-l` switch to jump to the specified line number.
-* Use the `-t` switch to open a temporary file in an editor and eval it in the current context after saving and closing.
+* Use `edit <filename>` or `edit <filename>:<line-number>`, to specify which file to open.
+* Use the `-t` switch to open a temporary empty file in an editor.
 * Use the `--ex` switch to open the relevant file at the line that generated the last exception.
 * Use the `-h` switch to display help.
+* Use the `-l` switch to jump to the specified line number.
+* Use the `-n` switch to stop the automatic reloading of `.rb` files after you have edited them.
+* Use the `-r` switch to force Pry to reload and eval a file, even if it does not end in `.rb`.
 
-Example: Jump to line 10 in the file and eval the file after editing
+Example: Jump to line 10 in the file, Pry will reload the file after you have finished
 
 ```
-pry(main) edit hello.rb -r -l 10
+pry(main) edit hello.rb:10
 ```
 
 Example: `edit --ex` causes the file `blah.rb` to be opened at line 7
@@ -107,6 +105,15 @@ NameError: undefined local variable or method `error' for main:Object
 from /Users/john/blah.rb:7:in `hello'
 pry(main)> edit --ex
 ```
+
+Example: `edit -n` stops Pry from reloading the file.
+
+```
+pry(main)> edit -n ../other-project/other_project.rb
+```
+
+<small>HINT: if you're peeking into files belonging to other projects, you should consider using the [cat command](Shell-Integration#wiki-Cat) instead.</small>
+
 
 <a href="#Back_to_top">Back to top</a>
 
