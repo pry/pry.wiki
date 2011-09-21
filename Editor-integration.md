@@ -86,6 +86,8 @@ The `edit` command, as well as changing Pry's [recent input](User-Input#wiki-Edi
 * Use `edit <filename>` or `edit <filename>:<line-number>`, to specify which file to open.
 * Use the `-t` switch to open a temporary empty file in an editor.
 * Use the `--ex` switch to open the relevant file at the line that generated the last exception.
+
+    <small>HINT: Use `--ex N` if you want the Nth line of the backtrace, just like [cat --ex](Shell-Integration#wiki-Cat).</small>
 * Use the `-h` switch to display help.
 * Use the `-l` switch to jump to the specified line number.
 * Use the `-n` switch to stop the automatic reloading of `.rb` files after you have edited them.
