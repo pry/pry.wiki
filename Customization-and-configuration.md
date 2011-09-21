@@ -364,7 +364,7 @@ Example: Show the full backtrace when an exception is raised
 ```ruby
 Pry.config.exception_handler = proc do |output, exception, _|
                           output.puts "#{exception.class}: #{exception.message}"
-                          output.puts "backtrace: #{e.backtrace}"
+                          exception.backtrace.each {|line| output.puts line}
                         end
 ```
 
