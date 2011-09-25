@@ -129,6 +129,10 @@ the method is defined.
 
 `edit-method` accepts the following options:
 
+* Use the `-p` switch to monkey-patch the method. Instead of opening the file in which the method is
+    defined, this will open a temporary file containing only the method itself.
+* Use the `-M` switch to edit methods defined on instances of a class.
+* Use the `-m` switch to edit methods defined on the object itself.
 * Use the `-n` switch to prevent reloading (using `load`) of the file's
   contents after editing.
 * Use `--no-jump` to not fast forward editor to first line of method.
@@ -138,5 +142,20 @@ Example:
 ```
 pry(main)> edit-method -n Grit::Git#apply_patch
 ```
+
+Example: use -M to edit methods defined on instances of a class:
+
+```
+pry(main)> cd Time
+pry(main)> edit-method -M to_date
+```
+
+Example: use -m to edit methods defined on any object:
+```
+pry(main)> cd Time.new
+pry(main)> edit-method -m to_date
+```
+
+<small>NOTE: If you're using Ruby 1.9, you can use `edit-method` on methods defined from the Pry console. As these methods have no associated file, this implies the `-p` switch. This functionality doesn't yet work for Ruby 1.8.</small>
 
 <a href="#Back_to_top">Back to top</a>
