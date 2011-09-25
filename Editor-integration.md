@@ -151,6 +151,7 @@ pry(main)> edit-method -M to_date
 ```
 
 Example: use -m to edit methods defined on any object:
+
 ```
 pry(main)> cd Time.new
 pry(main)> edit-method -m to_date
