@@ -5,6 +5,7 @@
 
 * <a href="#with_gemfile">With Pry in your Gemfile</a>
 * <a href="#without_gemfile">Without Pry in your Gemfile</a>
+* <a href="#pry_rails">With the pry-rails plugin (Rails >= 3 only)</a>
 
 ### Overview
 This page will show you how to configure your Rails application to use Pry instead of IRB.
@@ -70,7 +71,17 @@ After you've setup the `.pryrc` file, you can invoke Pry normally in the root of
 $ pry
 ```
 
-### Conclusion  
-Enjoy Pry On Rails!
+<a name="pry_rails"></a>
+### With the pry-rails plugin (Rails >= 3 only)
+
+Add this line to your gemfile:
+
+`gem 'pry-rails', :group => :development`
+
+
+`bundle install` and enjoy!
+
+See the [pry-rails](https://github.com/rweng/pry-rails) project page for more information.
+
 
 <a href="#Back_to_top">Back to the top of the page</a>
