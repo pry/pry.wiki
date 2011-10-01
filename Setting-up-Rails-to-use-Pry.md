@@ -74,6 +74,8 @@ $ pry
 <a name="pry_rails"></a>
 ### With the pry-rails plugin (Rails >= 3 only)
 
+This is a gem which causes `rails console` to open `pry`
+
 Add this line to your gemfile:
 
 `gem 'pry-rails', :group => :development`
