@@ -3,17 +3,17 @@
 
 ### Quick Menu:
 
-* <a href="#what_is_it">What is it?</a>
 * <a href="#installation">Installation</a>
 * <a href="#usage">Usage</a>
 * <a href="#limitations">Limitations</a>
 * <a href="#credits">Credits</a>
 
-<a name="what_is_it"></a>
-### What is it?
+### Overview
 
-A way to start Pry remotely and to connect to it using DRb. This allows you to
-access the state of the running program from anywhere.
+Using the `pry-remote` gem we can start Pry remotely and connect to it using DRb. This allows us to
+access the state of the running program from anywhere. 
+
+This also makes Pry usable with tools such as [Pow](http://pow.cx/).
 
 <a name="installation"></a>
 ### Installation
@@ -23,7 +23,7 @@ access the state of the running program from anywhere.
 <a name="usage"></a>
 ### Usage
 
-Here's a program starting pry-remote:
+Here's a program starting pry-remote, we simply use `binding.remote_pry` instead of the normal `binding.pry`:
 
 ```ruby
     require 'pry-remote'
@@ -42,7 +42,7 @@ program to connect itself to it:
 
      [pry-remote] Waiting for client on drb://localhost:9876
 
-You can then connect yourself using ``pry-remote``:
+You can then connect yourself using the ``pry-remote`` executable:
 
     $ pry-remote
     From: example.rb @ line 7 in Foo#initialize:
