@@ -65,7 +65,7 @@ You can then connect yourself using the ``pry-remote`` executable:
 <a name="limitations"></a>
 ### Limitations
 
-Paging is turned off. 
+Paging is turned off. Tab completion does not work.
 
 The `edit` and `edit-method` family of commands will not work for terminal editors; and will not work at all when the DRb client/server reside on different computers.
 
