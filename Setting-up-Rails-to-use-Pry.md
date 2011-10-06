@@ -16,6 +16,7 @@ This page will show you how to configure your Rails application to use Pry inste
 If using Gemfile, you want to add the `gem 'pry', :group => :development` on it.
 
 * Just add below lines into your ~/.irbrc file.
+
 ```ruby
 begin
   require "pry"
@@ -25,6 +26,7 @@ rescue LoadError => e
   warn "=> Unable to load pry"
 end
 ```
+
 <a name="with_gemfile"></a>
 ### With Pry in your Gemfile.
 
