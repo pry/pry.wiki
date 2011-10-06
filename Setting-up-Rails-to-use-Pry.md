@@ -3,13 +3,28 @@
 
 ### Quick Menu:
 
-* <a href="#with_gemfile">With Pry in your Gemfile</a>
+* <a href="#with_irbfile">With ~/.irbrc file (All Rails*)</a>
+* <a href="#with_gemfile">With Pry in your Gemfile...</a>
 * <a href="#without_gemfile">Without Pry in your Gemfile</a>
 * <a href="#pry_rails">With the pry-rails plugin (Rails >= 3 only)</a>
 
 ### Overview
 This page will show you how to configure your Rails application to use Pry instead of IRB.
 
+<a name="with_irbfile"></a>
+### With ~/.irbrc file (All Rails*)
+If using Gemfile, you want to add the `gem 'pry', :group => :development` on it.
+
+* Just add below lines into your ~/.irbrc file.
+```ruby
+begin
+  require "pry"
+  Pry.start
+  exit
+rescue LoadError => e
+  warn "=> Unable to load pry"
+end
+```
 <a name="with_gemfile"></a>
 ### With Pry in your Gemfile.
 
