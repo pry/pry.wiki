@@ -20,7 +20,7 @@ To test whether this has worked, you should now try running `rake pry` inside th
 
 We don't take process too seriously, but ideally you should follow this pattern for fixing bugs, or for writing features:
 
-1. Write some code that does what you want it to do. We don't have code style rules, but try to err on the side of clear code, informative comments and small commits :).
+1. Write some code that does what you want it to do. We roughly follow [this style guide](https://github.com/bbatsov/ruby-style-guide), please try to err on the side of clear code, informative comments and small commits :).
 2. [Write some tests](#Writing_tests), to make sure that no-one breaks your feature, or un-fixes your bug.
 3. [Run the tests](#Running_tests) that we already have, to make sure you didn't break any of our features.
 4. Push the code to your copy of the Pry repository.
