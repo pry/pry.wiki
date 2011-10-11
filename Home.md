@@ -54,10 +54,15 @@ Thanks!
 * [[FAQ]]
 * [[Contributing]]
 * [Pry website](http://pry.github.com)
-* [Blog post: Turning IRB on its head with Pry](http://banisterfiend.wordpress.com/2011/01/27/turning-irb-on-its-head-with-pry/)
 * [API docs (YARD)](http://rdoc.info/github/pry/pry/master/file/README.markdown)
 * [The README file](http://rdoc.info/github/pry/pry/master/file/README.markdown)
 * [Pry with Padrino](https://github.com/johnknott/pry-padrino)
+
+**Blog Posts**
+
+* [Blog post: Turning IRB on its head with Pry](http://banisterfiend.wordpress.com/2011/01/27/turning-irb-on-its-head-with-pry/)
+* [Blog post: Give it a Pry](http://www.jonathan-jackson.net/give-it-a-pry) (By Jonathan Jackson)
+* [Blog post: Pry Everywhere](http://lucapette.com/pry/pry-everywhere/) (By Luca Pette)
 
 **The Pry team:**
 
