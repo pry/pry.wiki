@@ -272,7 +272,7 @@ shell](https://github.com/pry/pry/wiki/Shell-Integration#Execute_shell_commands)
 directly interpolate Ruby code into commands through the use of the
 standard `#{}` syntax.
 
-If you do not wish your command to support interpolation then simply pass the `:interpolation => false` option when defining the command.
+If you do not wish your command to support interpolation then simply pass the `:interpolate => false` option when defining the command.
 
 Example:
 
