@@ -96,7 +96,9 @@ It's now clear why the exception happened, and exactly what I need to do to fix 
 
 For example:
 
-    Pry.config.exception_window_size = 10
+```ruby
+Pry.config.exception_window_size = 10
+```
 
 This will show you a total of 21 lines of context: 10 before, 10 after and the actual line contained within the exception's backtrace.
 
@@ -129,20 +131,20 @@ By default when Pry catches an exception, it doesn't show you very much informat
 
 For example, to show a few more lines of backtrace, you might want to do:
 
-````ruby
-    Pry.config.exception_handler = proc do |output, exception, _pry_|
-      output.puts "#{exception}"
-      output.puts "#{exception.backtrace.first(10)}"
-    end
-````
+```ruby
+Pry.config.exception_handler = proc do |output, exception, _pry_|
+  output.puts "#{exception}"
+  output.puts "#{exception.backtrace.first(10)}"
+end
+```
 
 Or, if you find that you always use `cat --ex` after an exception is raised, you can short-cut by getting Pry to run that for you:
 
-````ruby
-    Pry.config.exception_handler = proc do |output, exception, _pry_|
-        _pry_.run_command 'cat --ex'
-    end
-````
+```ruby
+Pry.config.exception_handler = proc do |output, exception, _pry_|
+  _pry_.run_command 'cat --ex'
+end
+```
 
 Because the exception_handler is designed to deal with exceptions thrown by the code that you are currently prying, it should be reasonably robust. For example, it would be silly to have an exception_handler that itself threw an exception. If you do end up throwing an exception by accident, Pry will still catch it and tell you, for example:
 
@@ -159,6 +161,8 @@ Pry tries to be clever about which exceptions are caught. While it tries to catc
 
 If your program has its own exceptions that should never be caught by Pry, you can add them to  [`Pry.config.exception_whitelist`](Customization-and-configuration#wiki-Config_exception_whitelist) in your [~/.pryrc](Pry-rc). For example to tell Pry not to catch out-of-memory errors:
 
-    Pry.config.exception_whitelist = [SignalError, SystemExit, NoMemoryError]
+```ruby
+Pry.config.exception_whitelist = [SignalError, SystemExit, NoMemoryError]
+```
 
 If you find a class of exception that you think Pry should not catch by default, please open a [bug report](/pry/pry/issues) and let us know.
