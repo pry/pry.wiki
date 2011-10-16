@@ -17,6 +17,8 @@
 * <a href="#Config_output">The output object</a>
 * <a href="#Config_print">The print object</a>
 * <a href="#Config_exception">The exception handler</a>
+* <a href="#Config_exception_whitelist">The exception whitelist</a>
+* <a href="#Config_exception_window_size">The exception window size</a>
 * <a href="#Config_commands">The command set object</a>
 * <a href="#Config_runtime">Runtime customization</a>
 
@@ -347,9 +349,7 @@ Pry.start binding, :print => proc { |output, value| output.puts "=> #{value.insp
 <a name="Config_exception">
 ### The exception handler
 
-`Pry.config.exception_handler` is an option determining the exception handler object - the
-`Proc` responsible for dealing with exceptions raised by user input to
-the REPL.
+`Pry.config.exception_handler` is an option determining the exception handler object - the `Proc` responsible for dealing with exceptions raised by user input to the REPL.
 
 Three parameters are passed to the exception handler Proc: these are the output
 object for the current session, the exception object that was
@@ -358,29 +358,36 @@ section (above) it is important you write to the `output` object and
 not just stdout.
 
 **Default value:** `Pry::DEFAULT_EXCEPTION_HANDLER`
-
-Example: Show the full backtrace when an exception is raised
-
 ```ruby
-Pry.config.exception_handler = proc do |output, exception, _|
-                          output.puts "#{exception.class}: #{exception.message}"
-                          exception.backtrace.each {|line| output.puts line}
-                        end
+  DEFAULT_EXCEPTION_HANDLER = proc do |output, exception, _|
+    output.puts "#{exception.class}: #{exception.message}"
+    output.puts "from #{exception.backtrace.first}"
+  end
 ```
 
-Example: Show a window of code around the line that generated the exception
+**Documentation:** [Customising the exception handler](Exceptions#wiki-Exception_handler)
 
-```ruby
-Pry.config.exception_handler = proc do |output, exception, _pry_|
-                          _pry_.run_command "cat --ex"
-                        end
-```
+<a href="#Back_to_top">Back to top</a>
 
-Example: Overriding the default at instantiation
+<a name="Config_exception_whitelist">
+### The exception whitelist
 
-```
-Pry.start binding, :exception_handler => proc { |output, exception, _| output.puts exception.backtrace }
-```
+`Pry.config.exception_whitelist` is an option determining which exceptions Pry should not catch.
+
+**Default value:** `[SystemExit, SignalException]`
+
+**Documentation:** [Configuring which exceptions are caught](Exceptions#wiki-Exception_whitelist)
+
+<a href="#Back_to_top">Back to top</a>
+
+<a name="Config_exception_window_size">
+### The exception window size
+
+`Pry.config.exception_window_size` tells Pry how many lines `cat --ex` should show before and after the line that raised an Exception.
+
+**Default value:** `5`
+
+**Documentation:** [Configuring `cat --ex`](Exceptions#wiki-Exception_window_size)
 
 <a href="#Back_to_top">Back to top</a>
 
