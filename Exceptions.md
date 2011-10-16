@@ -1,0 +1,150 @@
+Exception handling
+==================
+
+Pry catches most of the exceptions that your code raises so that you have time to work out what went wrong and fix the problem.
+
+<a name="Back_to_top">
+### Quick Menu:
+
+* <a href="#__ex__">The `_ex_` local variable.</a>
+* <a href="#cat___ex">Using the `cat --ex` command.</a>
+* <a href="#edit___ex">Using the `edit --ex` command.</a>
+* <a href="#Exception_handler">Customising the exception handler.</a>
+* <a href="#Exception_whitelist">Configuring which exceptions are caught.</a>
+
+<a name="__ex__">
+### The `_ex_` local variable
+
+Pry gives you access to the most recently caught exception in a local variable called `_ex_`. Unlike Ruby's builtin `$!`, this persists until another exception is raised, so can be used for detailed digging.
+
+For example:
+
+    [1] pry(main)> 4/0
+    ZeroDivisionError: divided by 0
+    from (pry):1:in `/'
+
+    [2] pry(main)> _ex_.message
+     => "divided by 0"
+
+    [3] pry(main)> puts _ex_.backtrace
+    (pry):1:in `/'
+    (pry):1
+
+<a href="#Back_to_top">Back to top</a>
+
+<a name="cat___ex">
+### Using the `cat --ex` command
+
+In addition to giving you easy access to the backtrace, Pry can also show you the actual code that caused problems. This is done with the `--ex` argument to the [cat command](Shell-Integration#wiki-Cat).
+
+For example:
+
+    [1] pry(main)> require 'set'
+    => true
+    [2] pry(main)> Set.new(1)
+    ArgumentError: value must be enumerable
+    from /home/pryer/ruby/lib/ruby/1.8/set.rb:263:in `merge'
+    [3] pry(main)> cat --ex
+
+    Exception: ArgumentError: value must be enumerable
+    --
+    From: /home/pryer/ruby/lib/ruby/1.8/set.rb @ line 263 @ level:  0 of backtrace (of 3).
+
+       258:   # returns self.
+       259:   def merge(enum)
+       260:     if enum.is_a?(Set)
+       261:       @hash.update(enum.instance_eval { @hash })
+       262:     else
+     =>263:       enum.is_a?(Enumerable) or raise ArgumentError, "value must be enumerable"
+       264:       enum.each { |o| add(o) }
+       265:     end
+       266: 
+       267:     self
+       268:   end
+
+This is partly useful, I know now that the code I'm calling is explicitly expecting an Enumerable, but I didn't give it one. What's not so clear is where it's getting that Enumerable from — after all, I didn't call `Set#merge`! Luckily `cat --ex` also supports an optional argument, `cat --ex N` jumps N lines up the backtrace. To find out how my code ended up in `Set#merge` I can use `cat --ex 1`:
+
+    [4] pry(main)> cat --ex 1
+
+    Exception: ArgumentError: value must be enumerable
+    --
+    From: /home/pryer/ruby/lib/ruby/1.8/set.rb @ line 76 @ level:  1 of backtrace (of 3).
+
+       68:   def initialize(enum = nil, &block) # :yields: o
+       69:     @hash ||= Hash.new
+       70: 
+       71:     enum.nil? and return
+       72: 
+       73:     if block
+       74:       enum.each { |o| add(block[o]) }
+       75:     else
+     =>76:       merge(enum)
+       77:     end
+       78:   end
+
+It's now clear why the exception happened, and exactly what I need to do to fix it.
+
+<small>HINT: If you're having problems with the standard library, you should probably use the [show-doc command](Documentation-browsing#wiki-Show_doc) command to read up on what you're doing wrong! In this case `show-doc Set#initialize` tells me it should take an `Enumerable`, not a number.</small>
+
+<a href="#Back_to_top">Back to top</a>
+
+<a name="edit___ex">
+### Using the `edit --ex` command
+
+In the previous section, we saw how `cat --ex` can be used to show you how the error came about. In that case it was because we used the library wrong. Sometimes however, the problem is caused by the code being called. In that case we want to be able to fix the code as quickly as possible.
+
+To help you do this, Pry's  [edit command](Editor-Integration#wiki-Edit_command) also supports `--ex` in the same manner as `cat`. It also takes an optional number to jump up the stacktrace:
+
+    [1] pry(main)> require 'set'
+    => true
+    [2] pry(main)> Set.new(1)
+    ArgumentError: value must be enumerable
+    from /home/pryer/ruby/lib/ruby/1.8/set.rb:263:in `merge'
+    [3] pry(main)> edit --ex 1 # N.B. do not try editing the standard library at home!
+    [4] pry(main)> Set.new(1)
+    => #<Set: {1}>
+
+Just like with `cat --ex`, if you provide a number to `edit --ex N` it will jump N levels up the stacktrace, and if you don't specify N (or set it to 0) it will edit the actual line of code that raised the exception.
+
+<a href="#Back_to_top">Back to top</a>
+
+<a name="Exception_handler">
+### Customising the Exception handler
+
+By default when Pry catches an exception, it doesn't show you very much information — it only includes the message, and the first line of the backtrace. If you'd prefer to see more information without having to use additional commands, you can override `Pry.config.exception_handler` in your [~/.pryrc](Pry-rc).
+
+For example, to show a few more lines of backtrace, you might want to do:
+
+```ruby
+   Pry.config.exception_handler = proc do |output, exception, _pry_|
+     output.puts "#{exception}"
+     output.puts "#{exception.backtrace.first(10)}"
+   end
+```
+
+Or, if you find that you always use `cat --ex` after an exception is raised, you can short-cut by getting Pry to run that for you:
+
+```ruby
+   Pry.config.exception_handler = proc do |output, exception, _pry_|
+       _pry_.run_command 'cat --ex'
+   end
+```
+
+Because the exception_handler is designed to deal with exceptions thrown by the code that you are currently prying, it should be reasonably robust. For example, it would be silly to have an exception_handler that itself threw an exception. If you do end up throwing an exception by accident, Pry will still catch it and tell you, for example:
+
+      (pry) output error: #<ArgumentError, too few arguments>
+
+The other thing to remember is that you need to call `output.puts`, the return value of your Proc is ignored, and just using `puts` will send output to `$stdout` instead of `output`.
+
+<a href="#Back_to_top">Back to top</a>
+
+<a name="Exception_whitelist">
+### Configuring which exceptions are caught
+
+Pry tries to be clever about which exceptions are caught. While it tries to catch everything that your program might throw by accident, it tries not to catch exceptions that are thrown deliberately. The most obvious example of a deliberate exception is `SystemExit`, which is thrown when you call `Kernel#exit`, though Pry also allows all `SignalException`s to be passed through so that you can run the UNIX `kill` command on instances of Pry.
+
+If your program has its own exceptions that should never be caught by Pry, you can add them to the exception_whitelist in your [~/.pryrc](Pry-rc):
+
+    Pry.config.exception_whitelist = [SignalError, SystemExit, Local::UrgentQuit]
+
+If you find a class of exception that you think Pry should not catch by default, please open a [bug report](/pry/pry/issues) and let us know.
