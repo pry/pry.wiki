@@ -112,7 +112,7 @@ Pry.config.pager = false
 prefix (if any) should be used.
 
 More detailed information on the command prefix can be found in the
-[Command system section](https://github.com/pry/pry/wiki/Command-system#Command_prefix)
+[Command system section](https://github.com/pry/pry/wiki/Command-system#wiki-Command_prefix)
 
 **Default value:** `""` (no prefix)
 
