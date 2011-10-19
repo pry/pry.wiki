@@ -105,7 +105,7 @@ Pry.config.pager = false
 
 <a href="#Back_to_top">Back to top</a>
 
-<a name="Command_prefix">
+<a name="Config_prefix">
 ### The command prefix
 
 `Pry.config.command_prefix` is an option determining which command
