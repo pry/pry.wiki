@@ -568,7 +568,7 @@ end
 Let's now use it:
 
 ```
-pry(main)> hist --tail 6
+pry(main)> hist --tail 3
 893: puts 'midnight, beauty, vision, dies.'
 894: ls -m
 895: ls -i
