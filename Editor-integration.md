@@ -93,6 +93,8 @@ The `edit` command, as well as changing Pry's [recent input](User-Input#wiki-Edi
 * Use the `-n` switch to stop the automatic reloading of `.rb` files after you have edited them.
 * Use the `-r` switch to force Pry to reload and eval a file, even if it does not end in `.rb`.
 
+For additional information on the `edit --ex` functionality, see the [Exception handling](https://github.com/pry/pry/wiki/Exceptions#wiki-edit___ex) section.
+
 Example: Jump to line 10 in the file, Pry will reload the file after you have finished
 
 ```
