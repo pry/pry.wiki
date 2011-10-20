@@ -1,8 +1,6 @@
 Exception handling
 ==================
 
-Pry catches most of the exceptions that your code raises so that you have time to work out what went wrong and fix the problem.
-
 <a name="Back_to_top">
 ### Quick Menu:
 
@@ -12,6 +10,12 @@ Pry catches most of the exceptions that your code raises so that you have time t
 * <a href="#edit___ex">Using the `edit --ex` command.</a>
 * <a href="#Exception_handler">Customising the exception handler.</a>
 * <a href="#Exception_whitelist">Configuring which exceptions are caught.</a>
+
+[Back to Main Menu](https://github.com/pry/pry/wiki)
+
+### Overview
+
+Pry catches most of the exceptions that your code raises so that you have time to work out what went wrong and fix the problem.
 
 <a name="__ex__">
 ### The `_ex_` local variable
@@ -166,3 +170,5 @@ Pry.config.exception_whitelist = [SignalError, SystemExit, NoMemoryError]
 ```
 
 If you find a class of exception that you think Pry should not catch by default, please open a [bug report](/pry/pry/issues) and let us know.
+
+<a href="#Back_to_top">Back to top</a>
