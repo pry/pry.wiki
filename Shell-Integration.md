@@ -94,7 +94,7 @@ Pry's `cat` command supports a number of options:
 
 Some use cases for `cat` are for code browsing (facilitated by syntax highlighting, the pager, and line numbers), `cat` is also very useful when combined with the `play` command where lines are extracted from files to replay inside the REPL.
 
-For more info on the `cat --ex` functionality see the [Exception handling](https://github.com/pry/pry/wiki/Exceptions) section.
+For more info on the `cat --ex` functionality see the [Exception handling](https://github.com/pry/pry/wiki/Exceptions#wiki-cat___ex) section.
 
 Example: `cat` + `play`
 
