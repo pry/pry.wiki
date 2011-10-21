@@ -7,6 +7,7 @@
 * <a href="#Show_command">View the source code for Pry commands</a>
 * <a href="#C_source">View source for Ruby Core (MRI C code)</a>
 * <a href="#Rbx_source">View Rubinius core source code</a>
+* <a href="#Current_method_source">View the source of the current method</a>
 
 [Back to Main Menu](https://github.com/pry/pry/wiki)
 
@@ -194,5 +195,40 @@ def group_by
 end
 pry(main)>
 ```
+
+<a href="#Back_to_top">Back to top</a>
+
+<a name="Current_method_source">
+### View the source of the current method 
+
+When Pry is [invoked at runtime](https://github.com/pry/pry/wiki/Runtime-invocation#wiki-Invoke_on_binding) from inside a method (using `binding.pry`) the source for the method can be viewed by typing simply `show-method`. No method name is required as the information on the current method is contained in the `Binding` object.
+
+In the Ruby file:
+
+```ruby
+def moon
+  puts "If the gypsies come,"
+  puts "they will use your heart"
+  puts "to make white necklaces and rings."
+  binding.pry
+end
+```
+
+In the Pry session:
+
+```ruby
+[1] (pry) main: 0> show-method
+
+From: (pry) @ line 10:
+Number of lines: 6
+
+def moon
+  puts "If the gypsies come,"
+  puts "they will use your heart"
+  puts "to make white necklaces and rings."
+  binding.pry
+end
+[2] (pry) main: 0> 
+``` 
 
 <a href="#Back_to_top">Back to top</a>
