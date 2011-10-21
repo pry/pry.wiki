@@ -230,56 +230,10 @@ directly in Pry.
 <a name="Inp_out_cache">
 ### The \_in\_ and \_out\_ cache
 
-Output results are automatically stored in an array-like data structure
-accessible from the `_out_` local and there is a similar cache for input
-found in the `_in_` local. These lists only contain pure Ruby code and
-so _exclude_ Pry commands and their results. Also note that the `_in_`
-cache stores full *expressions* not just lines of code.
+Input expressions and output results are automatically stored in array-like data structures
+accessible from the `_in_` and `_out_` locals respectively. 
 
-The last result is accessible through `_out_[-1]` and the second-to-last through `_out_[-2]`
-and so on, with the situation being analogous for `_in_`. Note that
-the last result is also accessible through the `_` local for
-convenience. The size of the `_in_` and `_out_` cache is determined by
-`Pry.config.memory_size`, when this limit is reached newer entries
-begin to overwrite the older ones.
-
-When using the prompt `Pry::NAV_PROMPT` (initialized by putting
-`Pry.config.prompt = Pry::NAV_PROMPT` in your `.pryrc`)  the current
-`_in_` and `_out_` index is displayed on the far left; you can use
-this number to recover past input and output. Note that examples below
-use the `Pry::NAV_PROMPT`
-
-Please note that if we want to  replay an expression from the `_in_`
-cache it is best to use the <a href="#Play">play</a>  command. We use
-it like this: `play _in_[5]`. Note we do NOT interpolate the
-expression into the command.
-
-Example: The `_out_` cache. 
-
-```
-[25] (pry) main: 0> 1 + 1
-=> 2.
-[26] (pry) main: 0> 2 + 3
-=> 5
-[27] (pry) main: 0> _out_[25] + _out_[26]
-=> 7
-[28] (pry) main: 0> 
-```
-
-Example: The `_in_` cache.
-
-```
-[15] (pry) main: 0> def poem
-[15] (pry) main: 0*   puts "come back to me brutal, empty room"
-[15] (pry) main: 0*   puts "thin byzantine face"
-[15] (pry) main: 0* end;
-[16] (pry) main: 0> _in_[15]
-=> "def poem\n  puts \"come back to me brutal, empty room\"\n  puts \"thin byzantine face\"\nend;\n"
-[17] (pry) main: 0> play _in_[15] --lines 2..3
-come back to me brutal, empty room
-thin byzantine face
-=> nil
-```
+For more information see the [Special locals](https://github.com/pry/pry/wiki/Special-Locals#wiki-In_and_out) section.
 
 <a href="#Back_to_top">Back to the top</a>
 
