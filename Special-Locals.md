@@ -5,7 +5,7 @@
 
 * <a href="#Last_result">Last result (`_`)</a>
 * <a href="#Last_exception">Last exception (`_ex_`)</a>
-* <a href="#In_and_out">The in and out cache (`_in_` and `_out`)</a>
+* <a href="#In_and_out">The input and output cache (`_in_` and `_out`)</a>
 * <a href="#Last_file">Last file (`_file_`)</a>
 * <a href="#Last_dir">Last directory (`_dir_`)</a>
 * <a href="#Pry_local">Current Pry instance (`_pry_`</a>
@@ -17,14 +17,87 @@
 Pry injects a number of local variables into a session. Among them is the familiar 'last result' local -  `_` from IRB. The role of a special local is to streamline the UI by making useful information readily available to the programmer.
 
 <a name="Last_result">
-### Per-instance customization
+### Last result 
 
-`Pry.config` settings apply to all Pry instances, but some can be
-overridden for a specific instance. The settings that can be
-overridden are:
+The `_` local always stores the result of the last expression, allowing you to recall it for use in new calculations.
 
-* `Pry.config.input`
-* `Pry.config.output`
+Example:
 
+```
+[14] pry(main)> 5 + 5
+=> 10
+[15] pry(main)> _ + 10
+=> 20
+```
 
 <a href="#Back_to_top">Back to top</a>
+
+<a name="Last_exception">
+### Last exception 
+
+Pry gives you access to the most recently caught exception in a local variable called `_ex_`. Unlike Ruby's builtin `$!`, this persists until another exception is raised, so can be used for detailed digging.
+
+Example:
+
+```
+[2] pry(main)> 4 + "j"
+TypeError: String can't be coerced into Fixnum
+from (pry):2:in `+'
+[3] pry(main)> _ex_
+=> #<TypeError: String can't be coerced into Fixnum>
+[4] pry(main)> _ex_.backtrace.first(4)
+=> ["(pry):2:in `+'",
+ "(pry):2:in `<main>'",
+ "/Users/john/ruby/projects/pry/lib/pry/pry_instance.rb:229:in `eval'",
+ "/Users/john/ruby/projects/pry/lib/pry/pry_instance.rb:229:in `re'"]
+[5] pry(main)> 
+```
+
+<a href="#Back_to_top">Back to top</a>
+
+<a name="In_and_out">
+### The input and output cache
+
+Output results are automatically stored in an array-like data structure
+accessible from the `_out_` local and there is a similar cache for input
+found in the `_in_` local. These lists only contain pure Ruby code and
+so _exclude_ Pry commands and their results. Also note that the `_in_`
+cache stores full *expressions* not just lines of code. The size of the `_in_` and `_out_` cache is determined by `Pry.config.memory_size`, when this limit is reached newer entries begin to overwrite the older ones.
+
+Note that in the examples below the input/output cache index is displayed on the far left; some prompts have this by default, such as the `Pry::NAV_PROMPT`
+
+If we want to  replay an expression from the `_in_`
+cache it is best to use the <a href="#Play">play</a>  command. We use
+it like this: `play _in_[5]`. We do NOT interpolate the
+expression into the command.
+
+Example: The `_out_` cache. 
+
+```
+[25] (pry) main: 0> 1 + 1
+=> 2.
+[26] (pry) main: 0> 2 + 3
+=> 5
+[27] (pry) main: 0> _out_[25] + _out_[26]
+=> 7
+[28] (pry) main: 0> 
+```
+
+Example: The `_in_` cache.
+
+```
+[5] pry(main)> def poem
+[5] pry(main)*   puts "come back to me brutal, empty room"
+[5] pry(main)*   puts "thin byzantine face"
+[5] pry(main)* end;  
+[6] pry(main)> play _in_[5] --lines 2..3
+come back to me brutal, empty room
+thin byzantine face
+=> nil
+```
+
+<a href="#Back_to_top">Back to the top</a>
+
+<a href="#Back_to_top">Back to top</a>
+
+
