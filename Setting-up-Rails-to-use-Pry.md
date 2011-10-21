@@ -90,9 +90,11 @@ See the [pry-rails](https://github.com/rweng/pry-rails) project page for more in
 ### With ~/.irbrc file 
 
 This approach simply piggy-backs on IRB.
-If using a Gemfile, you want to add the `gem 'pry', :group => :development` on it.
+If you're using a Gemfile, you should add `gem 'pry', :group => :development` to it.
 
-* Just add below lines into your ~/.irbrc file.
+This technique is discussed in more depth [here](http://lucapette.com/pry/pry-everywhere/).
+
+* Just add the lines below into your ~/.irbrc file.
 
 ```ruby
 begin
