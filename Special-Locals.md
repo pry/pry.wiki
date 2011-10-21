@@ -3,11 +3,11 @@
 <a name="Back_to_top">
 ### Quick Menu:
 
-* <a href="#Last_result">Last result (`_`)</a>
-* <a href="#Last_exception">Last exception (`_ex_`)</a>
-* <a href="#In_and_out">The input and output cache (`_in_` and `_out`)</a>
-* <a href="#Last_file_and_dir">Last file, and last directory (`_file_` and `_dir_`)</a>
-* <a href="#Pry_local">Current Pry instance (`_pry_`)</a>
+* <a href="#Last_result">Last result</a>
+* <a href="#Last_exception">Last exception</a>
+* <a href="#In_and_out">The input and output cache</a>
+* <a href="#Last_file_and_dir">Last file, and last directory</a>
+* <a href="#Pry_local">Current Pry instance</a>
 
 [Back to Main Menu](https://github.com/pry/pry/wiki)
 
@@ -17,6 +17,8 @@ Pry injects a number of local variables into a session. Among them is the famili
 
 <a name="Last_result">
 ### Last result 
+
+**local name**: `_`
 
 The `_` local always stores the result of the last expression, allowing you to recall it for use in new calculations.
 
@@ -33,6 +35,8 @@ Example:
 
 <a name="Last_exception">
 ### Last exception 
+
+**local name**: `_ex_`
 
 Pry gives you access to the most recently caught exception in a local variable called `_ex_`. Unlike Ruby's builtin `$!`, this persists until another exception is raised, so can be used for detailed digging.
 
@@ -56,6 +60,8 @@ from (pry):2:in `+'
 
 <a name="In_and_out">
 ### The input and output cache
+
+**local names**: `_in_` and `_out_`
 
 Output results are automatically stored in an array-like data structure
 accessible from the `_out_` local and there is a similar cache for input
@@ -100,6 +106,8 @@ thin byzantine face
 <a name="Last_file_and_dir">
 ### Last file, and last directory 
 
+**local names**: `_file_` and `_dir_`
+
 Some commands such as `show-method`, `show-doc`, `show-command`, `stat` and `cat` update the `_file_` and `_dir_` local variables after they run. These locals contain the full path to the file involved in the last command as well as the directory containing that file.
 
 You can then use these special locals in conjunction with Pry commands to do such things as change directory into the directory containing the file, open the file in an editor, display the file using `cat`, and so on.
@@ -129,6 +137,8 @@ pry main:/Users/john/ruby/projects/pry/lib/pry $
 
 <a name="Pry_local">
 ### Current Pry instance 
+
+**local name**: `_pry_`
 
 The `_pry_` local stores a reference to the `Pry` instance managing the current session. By interacting with this instance we can introspect on the machinery behind the REPL itself and further configure/customize our session at runtime. See the [Customization and configuration](https://github.com/pry/pry/wiki/Customization-and-configuration#wiki-Config_runtime) section for more information.
 
