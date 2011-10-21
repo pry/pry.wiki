@@ -6,9 +6,8 @@
 * <a href="#Last_result">Last result (`_`)</a>
 * <a href="#Last_exception">Last exception (`_ex_`)</a>
 * <a href="#In_and_out">The input and output cache (`_in_` and `_out`)</a>
-* <a href="#Last_file">Last file (`_file_`)</a>
-* <a href="#Last_dir">Last directory (`_dir_`)</a>
-* <a href="#Pry_local">Current Pry instance (`_pry_`</a>
+* <a href="#Last_file_and_dir">Last file, and last directory (`_file_` and `_dir_`)</a>
+* <a href="#Pry_local">Current Pry instance (`_pry_`)</a>
 
 [Back to Main Menu](https://github.com/pry/pry/wiki)
 
@@ -96,7 +95,57 @@ thin byzantine face
 => nil
 ```
 
-<a href="#Back_to_top">Back to the top</a>
+<a href="#Back_to_top">Back to top</a>
+
+<a name="Last_file_and_dir">
+### Last file, and last directory 
+
+Some commands such as `show-method`, `show-doc`, `show-command`, `stat` and `cat` update the `_file_` and `_dir_` local variables after they run. These locals contain the full path to the file involved in the last command as well as the directory containing that file.
+
+You can then use these special locals in conjunction with Pry commands to do such things as change directory into the directory containing the file, open the file in an editor, display the file using `cat`, and so on.
+
+Example:
+
+```
+pry(main)> show-method pry
+
+From: /Users/john/ruby/projects/pry/lib/pry/core_extensions.rb @ line 19:
+Number of lines: 3
+
+def pry(target=self)
+  Pry.start(target)
+end
+pry(main)> _file_
+=> "/Users/john/ruby/projects/pry/lib/pry/core_extensions.rb"
+pry(main)> cat #{_file_} -e 2
+class Object
+  # Start a Pry REPL.
+pry(main)> shell-mode
+pry main:/ $ .cd #{_dir_}
+pry main:/Users/john/ruby/projects/pry/lib/pry $
+```
+
+<a href="#Back_to_top">Back to top</a>
+
+<a name="Pry_local">
+### Current Pry instance 
+
+The `_pry_` local stores a reference to the `Pry` instance managing the current session. By interacting with this instance we can introspect on the machinery behind the REPL itself and further configure/customize our session at runtime. See the [Customization and configuration](https://github.com/pry/pry/wiki/Customization-and-configuration#wiki-Config_runtime) section for more information.
+
+Example:
+
+```
+[9] pry(main)> _pry_.run_command "show-method pry"  # This is equivalent to entering 'show-method pry' directly
+
+From: /Users/john/ruby/projects/pry/lib/pry/core_extensions.rb @ line 19:
+Number of lines: 3
+
+def pry(target=self)
+  Pry.start(target)
+end
+=> void
+[10] pry(main)> 
+```
 
 <a href="#Back_to_top">Back to top</a>
 
