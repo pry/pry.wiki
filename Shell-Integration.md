@@ -154,29 +154,8 @@ From: /Users/john/blah.rb @ line 7
 <a name="File_dir_locals">
 ### The \_file\_ and \_dir\_ locals
 
-Some commands such as `show-method`, `show-doc`, `show-command`, `stat` and `cat` update the `_file_` and `_dir_` local variables after they run. These locals contain the full path to the file involved in the last command as well as the directory containing that file.
+Some commands such as `show-method`, `show-doc`, `show-command`, `stat` and `cat` update the `_file_` and `_dir_` local variables after they run. These locals are especially useful when interpolated into shell commands. 
 
-You can then use these special locals in conjunction with Pry commands to do such things as change directory into the directory containing the file, open the file in an editor, display the file using `cat`, and so on.
-
-Example:
-
-```
-pry(main)> show-method pry
-
-From: /Users/john/ruby/projects/pry/lib/pry/core_extensions.rb @ line 19:
-Number of lines: 3
-
-def pry(target=self)
-  Pry.start(target)
-end
-pry(main)> _file_
-=> "/Users/john/ruby/projects/pry/lib/pry/core_extensions.rb"
-pry(main)> cat #{_file_} -e 2
-class Object
-  # Start a Pry REPL.
-pry(main)> shell-mode
-pry main:/ $ .cd #{_dir_}
-pry main:/Users/john/ruby/projects/pry/lib/pry $
-```
+For more information see the [Special locals](https://github.com/pry/pry/wiki/Special-Locals#wiki-Last_file_and_dir) section.
 
 <a href="#Back_to_top">Back to the top</a>
