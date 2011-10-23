@@ -19,7 +19,7 @@ It can be convenient sometimes to access a system shell from within a REPL sessi
 
 In Pry a line of input that begins with a '.' will be forwarded to the command shell. This enables us to navigate the file system, spawn editors, and run git and rake directly from within Pry. 
 
-Note that Ruby code can also be interpolated into the shell command using the `#{}` interpolation syntax - see the [command system](https://github.com/pry/pry/wiki/Command-system#wiki-Command_interpolation) section and the example given below, for more information.
+Note that Ruby code can also be [interpolated](https://github.com/pry/pry/wiki/Command-system#wiki-Command_interpolation) into the shell command using the `#{}` interpolation syntax - see the [command system](https://github.com/pry/pry/wiki/Command-system#wiki-Command_interpolation) section and the example given below, for more information.
 
 Example:
 
