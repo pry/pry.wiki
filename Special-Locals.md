@@ -13,7 +13,9 @@
 
 ### Overview
 
-Pry injects a number of local variables into a session. Among them is the familiar 'last result' local -  `_` from IRB. The role of a special local is to streamline the UI by making useful information readily available to the programmer.
+Pry injects a number of local variables into a session. Among them is the familiar 'last result' local -  `_` from IRB. 
+
+The role of a special local is to streamline the UI by making useful information readily available to the programmer.
 
 <a name="Last_result">
 ### Last result 
@@ -39,6 +41,8 @@ Example:
 **local name**: `_ex_`
 
 Pry gives you access to the most recently caught exception in a local variable called `_ex_`. Unlike Ruby's builtin `$!`, this persists until another exception is raised, so can be used for detailed digging.
+
+For more information on exceptions check out the [Exception handling](https://github.com/pry/pry/wiki/Exceptions) section.
 
 Example:
 
@@ -145,16 +149,11 @@ The `_pry_` local stores a reference to the `Pry` instance managing the current 
 Example:
 
 ```
-[9] pry(main)> _pry_.run_command "show-method pry"  # This is equivalent to entering 'show-method pry' directly
-
-From: /Users/john/ruby/projects/pry/lib/pry/core_extensions.rb @ line 19:
-Number of lines: 3
-
-def pry(target=self)
-  Pry.start(target)
-end
-=> void
-[10] pry(main)> 
+[7] pry(main)> _pry_.prompt = proc { "> " };
+> puts "look at my new prompt!"
+look at my new prompt!
+=> nil
+> 
 ```
 
 <a href="#Back_to_top">Back to top</a>
