@@ -22,6 +22,8 @@ Pry catches most of the exceptions that your code raises so that you have time t
 
 Pry gives you access to the most recently caught exception in a local variable called `_ex_`. Unlike Ruby's builtin `$!`, this persists until another exception is raised, so can be used for detailed digging.
 
+The `_ex_` variable is a 'special local', read more about those [here](https://github.com/pry/pry/wiki/Special-Locals).
+
 For example:
 
     [1] pry(main)> 4/0
