@@ -114,7 +114,7 @@ thin byzantine face
 
 Some commands such as `show-method`, `show-doc`, `show-command`, `stat` and `cat` update the `_file_` and `_dir_` local variables after they run. These locals contain the full path to the file involved in the last command as well as the directory containing that file.
 
-You can then use these special locals in conjunction with Pry commands to do such things as change directory into the directory containing the file, open the file in an editor, display the file using `cat`, and so on.
+You can then use these special locals in conjunction with Pry commands to do such things as change directory into the directory containing the file, open the file in an editor, display the file using [`cat`](https://github.com/pry/pry/wiki/Shell-Integration#wiki-Cat), and so on.
 
 Example:
 
