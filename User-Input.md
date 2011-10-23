@@ -38,7 +38,7 @@ pry(main)>
 <a name="Suppress_output">
 ### Suppress evaluation output
 
-Put a `;` at the end of a line to suppress the printing of output. This is useful when doing calculations which generate long output you are not interested in seeing. The `_` variable and the `out[]` list do get updated with the contents of the output, even if it is not printed. You can thus still access the generated results this way for further processing.
+Put a `;` at the end of a line to suppress the printing of output. This is useful when doing calculations which generate long output you are not interested in seeing. The `_` variable and the `_out_` list do get updated with the contents of the output, even if it is not printed. You can thus still access the generated results this way for further processing.
 
 Example:
 
@@ -214,7 +214,7 @@ no awesome_print :(
 pry(main)> 
 ```
 
-Note that in the above we are interpolating the special local `_file_`
+Note that in the above we are interpolating the [special local](https://github.com/pry/pry/wiki/Special-Locals#wiki-Last_file_and_dir) `_file_`
 into the `play` command: see more on interpolation [here](https://github.com/pry/pry/wiki/Command-system#wiki-Command_interpolation)
 
 We have just scratched the surface of what's possible with
