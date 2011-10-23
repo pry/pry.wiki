@@ -430,7 +430,7 @@ customization</a> some config options can be customized for a specific Pry
 instance. However, Pry also allows these config
 options to be changed at runtime.
 
-Inside a Pry session there is a [special `_pry_` local variable](https://github.com/pry/pry/wiki/Special-Locals#wiki-Pry_local) which
+Inside a Pry session there is a [special \_pry\_ local variable](https://github.com/pry/pry/wiki/Special-Locals#wiki-Pry_local) which
 represents the Pry instance managing the current session. We can
 simply assign to the relevant accessor on the `_pry_` object to
 change the option we want.
