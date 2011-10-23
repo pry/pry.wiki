@@ -15,7 +15,7 @@
 
 Pry injects a number of local variables into a session. Among them is the familiar 'last result' local -  `_` from IRB. 
 
-The role of a special local is to streamline the UI by making useful information readily available to the programmer.
+The role of a special local is to streamline the user interface by making useful information readily available to the programmer.
 
 <a name="Last_result">
 ### Last result 
