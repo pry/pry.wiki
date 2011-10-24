@@ -67,9 +67,7 @@ from (pry):2:in `+'
 
 **local names**: `_in_` and `_out_`
 
-Output results are automatically stored in an array-like data structure
-accessible from the `_out_` local and there is a similar cache for input
-found in the `_in_` local. These lists only contain pure Ruby code and
+Input expressions and output results are automatically stored in array-like data structures accessible from the `_in_` and `_out_` locals respectively.. These lists only contain pure Ruby code and
 so _exclude_ Pry commands and their results. Also note that the `_in_`
 cache stores full *expressions* not just lines of code. The size of the `_in_` and `_out_` cache is determined by `Pry.config.memory_size`, when this limit is reached newer entries begin to overwrite the older ones.
 
