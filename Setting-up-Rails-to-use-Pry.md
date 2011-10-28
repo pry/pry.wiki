@@ -3,7 +3,7 @@
 
 ### Quick Menu:
 
-* <a href="#with_gemfile">With Pry in your Gemfile...</a>
+* <a href="#with_gemfile">With Pry in your Gemfile</a>
 * <a href="#without_gemfile">Without Pry in your Gemfile</a>
 * <a href="#pry_rails">With the pry-rails plugin (Rails >= 3 only)</a>
 * <a href="#with_irbfile">With ~/.irbrc file</a>
