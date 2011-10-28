@@ -120,6 +120,8 @@ Example: Disabling auto indenting
 Pry.config.auto_indent = false
 ```
 
+<a href="#Back_to_top">Back to top</a>
+
 <a name="Config_correct_indent">
 ### Correct indent
 
@@ -136,6 +138,8 @@ Example: Disabling correcting of indentation
 ```ruby
 Pry.config.correct_indent = false
 ```
+
+<a href="#Back_to_top">Back to top</a>
 
 <a name="Config_prefix">
 ### The command prefix
