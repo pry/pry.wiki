@@ -127,7 +127,7 @@ Pry.config.auto_indent = false
 
 Correction of indenting typically happens when a final `end` is entered for a block of code. Pry will determine the proper indentation level for the `end` and will adjust its indentation accordingly.
 
-Indentation correction makes use of ansi codes that most terminals should support, but some may not. If you find that indentation correction is causing strange behavior on your terminal, you should consider turning this option off.
+Indentation correction makes use of [ansi codes](http://en.wikipedia.org/wiki/ANSI_escape_code) that most terminals should support, but some may not. If you find that indentation correction is causing strange behavior on your terminal, you should consider turning this option off.
 
 **Default value:** `true`
 
