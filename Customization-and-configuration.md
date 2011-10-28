@@ -123,7 +123,7 @@ Pry.config.auto_indent = false
 <a name="Config_correct_indent">
 ### Correct indent
 
-`Pry.config.correct_indent` is a boolean option determining whether correction of indenting will occur. Setting it to `false` disables correction.
+`Pry.config.correct_indent` is a boolean option determining whether correction of indenting will occur (requires [auto\_indent](https://github.com/pry/pry/wiki/_preview#wiki-Config_auto_indent) to be set to `true`). Setting it to `false` disables correction.
 
 Correction of indenting typically happens when a final `end` is entered for a block of code. Pry will determine the proper indentation level for the `end` and will adjust its indentation accordingly.
 
