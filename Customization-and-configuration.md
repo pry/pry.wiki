@@ -6,6 +6,8 @@
 * <a href="#Config_per_instance">Per-instance customization</a>
 * <a href="#Config_color">Color</a>
 * <a href="#Config_pager">Pager</a>
+* <a href="#Config_auto_indent">Auto indent</a>
+* <a href="#Config_correct_indent">Correct indent</a>
 * <a href="#Config_prefix">The command prefix</a>
 * <a href="#Config_history">History</a>
 * <a href="#Config_editor">Editor</a>
@@ -104,6 +106,36 @@ Pry.config.pager = false
 ```
 
 <a href="#Back_to_top">Back to top</a>
+
+<a name="Config_auto_indent">
+### Auto indent
+
+`Pry.config.auto_indent` is a boolean option determining whether automatic indenting of input will occur. Setting it to `false` disables automatic indenting.
+
+**Default value:** `true`
+
+Example: Disabling auto indenting
+
+```ruby
+Pry.config.auto_indent = false
+```
+
+<a name="Config_correct_indent">
+### Correct indent
+
+`Pry.config.correct_indent` is a boolean option determining whether correction of indenting will occur. Setting it to `false` disables correction.
+
+Correction of indenting typically happens when a final `end` is entered for a block of code. Pry will determine the proper indentation level for the `end` and will adjust its indentation accordingly.
+
+Indentation correction makes use of ansi codes that most terminals should support, but some may not. If you find that indentation correction is causing strange behavior on your terminal, you should consider turning this option off.
+
+**Default value:** `true`
+
+Example: Disabling correcting of indentation
+
+```ruby
+Pry.config.correct_indent = false
+```
 
 <a name="Config_prefix">
 ### The command prefix
