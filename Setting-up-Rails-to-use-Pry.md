@@ -22,16 +22,16 @@ This page will show you how to configure your Rails application to use Pry inste
   and all the useful Rails3 console helpers. After the initializer is in place, you can go ahead and load the console normally using `rails console`.
 
 ```ruby
-  MyApplication::Application.configure do
-    # Use Pry instead of IRB
-    silence_warnings do
-      begin
-        require 'pry'
-        IRB = Pry
-      rescue LoadError
-      end
+MyApplication::Application.configure do
+  # Use Pry instead of IRB
+  silence_warnings do
+    begin
+      require 'pry'
+      IRB = Pry
+    rescue LoadError
     end
   end
+end
 ```
 
 <a name="without_gemfile"></a>
