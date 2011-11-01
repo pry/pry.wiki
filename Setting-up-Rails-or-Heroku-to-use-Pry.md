@@ -121,7 +121,7 @@ require 'pry'
 pry
 ```
 
-After you have the above, commit it and push it, and then you can do `heroku run console pry` If you would like to shortcut it (because you are forgetful or otherwise) you can create a file called heroku in your home folder bin with:
+After you have the above, commit it and push it, and then you can do `heroku run console pry` If you would like to shortcut it (because you are forgetful or otherwise) you can create a file called heroku in your home folder bin (make sure to change the path to your gem bin unless you are on Ubuntu 11.04+ or Debian unstable+) with the following:
 
 ```bash
 #!/usr/bin/env bash
