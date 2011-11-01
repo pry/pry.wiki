@@ -7,6 +7,7 @@
 * <a href="#without_gemfile">Without Pry in your Gemfile</a>
 * <a href="#pry_rails">With the pry-rails plugin (Rails >= 3 only)</a>
 * <a href="#with_irbfile">With ~/.irbrc file</a>
+* <a href="#heroku">On Heroku</a>
 
 ### Overview
 This page will show you how to configure your Rails application to use Pry instead of IRB.
@@ -105,5 +106,21 @@ rescue LoadError => e
   warn "=> Unable to load pry"
 end
 ```
+
+<a name="heroku"></a>
+### On Heroku
+
+To convince Heroku to use Pry as the console instead of IRB create a file called pry in your app root and then add the following to the file:
+
+```ruby
+#!/usr/bin/env ruby
+# To launch push this into your Git then do:
+# heroku run console pry
+# heroku console pry
+require 'pry'
+pry
+```
+
+After you have the above, commit it and push it, and then you can do `heroku run console pry`
 
 <a href="#Back_to_top">Back to the top of the page</a>
