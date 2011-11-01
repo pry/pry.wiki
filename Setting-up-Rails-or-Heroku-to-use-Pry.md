@@ -110,7 +110,7 @@ end
 <a name="heroku"></a>
 ### On Heroku
 
-To convince Heroku to use Pry as the console instead of IRB create a file called pry in your app root and then add the following to the file:
+To convince Heroku to use Pry as the console instead of IRB add `gem 'pry'` to your Gemfile and create a file called pry with:
 
 ```ruby
 #!/usr/bin/env ruby
@@ -121,6 +121,19 @@ require 'pry'
 pry
 ```
 
-After you have the above, commit it and push it, and then you can do `heroku run console pry`
+After you have the above, commit it and push it, and then you can do `heroku run console pry` If you would like to shortcut it (because you are forgetful or otherwise) you can create a file called heroku in your home folder bin with:
+
+```bash
+#!/usr/bin/env bash
+# chmod +x
+set -e
+
+if [ "$2" == "console" ]; 
+then
+  exec /usr/local/bin/heroku run console pry
+else
+  /usr/local/bin/heroku $@
+fi
+```
 
 <a href="#Back_to_top">Back to the top of the page</a>
