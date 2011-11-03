@@ -2,6 +2,7 @@
 ### Quick Menu:
 
 * <a href="#awesome_print">How can I use awesome_print with Pry?</a>
+* <a href="#readline_threads">Threads don't work, what's wrong?</a>
 * <a href="#readline">How can I get readline support (ctrl+r etc) for Pry in OSX?</a>
 * <a href="#clear_screen">How do I clear the screen in a Pry session?</a>
 * <a href="#hirb">How can I use the Hirb gem with Pry?</a>
@@ -36,6 +37,39 @@ rescue LoadError => err
 end
 ```
 
+<a name="readline_threads">
+### Threads don't work, what's wrong?
+Some systems (Mac OS X in particular) use Editline instead of GNU Readline. The Ruby Readline library currently has an issue when compiled with the Editline library that makes it block all threads rather than just the one calling Readline.readline().
+
+The solution is to either install GNU Readline and reinstall Ruby (or just rebuild the readline extension), or change Pry's input source. See the second link in <a href="#readline">How can I get readline support (ctrl+r etc) for Pry in OSX?</a> for instructions on installing GNU Readline. For a workaround that makes Ruby work properly with Editline, try this (requires the RubyInline gem):
+```ruby
+require 'inline'
+class BetterReadline
+    inline :C do |builder|
+        builder.include '<ruby.h>'
+        builder.include '<readline/readline.h>'
+src = <<END
+    VALUE readline_intern(void * data) {
+        char ** rstr = (char **)data;
+        *rstr = readline(NULL);
+        return Qnil;
+    }
+END
+        builder.prefix(src)
+src = <<END
+    VALUE rb_readline(void) {
+        char * str = NULL;
+        rb_thread_blocking_region(readline_intern, &str, NULL, NULL);
+        return rb_str_new2(str);
+    }
+END
+        builder.c_singleton(src, method_name: 'readline')
+    end
+end # class BetterReadline
+Pry.input = BetterReadline
+```
+
+
 <a name="readline">
 ### How can I get readline support (ctrl+r etc) for Pry in OSX?
 Technically for OSX you don't need readline, and we'll focus on using libedit which OSX comes with instead.
@@ -48,6 +82,10 @@ bind "^R" em-inc-search-prev
 You can now use ctrl+r to do a reverse history search.
 
 Ref: http://hints.macworld.com/article.php?story=20080313113705760
+
+Alternatively, install GNU Readline and get Ruby to use it. For Snow Leopard:
+
+Ref: http://jorgebernal.info/2009/11/18/fixing-snow-leopard-ruby-readline/
 
 <a name="clear_screen">
 ### How do I clear the screen in a Pry session?
