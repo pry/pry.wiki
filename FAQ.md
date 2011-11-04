@@ -49,21 +49,16 @@ class BetterReadline
         builder.include '<ruby.h>'
         builder.include '<readline/readline.h>'
 src = <<END
-    VALUE readline_intern(void * data) {
-        char ** rstr = (char **)data;
-        *rstr = readline(NULL);
-        return Qnil;
-    }
+    VALUE readline_intern(void * data) {return (VALUE)readline((char*)data);}
 END
         builder.prefix(src)
 src = <<END
-    VALUE rb_readline(void) {
-        char * str = NULL;
-        rb_thread_blocking_region(readline_intern, &str, NULL, NULL);
+    VALUE rb_readline(VALUE prompt) {
+        char * str = (char *)rb_thread_blocking_region(readline_intern, RSTRING_PTR(prompt), NULL, NULL);
         return rb_str_new2(str);
     }
 END
-        builder.c_singleton(src, method_name: 'readline')
+        builder.c_singleton(src, method_name: 'readline', arity: 1)
     end
 end # class BetterReadline
 Pry.input = BetterReadline
