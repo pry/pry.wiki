@@ -40,7 +40,7 @@ Thanks!
 * [Exception handling](https://github.com/pry/pry/wiki/Exceptions)
 * [The command system](https://github.com/pry/pry/wiki/Command-system)
 * [Plugins](https://github.com/pry/pry/wiki/Plugins)
-* [Using Pry with Rails](https://github.com/pry/pry/wiki/Setting-up-Rails-to-use-Pry)
+* [Using Pry with Rails](https://github.com/pry/pry/wiki/Setting-up-Rails-or-Heroku-to-use-Pry)
 * [Remote sessions](https://github.com/pry/pry/wiki/Remote-sessions)
 
 <a name="Screencasts">
