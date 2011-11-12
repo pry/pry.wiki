@@ -87,19 +87,28 @@ pry(Pry::CommandProcessor::Result):3>
 
 The `ls` command is essentially a unified wrapper to a number of Ruby's introspection mechanisms, including (but not limited to) the following methods: `methods`, `instance_variables`, `constants`, `local_variables`, `instance_methods`, `class_variables` and all the various permutations thereof.
 
-By default typing `ls` will return a list of just the local and instance variables available in the current context.
+By default typing `ls` shows you the local variables defined in the current context, and any public methods or instance variables defined on the current object.
 
-The options supported by `ls` include:
+Usage: 
 
-* The `-M` option selects public instance methods (if available).
-* The `-m` option selects public methods.
-* The `-c` option selects constants.
-* The `-i` option select just instance variables.
-* The `-l` option selects just local variables.
-* The `-s` option modifies the `-c` and `-m` and `-M` options to go up the superclass chain (excluding Object).
-* The `--grep REGEX` prunes the list to items that match the regex.
+```
+    ls [-m|-M|-p|-pM] [-q|-v] [-c|-i] [Object]
+    ls [-g] [-l]
 
-A few other options are available, see [ls --help](https://gist.github.com/c0fc686ef923c8b87715) for the full list.
+options:
+
+    -m, --methods        Show public methods defined on the Object (default)
+    -M, --module         Show methods defined in a Module or Class
+    -p, --ppp            Show public, protected (in yellow) and private (in green) methods
+    -q, --quiet          Show only methods defined on object.singleton_class and object.class
+    -v, --verbose        Show methods and constants on all super-classes (ignores Pry.config.ls.ceiling)
+    -g, --globals        Show global variables, including those builtin to Ruby (in cyan)
+    -l, --locals         Show locals, including those provided by Pry (in red)
+    -c, --constants      Show constants, highlighting classes (in blue), and exceptions (in purple)
+    -i, --ivars          Show instance variables (in blue) and class variables (in bright blue)
+    -G, --grep           Filter output by regular expression
+    -h, --help           Show help
+```
 
 Note that the options can be combined and so `ls -Mi` will return the list of instance methods and instance variables for the current context.
 
@@ -110,14 +119,15 @@ Example:
 ```
 pry(main)> cd Grit
 pry(Grit):1> ls -c --grep R
-GitRuby  InvalidGitRepositoryError  Ref  Remote  Repo  VERSION
+constants: GitRuby  InvalidGitRepositoryError  Ref  Remote  Repo  VERSION
 pry(Grit):1> ls -M Repo --grep ^b
-bare  batch  blame  blame_tree  blob  branches
+Grit::Repo methods: bare  batch  blame  blame_tree  blob  branches
 pry(Grit):1> cd Repo
 pry(Grit::Repo):2> ls -c
-BATCH_PARSERS  DAEMON_EXPORT_FILE
+constants: BATCH_PARSERS  DAEMON_EXPORT_FILE
 pry(Grit::Repo):2> ls -m
-allocate  init  init_bare  init_bare_or_open  new  superclass  yaml_tag_subclasses?
+Object.self methods: yaml_tag
+Grit::Repo.self methods: init  init_bare  init_bare_or_open
 ```
 
 <a href="#Back_to_top">Back to the top</a>
