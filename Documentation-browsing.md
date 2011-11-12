@@ -23,7 +23,7 @@ To retrieve a method's documentation use the `show-doc` command. `show-doc` acce
 
 Note that, as in the case of [`show-method`](https://github.com/pry/pry/wiki/Source-browsing#wiki-Current_method_source), you can simply type `show-doc` (with no arguments) to operate on the 'current method' (when Pry is invoked inside a method using `binding.pry` at [runtime](https://github.com/pry/pry/wiki/Runtime-invocation)).
 
-Note: show-doc 'number of lines' shows the total lines of documentation.
+Note: show-doc 'number of lines' shows the total lines of documentation.<br />
 Aliases: `?`
 
 Example: rdoc
