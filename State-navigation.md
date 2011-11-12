@@ -85,6 +85,8 @@ pry(Pry::CommandProcessor::Result):3>
 <a name="Ls">
 ### Learning about your context with the ls command
 
+**Note:** This command has been significantly updated since Pry version 0.9.7. Some of the options below may work differently if you are using an earlier version; it is recommended you upgrade.
+
 The `ls` command is essentially a unified wrapper to a number of Ruby's introspection mechanisms, including (but not limited to) the following methods: `methods`, `instance_variables`, `constants`, `local_variables`, `instance_methods`, `class_variables` and all the various permutations thereof.
 
 By default typing `ls` shows you the local variables defined in the current context, and any public methods or instance variables defined on the current object.
