@@ -173,6 +173,16 @@ This should fix `show-method` and `show-doc` for methods defined in the REPL, an
 <a name="delete_key" />
 ### Why is `~` printed when I type the `delete` key ?
 
-If you're using a Mac terminal, take a look at [this article](http://www.21croissants.com/howto/fix-forward-delete-key-on-snow-leopard-for-irb).
+#### iTerm2
+
+* Go to iTerm > Preferences... > Keys
+* Add a Global Shortcut Key
+* Type the `delete` key as Shortcut
+* Select Send Hex Codes as Action and type 0x004
+* Click on `OK` and you're good to go
+
+#### iTerm
+
+Take a look at [this article](http://www.21croissants.com/howto/fix-forward-delete-key-on-snow-leopard-for-irb) (works for Lion too, but you should use [iTerm2](http://www.iterm2.com/)).
 
 <a href="#Back_to_top">Back to top</a>
