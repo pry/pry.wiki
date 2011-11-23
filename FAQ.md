@@ -9,6 +9,7 @@
 * <a href="#pow">How can I use Pry with [pow](http://pow.cx/)?</a>
 * <a href="https://github.com/pry/pry/wiki/Setting-up-Rails-or-Heroku-to-use-Pry">Using Pry with Rails</a>
 * <a href="#source_location">How can I use show-method with Ruby 1.8.7?</a>
+* <a href="#delete_key">Why is ~ printed when I type the delete key ?</a>
 
 [Back to Main Menu](/pry/pry/wiki)
 
@@ -166,5 +167,12 @@ require 'ruby18_source_location'
 ```
 
 This should fix `show-method` and `show-doc` for methods defined in the REPL, and a few other circumstances. It won't show you the method source for methods defined in C, for that you need to do `gem install pry-doc`.
+
+<a href="#Back_to_top">Back to top</a>
+
+<a name="delete_key" />
+### Why is `~` printed when I type the `delete` key ?
+
+If you're using a Mac terminal, take a look at [this article](http://www.21croissants.com/howto/fix-forward-delete-key-on-snow-leopard-for-irb).
 
 <a href="#Back_to_top">Back to top</a>
