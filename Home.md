@@ -68,13 +68,14 @@ Thanks!
 * [Blog post: Give it a Pry](http://www.jonathan-jackson.net/give-it-a-pry) (By Jonathan Jackson)
 * [Blog post: Pry Everywhere](http://lucapette.com/pry/pry-everywhere/) (By Luca Pette)
 
-**The Pry team:**
+**The Pry Core team:**
 
 * [banisterfiend](http://github.com/banister)
-* [Rob Gleeson](https://github.com/robgleeson)
-* [Mon_Ouie](https://github.com/mon-ouie)
 * [cirwin](https://github.com/conradirwin)
 * [ryanf](https://github.com/rwfitzge/)
 
-**Don't forget** to [DONATE](http://www.pledgie.com/campaigns/15899) to the Pry project - every donation received is encouraging and supports Pry's continued development! :)
+**Reserve**
+* [Rob Gleeson](https://github.com/robgleeson)
+* [Mon_Ouie](https://github.com/mon-ouie)
 
+**Don't forget** to [DONATE](http://www.pledgie.com/campaigns/15899) to the Pry project - every donation received is encouraging and supports Pry's continued development! :)
