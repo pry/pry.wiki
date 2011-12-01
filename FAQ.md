@@ -41,31 +41,7 @@ end
 
 <a name="readline_threads">
 ### Threads don't work, what's wrong?
-Some systems (Mac OS X in particular) use Editline instead of GNU Readline. The Ruby Readline library currently has an issue when compiled with the Editline library that makes it block all threads rather than just the one calling Readline.readline().
-
-The solution is to either install GNU Readline and reinstall Ruby (or just rebuild the readline extension), or change Pry's input source. See the second link in <a href="#readline">How can I get readline support (ctrl+r etc) for Pry in OSX?</a> for instructions on installing GNU Readline. For a workaround that makes Ruby work properly with Editline, try this (requires the RubyInline gem):
-```ruby
-require 'inline'
-class BetterReadline
-    inline :C do |builder|
-        builder.include '<ruby.h>'
-        builder.include '<readline/readline.h>'
-src = <<END
-    VALUE readline_intern(void * data) {return (VALUE)readline((char*)data);}
-END
-        builder.prefix(src)
-src = <<END
-    VALUE rb_readline(VALUE prompt) {
-        char * str = (char *)rb_thread_blocking_region(readline_intern, RSTRING_PTR(prompt), NULL, NULL);
-        return rb_str_new2(str);
-    }
-END
-        builder.c_singleton(src, method_name: 'readline', arity: 1)
-    end
-end # class BetterReadline
-Pry.input = BetterReadline
-```
-
+Some systems (Mac OS X in particular) use Editline instead of GNU Readline. The Ruby Readline library currently has an issue when compiled with the Editline library which makes it block all threads rather than just the one calling Readline.readline() (it blocks while holding the global VM lock, preventing other threads from acquiring it). This can be fixed by installing GNU Readline and then either reinstalling Ruby or going into the install folder and rebuilding the readline extension, or by simply using https://github.com/luislavena/rb-readline, a pure-Ruby implementation of Readline that does not suffer the threading issue.
 
 <a name="readline">
 ### How can I get readline support (ctrl+r etc) for Pry in OSX?
@@ -83,6 +59,10 @@ Ref: http://hints.macworld.com/article.php?story=20080313113705760
 Alternatively, install GNU Readline and get Ruby to use it. For Snow Leopard:
 
 Ref: http://jorgebernal.info/2009/11/18/fixing-snow-leopard-ruby-readline/
+
+Finally, Pry does work with rb-readline, a pure Ruby implementation of Readline which shouldn't suffer from the platform and install dependencies of the standard Readline.
+Ref: https://github.com/luislavena/rb-readline
+
 
 <a name="clear_screen">
 ### How do I clear the screen in a Pry session?
