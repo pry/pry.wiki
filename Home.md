@@ -68,6 +68,7 @@ Thanks!
 * [Blog post: Turning IRB on its head with Pry](http://banisterfiend.wordpress.com/2011/01/27/turning-irb-on-its-head-with-pry/)
 * [Blog post: Give it a Pry](http://www.jonathan-jackson.net/give-it-a-pry) (By Jonathan Jackson)
 * [Blog post: Pry Everywhere](http://lucapette.com/pry/pry-everywhere/) (By Luca Pette)
+* [Blog post: Pry Ruby Open](http://cubiclemuses.com/cm/articles/2011/12/19/pry-ruby-open/) (By William Taysom)
 
 **The Pry Core team:**
 
