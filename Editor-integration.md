@@ -135,6 +135,7 @@ the method is defined.
     defined, this will open a temporary file containing only the method itself.
 * Use the `-M` switch to edit methods defined on instances of a class.
 * Use the `-m` switch to edit methods defined on the object itself.
+* Use the `-s` option to select the super method. You can repeat `-ss` to get to the super method's super method.
 * Use the `-n` switch to prevent reloading (using `load`) of the file's
   contents after editing.
 * Use `--no-jump` to not fast forward editor to first line of method.

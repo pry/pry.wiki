@@ -31,7 +31,8 @@ Also note that methods defined inside Pry itself are also viewable using `show-m
 The following options are supported:
 
 * Use the `-M` option to select instance methods.
-* Use the `-m` option to select class methods.
+* Use the `-m` option to select methods.
+* Use the `-s` option to select the super method. You can repeat `-ss` to get to the super method's super method.
 * Use the `-c` switch to select context.
 * Use the `-l` option to include line numbers.
 * Use the `-b` option to include line numbers, but start numbering at 1 (useful when used with `play`).
