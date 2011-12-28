@@ -107,7 +107,7 @@ it is the preceding line that is amended.
 <a name="Edit_input_buffer">
 ### Editing the contents of the input buffer with an editor
 
-When the `edit` command is invoked (with no arguments) in a non-empty
+When the [`edit`](https://github.com/pry/pry/wiki/Editor-Integration#wiki-Edit_command) command is invoked (with no arguments) in a non-empty
 input buffer, your editor will open a temp file with the buffer contents. When you later save and exit the editor, the input
 buffer will be replaced with the contents of the temp file.
 

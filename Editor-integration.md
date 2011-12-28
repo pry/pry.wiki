@@ -84,6 +84,7 @@ Pry also has some short-cuts for opening files you might need.
 The `edit` command, as well as changing Pry's [recent input](User-Input#wiki-Edit_input_buffer), can be used to open any file. You can:
 
 * Use `edit <filename>` or `edit <filename>:<line-number>`, to specify which file to open.
+* Use `edit --in 1..2` to specify a range of the Pry input buffer to edit.
 * Use the `-t` switch to open a temporary empty file in an editor.
 * Use the `--ex` switch to open the relevant file at the line that generated the last exception.
 
