@@ -13,3 +13,7 @@ Enhanced documentation browsing using YARD integration, including pulling source
 ### pry-audit
 
 A number of commands for auditing code, including integration with tools such as `flay` and `flog`. Also included will be the ability to locate the longest methods in a given class, and search through classes/subclasses for methods that implement a given piece of code.
+
+### pry-vim-like-syntax-highlighting
+
+Ability to highlight code dynamically(like in vim with color schemes).
