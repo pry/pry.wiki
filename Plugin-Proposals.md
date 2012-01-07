@@ -16,7 +16,7 @@ A number of commands for auditing code, including integration with tools such as
 
 ### pry-sessions
 
-Organize history into 'sessions' that can be reloaded at will. Reloading a session would be equivalent to `history --replay` the lines in that session and so returning you to the state in that session.
+Organize history into 'sessions' that can be reloaded. Reloading a session would be equivalent to `history --replay` and return you to the state in that session.
 
 ### pry-vim-like-syntax-highlighting
 
