@@ -14,6 +14,10 @@ Enhanced documentation browsing using YARD integration, including pulling source
 
 A number of commands for auditing code, including integration with tools such as `flay` and `flog`. Also included will be the ability to locate the longest methods in a given class, and search through classes/subclasses for methods that implement a given piece of code.
 
+### pry-sessions
+
+Organize history into 'sessions' that can be reloaded at will. Reloading a session would be equivalent to `history --replay` the lines in that session and so returning you to the state in that session.
+
 ### pry-vim-like-syntax-highlighting
 
 Ability to highlight code dynamically(like in vim with color schemes).
