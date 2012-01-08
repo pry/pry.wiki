@@ -79,7 +79,7 @@ pry(main)> _ + 5
 Creating a simple command is very similar to creating a block command, though a little more verbose:
 
 ```ruby
-Pry::Commands.new_command "echo" do
+Pry::Commands.create_command "echo" do
   description "Echo the input: echo [ARGS]"
 
   def process
@@ -110,7 +110,7 @@ options:
 The main advantage of class commands is that you can easily support command-line style options or flags. This is done by overriding the `options` method:
 
 ```ruby
-Pry::Commands.new_command "echo" do
+Pry::Commands.create_command "echo" do
   description "Echo the input: echo [ARGS]"
 
   # opt is a Slop object, see https://github.com/injekt/slop/blob/master/README.md
@@ -142,7 +142,7 @@ Pry currently uses the <a href="https://github.com/injekt/slop">Slop</a> parser 
 This section gives a summary of all the things you can do when defining a new <a href="#Class_commands">Class Command</a> using the `echo` command from the previous section as an example.
 
 ```ruby
-Pry::Commands.new_command "echo" do
+Pry::Commands.create_command "echo" do
   # The description is a short summary (aim for a maximum of about 80 characters).
   # It is displayed after the command's name in the list of commands output by `help`.
   #
@@ -224,7 +224,7 @@ Both Block Commands and Class Commands can be defined as a Regexp instead of a S
 The capture groups of the regular expression are made available in two places, firstly by calling the `captures` method, and secondly by being added to the front of the `args` array.
 
 ```ruby
-Pry::Commands.new_command /wtf([?!]*)/ do
+Pry::Commands.create_command /wtf([?!]*)/ do
   description "Show the exception backtrace, add more ?!s to see more lines."
 
   command_options :listing => "wtf?!"
