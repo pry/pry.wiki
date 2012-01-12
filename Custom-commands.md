@@ -88,9 +88,9 @@ Pry::Commands.create_command "echo" do
 end
 ```
 
-The important thing to note is that the `description` is set up declaratively, and there is a `process` method that actually performs the command.
+Every time the command is invoked by the user, a new instance of the command class is created, it is setup as described in the <a href="#CompleteExample">Complete example</a>, and then the process method is called.
 
-In addition to setting up `help` like a <a href="#BlockCommand">Block command</a>, class commands also respond to `--help`:
+Class commands were designed to help commands introspectable, they provide a declarative syntax for setting up the `description`, and in addition to setting up `help` like a <a href="#BlockCommand">Block command</a>, class commands also respond to `--help`:
 
 ```
 pry(main)> help
@@ -104,6 +104,8 @@ options:
 
     -h, --help      Show this message.
 ```
+
+<small>NOTE: it is possible to pass the `description` and `command_options` as arguments to `create_command`, just like `block_command`.</small>
 
 #### Handling options
 
@@ -287,7 +289,12 @@ All commands can access a few special methods, in addition to those added to the
 * `command_name` — The current command's name.
 * `description` — The current command's description.
 * `block` — The block in which the current command was defined.
+
+#### Interacting with other commands
+
 * `command_set` — The command set through which the command was invoked.
+* `run` — Run another command in the current command set.
+* `void` — A value indicating that a command returned no value.
 
 <a name="Conventions">
 ### Conventions
@@ -303,7 +310,7 @@ allows all Pry output to be redirected by the user.
 Example:
 
 ```ruby
-command "greet" do |name|
+Pry::Commands.block_command "greet" do |name|
   output.puts "hello #{name}"
 end
 ```
@@ -315,7 +322,7 @@ non-color variation. Use the `Pry.config.color` option to determine
 whether color should be used.
 
 ```ruby
-command "greet" do |text|
+Pry::Commands.block_command "greet" do |text|
   output.puts Pry.config.color ? "\e[1m#{text}\e[0m" : text
 end
 ```
@@ -327,7 +334,7 @@ methods (and avoid conflict) it is recommended to segment long names
 with hyphens rather than underscores.
 
 ```ruby
-command "long-command-name" do
+Pry::Commands.block_command "long-command-name" do
   output.puts "a long name"
 end
 ```
@@ -340,7 +347,7 @@ commands such as `help` and `show-command`.
 Example:
 
 ```ruby
-command /\.(.*)/, "Invoke a shell command", :listing => "shell-command" do |cmd|
+Pry::Commands.block_command /\.(.*)/, "Invoke a shell command", :listing => "shell-command" do |cmd|
   system(cmd)
 end
 
