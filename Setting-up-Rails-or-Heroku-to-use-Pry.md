@@ -111,8 +111,11 @@ end
 <a name="heroku"></a>
 ### On Heroku
 
-To convince Heroku to use Pry as the console instead of IRB add `gem 'pry'` to your Gemfile and create a file called pry with:
+**Heroku users with Rails apps, do not need to do this, this method is reserved for people using Sinatra or EM as their framework. For Rails you simply need to add pry-rails and pry to your Gemfile, bundle install and then push and runn `heroku run console` and it will load pry with your Rails environment as expected since Heroku can detect Rails apps and is designed to work well with them**
 
+#### Heroku w/ a Sinatra or EM app.
+
+To convince Heroku to use Pry as the console instead of IRB add `gem 'pry'` to your Gemfile and create a file called pry with.
 ```ruby
 #!/usr/bin/env ruby
 # To launch push this into your Git then do:
