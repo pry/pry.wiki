@@ -219,7 +219,7 @@ debug, making all state at that point available for interactive inspection (incl
 
 **REPL-oriented development and hot-patching:**
 
-Modifying the running program while it is running to provide new
+Modifying the program while it is running to provide new
 features.
 
 <a href="#Back_to_top">Back to top</a>
