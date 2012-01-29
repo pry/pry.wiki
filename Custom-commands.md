@@ -3,8 +3,6 @@
 
 ### Quick Menu:
 
-**NOTE: This page describes unreleased features, please don't read it :)**
-
 * <a href="#Block_commands">Block commands</a>
 * <a href="#Class_commands">Class commands</a>
 * <a href="#Complete_example">Complete example</a>
@@ -18,6 +16,8 @@
 ### Overview
 
 Pry ships with a large number of builtin commands to cover common use-cases. Unfortunately we can't hope to include every command that might be useful to anyone, so we also make it easy to define new commands for yourself. This page explains how to do so.
+
+For further explanation of the concepts behind commands, and how to use them, see the page on the [[command system]].
 
 <a name="Block_commands">
 ### Block commands

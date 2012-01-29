@@ -4,555 +4,158 @@
 ### Quick Menu:
 
 * <a href="#Invoking_commands">Invoking commands</a>
+* <a href="#Help_command">The `help` command</a>
 * <a href="#Command_prefix">The command prefix</a>
-* <a href="#Commandset">Command Sets</a>
-* <a href="#Command_method">The `command` method (overview)</a>
-* <a href="#Command_options">Command options</a>
-* <a href="#Command_regexp">Regexp commands</a>
 * <a href="#Command_interpolation">Command interpolation</a>
-* <a href="#Command_utility">Command utility methods</a>
-* <a href="#Command_import">The `import` method</a>
-* <a href="#Command_import_from">The `import_from` methodd</a>
-* <a href="#Command_delete">The `delete` method</a>
-* <a href="#Command_run">The `run` method</a>
-* <a href="#Command_alias">The `alias_command` method</a>
-* <a href="#Command_desc">The `desc` method</a>
-* <a href="#Command_conventions">Command conventions</a>
-* <a href="#Command_example">Example commands</a>
+* <a href="#Custom_commands">Custom commands (overview)</a>
+* <a href="#Commandset">Command Sets (overview)</a>
 
 [Back to Main Menu](https://github.com/pry/pry/wiki)
 
 ### Overview
 
 The command system is a unique feature that sets Pry apart from other
-REPLs. Pry commands are not methods, instead they are special strings that
-are parsed and processed before normal Ruby code (giving them
-precedence over normal Ruby code). Commands were chosen over methods for the following reasons:
+REPLs. Pry commands are not methods; instead they
+are interpreted directly by Pry before the input buffer is evaluated. This
+approach was chosen because:
 
-* Command vs method conflicts are easier to resolve than method vs
-  method conflicts.
-* No monkeypatches or top-level methods required.
-* Better scoping - Commands are *only* accessible within the REPL.
-* Command syntax is nice, mimicking shell syntax.
-* Commands can do things that methods cannot do: such as amending
-  lines of input in the multi-line buffer.
+* Commands can do things that methods cannot do: such as modifying 
+  the code that the user has typed.
+* Command syntax is more intuitive, and commands can easily support
+  flags like `--help` that users expect.
+* Commands are local to the Pry console, they don't require global
+  monkey-patches, but they can still be used no-matter which object you are
+  Prying.
+
+As Commands are implemented in Ruby, there's an endless number of things that
+they can be used to do. At the extreme end of the spectrum, the [pry_debug](https://github.com/Mon-Ouie/pry_debug/tree/master/lib/pry_debug)
+plugin adds "step", and "next" commands for walking through Ruby code. A more
+simple example is provided by the [pry-highlight](https://github.com/ConradIrwin/pry-highlight) plugin,
+which adds a single "highlight" command to pretty-print JSON and XML.
 
 <a name="Invoking_commands">
 ### Invoking commands
 
-Simply enter the name of the command at the prompt with no preceding
-space and the command will be invoked:
+Simply enter the name of the command at the prompt, followed by any arguments
+that it takes, and it will be run:
 
-Example:
-
-```
-pry(main)> ls
-_  _ex_  _pry_  _in_  _out_  _file_  _dir_
+```ruby
+pry(main)> ls -l
+locals: _  _ex_  _pry_  _in_  _out_  _file_  _dir_
 pry(main)>
 ```
 
-If you want to prevent a command from being executed (to resolve a
-method conflict, for example) then simply prefix a space before
-your input:
+In the rare case that the name of a command conflicts with some ruby
+that you would like to execute, you can prefix the ruby code with a space
+to prevent commands from being run: 
 
-Example:
-
-```
+```ruby
 pry(main)>  ls = "hello"
 => "hello"
 pry(main)>  ls
 => "hello"
 ```
 
-<a href="#Back_to_top">Back to top</a>
+<small>HINT: if you find this happens to you a lot, consider setting the [[Command prefix|Command-system#wiki-Command_prefix]].</small>
 
+<a href="#Back_to_top">Back to top</a>
+<a name="Help_command">
+### The `help` command
+
+The help command outputs a list of all commands currently defined in Pry, 
+along with a short description of what that command does:
+
+```ruby
+pry(main)> help
+...
+gist               Gist a method or expression history to github. Type `gist --help` for more info.
+help               Show a list of commands, or help for one command
+hist               Show and replay Readline history. Aliases: history
+...
+```
+
+The help command can also be used to show more details about each individual command,
+as explained on the [[Live help|Live-help#wiki-Pry_command_docs]] page.
+
+<a href="#Back_to_top">Back to top</a>
 <a name="Command_prefix">
 ### The command prefix
 
 As stated above, command evaluation takes precedence over normal Ruby
 code execution. This precedence order should not normally be an issue, but if turns out
-to be, you can define a `command prefix` - a short string that must be
-prepended before a command to further disambiguate it from actual Ruby code.
+to be, you can set a [[`Pry.config.command_prefix`|Customization-and-configuration#wiki-Config_prefix]],
+which is a short string that must be prepended before a command to further disambiguate it 
+from actual Ruby code.
 
-Note that two commands ignore this prefix (for convenience)- [shell
-commands](https://github.com/pry/pry/wiki/Shell-integration#Execute_shell_commands)
-(strings prefixed by a `.`) and the ['clear input
+Note that two commands ignore this prefix for convenience: [[shell
+commands|Shell-integration#wiki-Execute_shell_commands]]
+(strings prefixed by a `.`) and the [['clear input
 buffer'
-command](https://github.com/pry/pry/wiki/User-Input#Clear_input) -
-`!`.
+command|User-Input#wiki-Clear_input]] (`!`).
 
 The `Pry.config.command_prefix` option defaults to `""` (no prefix).
 
 Example:
 
-```
+```ruby
 pry(main)> Pry.config.command_prefix = "%"
 => "%"
-pry(main)> ls
-NameError: undefined local variable or method `ls' for main:Object
+pry(main)> ls -l
+NameError: undefined local variable or method `l' for main:Object
 from (pry):2:in `<main>'
 pry(main)> %ls
-_  _ex_  _pry_  _in_  _out_  _file_  _dir_
+locals: _  _ex_  _pry_  _in_  _out_  _file_  _dir_
 pry(main)>
 ```
 
 <a href="#Back_to_top">Back to top</a>
-
-<a name="Commandset">
-### Command sets
-
-Commands are organized into command sets. We define a new command set
-using `Pry::CommandSet.new`. We can optionally pass a block defining the commands we want in that set, if no block is passed we simply get an empty set (which we can
-add commands to later).
-
-Example:
-
-```ruby
-command_set = Pry::CommandSet.new do
-  command "greet" do |name|
-    output.puts "hello #{name}"
-  end
-
-  command "add5" do |num|
-    output.puts "#{num.to_i + 5}"
-  end
-end
-```
-
-Command sets also allow you to define helper modules. These are
-modules with auxillary methods for use by commands in that
-set:
-
-Example:
-
-```ruby
-command_set = Pry::CommandSet.new do
-  command "greet" do |name|
-    greet_person(name)
-  end
-
-  helpers do
-    def greet_person(name)
-      output.puts "hello #{name}"
-    end
-  end
-end
-```
-
-<a href="#Back_to_top">Back to top</a>
-
-<a name="Command_method">
-### The `command` method (an overview)
-
-The `command` method is an instance method of `Pry::CommandSet` and it
-defines a new command.
-
-The first parameter to `command` is the name of the command
-and an optional second parameter is a description of the command.
-
-The associated block defines the action to be performed. The number of
-parameters in the block determine the number of parameters that will
-be sent to the command (from the Pry prompt) when it is invoked (note
-that all parameters that are received will be strings; if a parameter
-is not received it will be set to nil).
-
-The description of a command (which defaults to "No description." if
-one is not provided) is what is displayed when the user enters
-`help command_name`. It should be a brief description of the command
-explaining its functionality. If more information is available (via
-`command -h` for example) then this should be indicated in the description.
-
-Please read [Customization and
-configuration](https://github.com/pry/pry/wiki/Customization-and-configuration#wiki-Config_commands)
-for information on how to use your command set from within Pry. The
-examples below are elided for clarity.
-
-Example:
-
-Code:
-
-```ruby
-command "hello" do |x, y, z|
-  output.puts "hello there #{x}, #{y}, and #{z}!"
-end
-```
-
-Pry session:
-
-```
-pry(main)> help hello
-No description.
-pry(main)> hello john kilian rob
-hello there john, kilian, and rob!
-pry(main)>
-```
-
-<a href="#Back_to_top">Back to top</a>
-
-<a name="Command_options">
-### Command Options
-
-The `command` method also accepts an options hash after the
-description parameter, the supported options are as follows:
-
-* **:keep_retval** (Boolean) — Whether or not to use return value of
-the block for return of command or just to return `void` (the
-default). If your command returns `void` even if it has :keep_retval set to true, the command will have no return value
-and will show no eval output (e.g `=> result`)
-* **:requires_gem** (Array<String>) — Whether this command is an optional command contingent upon any gem dependencies. If it is and dependencies not met then command is disabled and a stub proc giving instructions to install command is provided. Note only use this option if you want your command to be optional; use of this option should be rare.
-* **:interpolate** (Boolean) — Whether string `#{}` based interpolation is applied to the command arguments before executing the command. Defaults to true.
-* **:use_prefix** (Boolean) — Whether or not the command responds to the <a href="#Command_prefix">command prefix</a> config option. Defaults to true.
-* **:listing** (String) — The listing name of the command. That is the name by which the command is looked up by `help` and by `show-command`. Necessary for regex based commands.
-
-Example: With a description and keeping the return value
-
-code:
-
-```ruby
-command "add-numbers", "Add a list of numbers", :keep_retval => true do |*args|
-  args.map(&:to_i).inject(&:+)
-end
-```
-
-Pry session:
-
-```
-pry(main)> help add-numbers
-Add a list of numbers
-pry(main)> add-numbers 1 2 3 4 5
-=> 15
-pry(main)>
-```
-
-<a href="#Back_to_top">Back to top</a>
-
-<a name="Command_regexp">
-### Regexp commands
-
-As well as strings, commands can be regular expressions. When the
-command is a regular expression the capture groups are passed as
-parameters into the associated command block. Note that the capture
-groups are passed to the block before the ordinary parameters.
-
-Example:
-
-Code:
-
-```ruby
-command /name (\w+) age (\d+)/, "regex command", :listing => "name-age" do |name, age, other|
-  output.puts "Your name is #{name}"
-  output.puts "Your age is #{age}"
-  output.puts "other parameter is #{other}"
-end
-```
-
-Pry session:
-
-```
-pry(main)> help name-age
-regex command
-pry(main)> name Kilian age 15 other_parameter
-Your name is Kilian
-Your age is 15
-other parameter is other_parameter
-pry(main)>
-```
-
-From above, it is important to provide a `:listing` option when
-defining Regexp commands, without a `:listing` it is impossible to
-look up the command in `help` and `show-command`.
-
-<a href="#Back_to_top">Back to top</a>
-
 <a name="Command_interpolation">
 ### Command Interpolation
 
 As discussed cursorily in [accessing the system
-shell](https://github.com/pry/pry/wiki/Shell-Integration#Execute_shell_commands) we can
+shell](https://github.com/pry/pry/wiki/Shell-Integration#wiki-Execute_shell_commands) you can
 directly interpolate Ruby code into commands through the use of the
-standard `#{}` syntax.
-
-If you do not wish your command to support interpolation then simply pass the `:interpolate => false` option when defining the command.
-
-Example:
+standard `#{}` syntax:
 
 ```
-pry(main)> x = "Pry#rep"
-=> "Pry#rep"
-pry(main)> show-method #{x}
-
-From: /Users/john/.rvm/gems/ruby-1.9.2-p180/gems/pry-0.9.2/lib/pry/pry_instance.rb @ line 191:
-Number of lines: 6
-
-def rep(target=TOPLEVEL_BINDING)
-  target = Pry.binding_for(target)
-  result = re(target)
-
-  show_result(result) if should_print?
-end
+pry(main)> dir = File.dirname(log_file)
+=> "/var/log"
+pry(main)> .cd #{dir}
+pry(main)> .pwd
+/var/log
 ```
 
-<a href="#Back_to_top">Back to top</a>
-
-<a name="Command_utility">
-### Command utility methods
-
-All commands can access a few special methods:
-
-* `output` -  The `output` method returns the `output` object for the
-  active Pry session. Ensuring that your commands invoke `puts` on
-  this rather than using the top-level `puts` will make sure that all your
-  session `output` goes to the same place.
-* `target` - The `target` method returns the `Binding` object for the
-  active Pry session.
-* `eval_string` - The cumulative lines of input for multi-line
-  input. Modifying this modifies the input buffer (used by commands
-  such as `amend-line`)
-* `arg_string` - The full argument string to a command (before
-  splitting).
-* `captures` - The `Regexp` captures generated by <a href="#Command_regexp">Regexp commands</a>
-
-Example:
-
-Code:
-
-```ruby
-command "!", "Clear the input buffer. Useful if the parsing process goes wrong and you get stuck in the read loop." do
-  output.puts "Input buffer cleared!"
-  eval_string.replace("")
-end
-```
-
-Pry session:
+This is particularly useful when combined with Pry's [[special locals]]:
 
 ```
-pry(main)> def hello
-pry(main)*  puts "hello worlk!"
-pry(main)* !
-Input buffer cleared!
-pry(main)>
+pry(main)> show-doc Pry#rep
+From: /home/conrad/.rvm/gems/ree-1.8.7-2011.03@pry/gems/pry-0.9.8/lib/pry/pry_instance.rb @ line 210:
+Number of lines: 5
+Owner: Pry
+Visibility: public
+Signature: rep(*arg1)
+
+Perform a read-eval-print.
+If no parameter is given, default to top-level (main).
+param [Object, Binding] target The receiver of the read-eval-print
+example
+  Pry.new.rep(Object.new)
+
+pry(main)> cat #{_file_}
+require "pry/indent"
+
+class Pry
+...
+...
 ```
 
 <a href="#Back_to_top">Back to top</a>
+<a name="Custom_commands">
+### Custom commands
 
-<a name="Command_import">
-### The `import` method
-
-The `import` method is an instance method of `Pry::CommandSet` and it
-imports one command set into another set.
-
-It may be useful when you want the functionality provided by another
-command set but do not want to modify that set.
-
-Example:
-
-```ruby
-cs = Pry::CommandSet.new do
-  import Pry::DefaultCommands::Input
-  import Pry::ExtendedCommands::Experimental
-end
-```
-
-<a href="#Back_to_top">Back to top</a>
-
-<a name="Command_import_from">
-### The `import_from` method
-
-The `import_from` method enables you to specifically select which
-commands will be copied across from another command set. Useful when
-you only want a small number of commands and so importing and then
-deleting would be inefficient. The first parameter to `import_from` is
-the class to import from and the other paramters are the names of the
-commands to import.
-
-Example:
-
-```ruby
-cs = Pry::CommandSet.new do
-  import_from Pry::Commands, "ls", "cd", "show-method"
-  import Pry::ExtendedCommands::Experimental
-end
-```
-
-<a href="#Back_to_top">Back to top</a>
-
-<a name="Command_delete">
-### The `delete` method
-
-The `delete` method deletes a command or a group of commands. It can
-be useful when importing from another command set and you wish to
-keep only a portion of the imported commands.
-
-Example:
-
-```ruby
-cs = Pry::CommandSet.new do
-  import Pry::Commands
-  delete "nesting", "jump-to"
-end
-```
-
-<a href="#Back_to_top">Back to top</a>
-
-<a name="Command_run">
-### The `run` method
-
-The `run` method invokes one command from within another. The first parameter is the name of the command to invoke and the remainder of the parameters will be passed on to the command being invoked:
-
-Example:
-
-```ruby
-cs = Pry::CommandSet.new do
-  import Pry::Commands
-  command "ls-with-hello" do
-    output.puts "hello!"
-    run "ls"
-  end
-end
-```
-
-<a href="#Back_to_top">Back to top</a>
-
-<a name="Command_alias">
-### The `alias_command` method
-
-The `alias_command` method creates an alias of a command. The first
-parameter is the name of the new command, the second parameter is the
-name of the command to be aliased; an optional third parameter is the
-description to use for the alias. If no description is provided then
-the description of the original command is used.
-
-Example:
-
-```ruby
-cs = Pry::CommandSet.new do
-  import Pry::Commands
-  alias_command "help2", "help", "An alias of help"
-end
-```
-
-<a href="#Back_to_top">Back to top</a>
-
-<a name="Command_desc">
-### The `desc` method
-
-The desc method is used to give a command a new description. The first parameter is the name of the command, the second parameter is the description.
-
-Example:
-
-```ruby
-cs = Pry::CommandSet.new do
-  import Pry::Commands
-  desc "ls", "I changed the description of ls"
-end
-```
-
-<a href="#Back_to_top">Back to top</a>
-
-<a name="Command_conventions">
-### Command conventions
-
-When you define your own commands and especially if you distribute
-them as plugins it is important you follow a few conventions.
-
-**Ensure all output goes to the `output` object**
-
-Ensuring that you use `output.puts` and not just the top-level `puts`
-allows all Pry output to be redirected by the user.
-
-Example:
-
-```ruby
-command "greet" do |name|
-  output.puts "hello #{name}"
-end
-```
-
-**Provide non-color variation**
-
-If your command uses colored output please ensure that you provide a
-non-color variation. Use the `Pry.config.color` option to determine
-whether color should be used.
-
-```ruby
-command "greet" do |text|
-  output.puts Pry.config.color ? "\e[1m#{text}\e[0m" : text
-end
-```
-
-**Use hyphens not underscores for long command names**
-
-Commands are not methods, so to further distinguish them from
-methods (and avoid conflict) it is recommended to segment long names
-with hyphens rather than underscores.
-
-```ruby
-command "long-command-name" do
-  output.puts "a long name"
-end
-```
-
-**Provide a `listing` for Regexp commands**
-
-<a href="#Command_regexp">Regexp commands</a> need a 'listing' name if they are to be looked up by
-commands such as `help` and `show-command`.
-
-Example:
-
-```ruby
-command /\.(.*)/, "Invoke a shell command", :listing => "shell-command" do |cmd|
-  system(cmd)
-end
-
-```
-
-**Use Slop for option parsing**
-
-If your command needs to perform option parsing it is recommended you
-use [Slop](http://github.com/injekt/slop). Also note that you need to
-set the arguments to `*args`.
-
-Example:
-
-Code:
-
-```ruby
-command "hello", "Command to test options"  do |*args|
-  Slop.parse!(args.compact) do |opt|
-    opt.on :t, :test, "Testing options." do
-      output.puts "Testing 1,2,3..."
-    end
-    opt.on :h, :help, "This message." do
-      output.puts opt
-    end
-  end
-end
-```
-
-Pry session:
-
-```
-pry(main)> help hello
-Command to test options
-pry(main)> hello -t
-Testing 1,2,3...
-pry(main)> hello -h
-options:
-
-    -t, --test      Testing options.
-    -h, --help      This message.
-pry(main)>
-```
-
-<a href="#Back_to_top">Back to top</a>
-
-<a name="Command_example">
-### Command examples
-
-Let's pull a few things together and write a couple of interesting
-example commands. Note these commands can be created just by typing
-the code given below verbatim into a Pry session - they are being
-defined on the active command set.
+It is of course possible to add commands to Pry itself, either at runtime or in your [[~/.pryrc|Pry-rc]],
+for a full guide to the various possibilities, see the [[custom commands]] page. To whet your appetite,
+here are some simple examples:
 
 **First command**
 
@@ -560,7 +163,7 @@ For our first command let's replicate the Bash shell syntax for
 replaying a line of history: `!<history_line>`
 
 ```ruby
-Pry.commands.command(/!(\d+)/, "Replay a line of history", :listing => "!hist") do |line|
+Pry.commands.block_command(/!(\d+)/, "Replay a line of history", :listing => "!hist") do |line|
   run "history --replay #{line}"
 end
 ```
@@ -584,7 +187,7 @@ For our second command let's implement the sed tool's `s/expr1/expr2`
 substitution syntax.
 
 ```ruby
-Pry.commands.command /s\/(.*?)\/(.*?)/ do |source, dest|
+Pry.commands.block_command /s\/(.*?)\/(.*?)/ do |source, dest|
   eval_string.gsub!(/#{source}/) { dest }
   run "show-input"
 end
@@ -613,5 +216,65 @@ pry(main)* s/dogs/cats
 pry(main)* end
 => nil
 ```
+
+<a href="#Back_to_top">Back to top</a>
+<a name="Commandset">
+### Command sets
+
+Internally, commands are organised into command sets; and once you've mastered the basics of
+[[creating your own commands|custom commands]], you'll want to start organising them.
+
+In all the examples before we've used `Pry::Commands` to define commands, as that is
+the default command set that is currently active in the REPL. You can also bundle
+your commands into their own `CommandSet`:
+
+Example:
+
+```ruby
+command_set = Pry::CommandSet.new do
+  block_command "greet" do |name|
+    output.puts "hello #{name}"
+  end
+
+  block_command "add5" do |num|
+    output.puts "#{num.to_i + 5}"
+  end
+end
+```
+
+Command sets also allow you to define helper modules. These are
+modules with auxillary methods for use by all commands in that
+set:
+
+Example:
+
+```ruby
+command_set = Pry::CommandSet.new do
+  block_command "greet" do |name|
+    greet_person(name)
+  end
+
+  block_command "greet-pair" do |n1, n2|
+    greet_person([n1, n2].join(" and "))
+  end
+
+  helpers do
+    def greet_person(name)
+      output.puts "hello #{name}"
+    end
+  end
+end
+```
+
+Once you have created a Commandset, the chances are that you want to make it
+available to the user. To do this:
+
+```ruby
+Pry::Commands.import my_command_set
+```
+
+CommandSet's have various other methods for renaming, removing, importing and
+otherwise dicing the commands that they contain, for full information please
+refer to the [YARD documentation](http://rubydoc.info/github/pry/pry/Pry/CommandSet).
 
 <a href="#Back_to_top">Back to top</a>
