@@ -13,9 +13,7 @@
 
 ### Overview
 
-Although Pry has reasonable support for editing and modifying code, its
-functionality in this regard cannot compare to a bona fide editor. As a result Pry has fairly good
-editor integration to give you the best of both worlds.
+Although Pry has reasonable support for editing and modifying code, its functionality in this regard cannot compare to a bona fide editor. As a result Pry has fairly good editor integration to give you the best of both worlds.  _**Warning: Pry cannot translate a bash alias into a command because of the way Ruby works so if you use an alias such as 'vi=vim' set your EDITOR env to vim and not vi.**_
 
 <a name="Shell_editor">
 ### Invoking an editor through the shell
