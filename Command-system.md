@@ -16,7 +16,7 @@
 
 The command system is a unique feature that sets Pry apart from other
 REPLs. Pry commands are not methods; instead they
-are interpreted directly by Pry before the input buffer is evaluated. This
+are special strings that are interpreted directly by Pry before the input buffer is evaluated. This
 approach was chosen because:
 
 * Commands can do things that methods cannot do: such as modifying 
@@ -28,7 +28,7 @@ approach was chosen because:
   Prying.
 
 As Commands are implemented in Ruby, there's an endless number of things that
-they can be used to do. At the extreme end of the spectrum, the [pry_debug](https://github.com/Mon-Ouie/pry_debug/tree/master/lib/pry_debug)
+they can be used to do. At the extreme end of the spectrum, the [pry_nav](https://github.com/nixme/pry-nav)
 plugin adds "step", and "next" commands for walking through Ruby code. A more
 simple example is provided by the [pry-highlight](https://github.com/ConradIrwin/pry-highlight) plugin,
 which adds a single "highlight" command to pretty-print JSON and XML.
