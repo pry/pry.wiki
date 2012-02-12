@@ -1,0 +1,126 @@
+<h2>pry-nav</h2>
+Author: <a href="https://github.com/nixme/">Nixme</a>
+
+<a href="https://github.com/nixme/pry-nav">Pry-nav</a> is a great third-party plugin that provides the long-awaited `next` ,`step` and `continue`
+commands to Pry. Once this gem is installed, you invoke Pry as normal, however entering `next` will advance execution along one line:
+
+```ruby
+[1] (pry) main: 0> next
+
+From: ./y.rb @ line 5 in Object#hello:
+
+    1: require 'pry-nav'
+    2:
+    3: def hello
+    4:   binding.pry
+ => 5:   x = 20
+    6: end
+    7:
+    8: hello
+```
+
+<strong>The project is still under development and has some work to go (namely thread-safety)</strong> but this gem, together with pry-stack_explorer
+provides a very capable alternative to ruby-debug, and should satisfy many user's needs for basic debugging primitives.
+
+<h2>pry-coolline</h2>
+Author: <a href="https://github.com/mon-ouie">Mon_Ouie</a>
+Ruby versions: 1.9.2+ MRI
+
+<a href="https://github.com/pry/pry-coolline">Pry-coolline</a> is a nifty little Readline replacement that takes advantage of the new stdlib io-console
+library to provide live syntax highlighting for user input. It's unfortunately limited to Ruby versions 1.9.2+ and MRI, but generally works well. You
+can see a screenshot <a title="Coolline screenshot" href="http://dl.dropbox.com/u/26521875/coolline.png">here</a>
+
+<h2>pry-remote</h2>
+Author: <a href="https://github.com/mon-ouie">Mon_Ouie</a>
+
+<a href="https://github.com/mon-ouie/pry-remote">Pry-remote</a> (along with its cousin pry-remote-em) enables you to start instances of Pry in a running
+program and connect to those instances over a network or the Internet. Once connected you can interact with the internal state of the program. This
+plugin comes into its own when used with tools such as <a href="http://pow.cx/">Pow</a>, enabling you to get a Pry session in places not normally
+possible. pry-remote is also notable for having <a href="https://github.com/nixme/pry-nav">pry-nav</a> support.
+
+We set up the server as follows:
+
+```ruby
+require 'pry-remote'
+
+class Foo
+  def initialize(x, y)
+    binding.remote_pry
+  end
+end
+
+Foo.new 10, 20
+```
+
+<h2>pry-remote-em</h2>
+Author: <a href="https://github.com/simulacre">simulacre</a>
+Ruby versions: 1.9.2+ MRI
+
+<a href="https://github.com/simulacre/pry-remote-em">Pry-remote-em</a> is a very sophisticated EventMachine-based alternative to pry-remote. It adds user
+authentication and SSL support along with tab-completion and paging. It also allows multiple clients to connect to the same server, and multiple servers
+to run on the same computer and even within the same process. `pry-remote-em` is one of the most exciting projects in the Pry ecosystem, it opens up
+possibilities for multi-user remote-debugging/exploration, as well as educational applications. It is also just fun to interact with other programmers in
+a live environment, indeed a Ruby variant of the game <a href="http://en.wikipedia.org/wiki/Core_War">core war</a> could  easily be built on the
+`pry-remote-em` base. One limitation of `pry-remote-em` at the moment is the lack of pry-nav support, but i'm sure this can be added in the future.
+
+Starting the pry-remote-em server:
+
+```ruby
+require 'pry-remote-em/server'
+
+class Foo
+  def initialize(x, y)
+    binding.remote_pry_em
+  end
+end
+
+EM.run { Foo.new 10, 20 }
+```
+
+<h2>pry-stack_explorer</h2>
+Author: <a href="https://github.com/banister">banisterfiend</a>
+Ruby versions: 1.9.2+ MRI
+
+<a href="https://github.com/pry/pry-stack_explorer">Pry-stack_explorer</a>  is a powerful plugin that enables navigation of your program's call-stack. From
+the point a Pry session is started, you can move up the stack through parent frames, examine state, and even evaluate code. Unlike some other debuggers,
+pry-stack_explorer incurs no runtime cost and enables navigation right up the call-stack to the birth of the program. Together with the
+<a href="https://github.com/nixme/pry-nav">pry-nav</a> plugin, it should provide the user with a fairly complete and fast debugging experience in
+Ruby 1.9.2+ MRI. Pry-stack_explorer provides the `show-stack` comand as well as `up` and `down`
+
+```ruby
+[1] (pry) main: 0> show-stack
+
+Showing all accessible frames in stack (5 in total):
+--
+=> #0 [method] gamma <Object#gamma()>
+ #1 [method] beta <Object#beta()>
+ #2 [method] alpha <Object#alpha()>
+ #3 [eval] <main>
+ #4 [top] <main>
+```
+<h2>pry-exception_explorer</h2>
+Author: <a href="https://github.com/banister">banisterfiend</a>
+Ruby versions: 1.9.2+ MRI
+
+<a href="https://github.com/pry/pry-exception_explorer">Pry-exception_explorer</a> is an interactive error console for MRI Ruby 1.9.2+ inspired by the
+<a href="https://github.com/avdi/hammertime">Hammertime</a> gem, which was in turn inspired by consoles found in the Lisp and Smalltalk environments. Unlike
+the Hammertime gem, we are dropped into the actual context of the exception (with full access to local state) and can even walk the stack (using
+pry-stack_explorer, discussed above) to isolate the cause of the exception. Rudimentary support for some C-level exceptions is also provided and activated
+with a command line switch. Another feature of pry-exception_explorer is the ability to define exactly when it kicks-in. This can be as simple as specifying
+an exception type, or as sophisticated as an assertion over the entire state of the stack. The <a href="https://github.com/banister/plymouth">Plymouth</a> gem
+works by defining a number of stack assertions for each of the testing libraries it supports. In the example below, we configure a stack assertion so that
+exception explorer starts when an ArgumentError is raised, but only if the exception context is an instance of MyClass and the parent's context is an instance
+of MyCallingClass:
+
+```ruby
+EE.intercept do |frame, ex|
+  ex.is_a?(ArgumentError) && frame.klass.is_a?(MyClass)) &&
+  frame.prev.klass.is_a?(MyCallingClass)
+end
+```
+
+<h2>pry-vterm_aliases</h2>
+Author: <a href="https://github.com/envygeeks">EnvyGeeks</a>
+Ruby versions: 1.8.7+, 1.9+
+
+Pry-VTerm_Aliases brings your bash and zsh aliases into Pry as known shell commands.
