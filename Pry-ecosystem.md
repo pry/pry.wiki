@@ -155,6 +155,10 @@ This one is small and intense; his vocabulary is the
 archaeology of everyone he admires. Certain themes recur, sentence
 structures repeat, he stops meeting your gaze - you see the jagged
 outline of a neurosis.
+
+<h2>Fowl</h2>
+Then there is you- bored and luscious, one leg crossed over the other, flushed and licking your lips. Come home with me.
+
 <h2>pry-rails</h2>
 <h2>pry-doc</h2>
 <h1>Spinoffs</h1>
