@@ -1,4 +1,4 @@
-Roughly a year ago I wrote my <a
+Roughly a year ago, I wrote my <a
 href="http://banisterfiend.wordpress.com/2011/01/27/turning-irb-on-its-head-with-pry/">first
 article</a> introducing Pry to the Ruby world. Back then Pry was a very
 different creature, just a simple runtime variant of IRB with a few added
