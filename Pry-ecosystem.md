@@ -13,7 +13,7 @@ debugger. The Pry gem by itself hasn't any facilities for a ruby-debug style
 `next` or `step`, so any debugging was limited to examining program snapshots
 around the `binding.pry` call.
 
-Now, however, two recent plugins, pry-nav and pry-stack\_explorer, have
+Now, however, two recent plugins, pry-nav and pry-stack_explorer, have
 transformed Pry into a full-featured debugger.
 
 ### [pry-nav][pry-nav]
@@ -41,7 +41,7 @@ From: ./y.rb @ line 5 in Object#hello:
 pry-nav also has support for [pry-remote][pry-remote], enabling you to perform
 remote debugging.
 
-### [pry-stack\_explorer][pry-stack\_explorer]
+### [pry-stack_explorer][pry-stack_explorer]
 
 This plugin implements the other side of the debugging coin, call-stack
 navigation. It provides the [show-stack][show-stack], [frame][frame], [up][up]
@@ -140,7 +140,7 @@ functionality to Ruby. pry-exception_explorer is another. A specialized version
 of pry-exception_explorer for intercepting test failures, called Plymouth, is
 also available.
 
-### [pry-exception\_explorer][pry-exception\_explorer]
+### [pry-exception_explorer][pry-exception_explorer]
 
 When your program raises an exception, pry-exception_explorer intercepts it and
 starts a Pry session in the context where the exception was raised. The user has
@@ -227,7 +227,7 @@ With your help, I hope this next year will be even better.
 [first article]: http://banisterfiend.wordpress.com/2011/01/27/turning-irb-on-its-head-with-pry
 [pry-nav]: https://github.com/nixme/pry-nav
 [pry-remote]: https://github.com/mon-ouie/pry-remote
-[pry-stack\_explorer]: https://github.com/pry/pry-stack_explorer
+[pry-stack_explorer]: https://github.com/pry/pry-stack_explorer
 [show-stack]: https://gist.github.com/ed0cd3c299ddbd912e6d
 [frame]: https://gist.github.com/ed0cd3c299ddbd912e6d
 [up]: https://gist.github.com/56275912f7e51a7dbb9a
@@ -242,7 +242,7 @@ With your help, I hope this next year will be even better.
 [hammer time gh]: https://github.com/avdi/hammertime
 [pry-exception_explorer]: https://github.com/pry/pry-exception_explorer
 [mini screencast]: http://vimeo.com/36061298
-[plymouth]L http://github.com/banister/plymouth
+[plymouth]: http://github.com/banister/plymouth
 [coolline]: https://github.com/pry/pry-coolline
 [pry-rails]: https://github.com/rweng/pry-rails
 [bash alias]: https://github.com/envygeeks/pry-vterm_aliases
