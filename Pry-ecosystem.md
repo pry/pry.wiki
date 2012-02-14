@@ -23,7 +23,7 @@ requiring this gem, you can use Pry as normal, placing `binding.pry`
 wherever you want to start your session. The `next` command will advance execution
 by one line:
 
-[source language="ruby"]
+```ruby
 [1] (pry) main: 0> next
 
 From: ./y.rb @ line 5 in Object#hello:
@@ -36,7 +36,7 @@ From: ./y.rb @ line 5 in Object#hello:
     6: end
     7:
     8: hello
-[/source]
+```
 
 pry-nav also has support for <a
 href="https://github.com/mon-ouie/pry-remote">pry-remote</a>, enabling you to
@@ -52,8 +52,7 @@ href="https://gist.github.com/56275912f7e51a7dbb9a">down</a> commands. From th
 point a Pry session is started, you can move up the call stack through parent
 stack frames, examine state, and even evaluate code!
 
-[source language="ruby"]
-
+```ruby
 [2] (pry) main: 0> show-stack
 
 Showing all accessible frames in stack (5 in total):
@@ -61,7 +60,7 @@ Showing all accessible frames in stack (5 in total):
 => #0 [method] gamma
    #1 [method] beta
    #2 [method] alpha
-[/source]
+```
 
 While these two gems create a powerful debugger, you may at some point find yourself
 needing to use <a href="https://github.com/mark-moseley/ruby-debug">ruby-debug</a>.
@@ -89,7 +88,7 @@ session will start as soon as a client connects.
 
 We set up the server as follows:
 
-[source language="ruby"]
+```ruby
 require 'pry-remote'
 
 class Foo
@@ -99,7 +98,7 @@ class Foo
 end
 
 Foo.new 10, 20
-[/source]
+```
 
 We can then connect to it using the `pry-remote` executable.
 
@@ -118,7 +117,7 @@ on the `pry-remote-em` base.
 
 To start the pry-remote-em server:
 
-[source language="ruby"]
+```ruby
 require 'pry-remote-em/server'
 
 class Foo
@@ -128,7 +127,7 @@ class Foo
 end
 
 EM.run { Foo.new 10, 20 }
-[/source]
+```
 
 And, similar to pry-remote, we  connect using the `pry-remote-em` executable.
 
@@ -163,12 +162,12 @@ In the example below, we configure a call-stack assertion so that Pry starts
 when an ArgumentError is raised, but only if the exception context is an
 instance of MyClass and the parent's context is an instance of MyCallingClass:
 
-[source language="ruby"]
+```ruby
 EE.intercept do |frame, ex|
   ex.is_a?(ArgumentError) && frame.klass == MyClass &&
   frame.prev.klass == MyCallingClass
 end
-[/source]
+```
 
 Pry-exception_explorer has proven itself to be very useful,
 often obviating the need for a &ldquo;real&rdquo; debugger. For a quick demo of it in
@@ -185,7 +184,7 @@ Plymouth illustrates the power of pry-exception_explorer; its
 functionality is implemented using the pry-exception_explorer API. In fact, the
 following code is all that's required to intercept failing tests on RSpec:
 
-[source language="ruby"]
+```ruby
 EE.intercept do |frame, ex|
   if ex.class.name =~ /RSpec::Expectations::ExpectationNotMetError/
     message = ex.message
@@ -196,7 +195,7 @@ EE.intercept do |frame, ex|
 end.skip_until do |frame|
   frame.klass.name =~ /RSpec::Core::ExampleGroup::Nested/
 end
-[/source]
+```
 <div></div>
 <div>Plymouth currently supports the RSpec, Bacon and MiniTest libraries.
 Support for other libraries is coming soon.</div>
