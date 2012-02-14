@@ -1,4 +1,4 @@
-## Table of Contents
+## Quick Menu:
 
 * [Debugging](#debugging)
 * [Remote Sessions](#remote)
