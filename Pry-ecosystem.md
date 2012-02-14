@@ -1,3 +1,11 @@
+## Table of Contents
+
+* [Debugging](#debugging)
+* [Remote Sessions](#remote)
+* [Error Consoles](#consoles)
+* [What's Next for Pry?](#next)
+* [We Need Your Help](#help)
+
 Roughly a year ago, I wrote my [first article][first article] introducing Pry to
 the Ruby world. Back then Pry was a very different creature, just a simple
 runtime variant of IRB with a few added extras. In the year that's passed, Pry
@@ -6,6 +14,7 @@ spinoffs. In this post I'll describe the current state of the Pry ecosystem,
 provide a brief synopsis of some of the plugins available, and attempt to chart
 the course of future development.
 
+<a name="debugging"></a>
 ## Debugging
 
 Aside from its use as an IRB alternative, Pry's other primary use case is as a
@@ -63,6 +72,7 @@ While these two gems create a powerful debugger, you may at some point find
 yourself needing to use [ruby-debug][ruby-debug].  If so, you can embed Pry into
 it with the [ruby-debug-pry][ruby-debug-pry] gem.
 
+<a name="remote"></a>
 ## Remote sessions
 
 Remote sessions have been another important development in the Pry ecosystem. A
@@ -127,6 +137,7 @@ EM.run { Foo.new 10, 20 }
 
 And, similar to pry-remote, we  connect using the `pry-remote-em` executable.
 
+<a name="consoles"></a>
 ## Error consoles
 
 As discussed in Avdi Grimm's blog post [Hammertime: An interactive error console
@@ -195,6 +206,7 @@ end
 Plymouth currently supports the RSpec, Bacon and MiniTest libraries.  Support
 for other libraries is coming soon.
 
+<a name="next"></a>
 ## What's next for Pry?
 
 The projects described above represent a generous slice of the Pry universe, but
@@ -207,6 +219,7 @@ The ultimate goal of the Pry project is to make REPL-driven development a
 reality for the Ruby language and to get as close to the Smalltalk model as we
 can, even to the point of implementing a GUI front-end for Pry.
 
+<a name="help"></a>
 ## We need your help
 
 Pry has been a huge amount of work over the last year or so, but we've made
