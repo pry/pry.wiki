@@ -1,16 +1,12 @@
 Roughly a year ago I wrote my <a href="http://banisterfiend.wordpress.com/2011/01/27/turning-irb-on-its-head-with-pry/">first article</a> introducing Pry to the Ruby world. Back then Pry was a very a different creature:  just a simple runtime variant of IRB with a few added extras. In the year that's passed Pry has blossomed, radiating out in a number of  interesting directions. In fact Pry is no longer a single project, but has become an ecosystem of plugins and spinoff projects. This blog post will attempt to describe the current state of the Pry ecosystem, provide a brief synopsis of some of the plugins available, and attempt to chart the course of future development.
-<h1>The 0.9.8 release</h1>
-Version 0.9.8 is the most recent stable Pry release (as at Feb 2012). While this release is primarily concerned with refactoring internals (i.e providing an <a href="https://github.com/pry/pry/wiki/Custom-commands">enhanced command system</a>) it also boosts Pry's code-sharing/saving capabilities. It is now possible to <a href="https://gist.github.com/1796355">gist</a> most content from the REPL, or, if you choose, <a href="https://gist.github.com/1796710">save</a> it to a file.
+<h2>Debugging</h2>
+Aside from its use as an IRB alternative, Pry's other primary use-case is as a debugger. The Pry gem by itself hasn't any facilities for a ruby-debug style `next` or `step` so any debugging was limited to examining program snapshots around the `binding.pry` call.
 
-As mentioned, most of the work for this release went into rejigging internals and providing new APIs for plugins, in fact many of the plugins discussed below require version 0.9.8 to function.
-<h1>Plugins</h1>
-A plugin is simply a gem that begins with the `pry-` prefix. If Pry detects installed gems with this prefix it will load them automatically at startup. You can read more about plugins <a href="https://github.com/pry/pry/wiki/Plugins">here</a>.
-<h2>pry-nav</h2>
-Author: <a href="https://github.com/nixme/">Nixme</a>
+However two recent plugins, pry-nav and pry-stack_explorer change this situation, transforming Pry into a fairly full-featured debugger.
+<h3><a href="https://github.com/nixme/pry-nav">pry-nav</a></h3>
+This plugin adds the `next`,`step` and `continue` commands to Pry. After requiring this gem you use Pry as normal, placing the `binding.pry` at the point you want to start your session - however entering `next` will advance execution along one line:
 
-<a href="https://github.com/nixme/pry-nav">Pry-nav </a>is a great third-party plugin that provides the long-awaited `next` ,`step` and `continue` commands to Pry. Once this gem is installed, you invoke Pry as normal, however entering `next` will advance execution along one line:
-
-```ruby
+[source language="ruby"]
 [1] (pry) main: 0> next
 
 From: ./y.rb @ line 5 in Object#hello:
@@ -23,25 +19,38 @@ From: ./y.rb @ line 5 in Object#hello:
     6: end
     7:
     8: hello
-```
+[/source]
 
-The project is still under development and has some work to go (namely thread-safety) but this gem, together with pry-stack_explorer (mentioned later) provide a very capable alternative to ruby-debug, and should satisfy many user's needs for basic debugging primitives.
-<h2>pry-coolline</h2>
-Author: <a href="https://github.com/mon-ouie">Mon_Ouie</a>
+pry-nav also has support for <a href="https://github.com/mon-ouie/pry-remote">pry-remote</a>, enabling you to perform remote debugging. Pry-nav should work on all Ruby implementations that implement `set_trace_func`.
+<h3><a href="https://github.com/pry/pry-stack_explorer">pry-stack_explorer</a></h3>
+This plugin implements the other side of the debugging coin, namely call-stack navigation. It provides the <a href="https://gist.github.com/ed0cd3c299ddbd912e6d">show-stack</a>, <a href="https://gist.github.com/ed0cd3c299ddbd912e6d">frame</a>, <a href="https://gist.github.com/56275912f7e51a7dbb9a">up,</a> and <a href="https://gist.github.com/56275912f7e51a7dbb9a">down</a> commands. From the point a Pry session is started, you can move up the call-stack through parent frames, examine state, and even evaluate code. Unlike some other debuggers, pry-stack_explorer incurs no runtime cost and enables navigation right up the call-stack to the birth of the program.
 
-Ruby versions: 1.9.2+ MRI
+[source language="ruby"]
 
-<a href="https://github.com/pry/pry-coolline">Pry-coolline</a> is a nifty little Readline replacement that takes advantage of the new stdlib io-console library to provide live syntax highlighting for user input. It's unfortunately limited to Ruby versions 1.9.2+ and MRI, but generally works well. You can see a screenshot <a title="Coolline screenshot" href="http://dl.dropbox.com/u/26521875/coolline.png">here</a>
-<h2>pry-remote</h2>
-Author: <a href="https://github.com/mon-ouie">Mon_Ouie</a>
+[2] (pry) main: 0> show-stack
 
-<a href="https://github.com/mon-ouie/pry-remote">Pry-remote </a>(along with its cousin pry-remote-em, discussed below) enables you to start instances of Pry in a running program and connect to those instances over a network or the Internet. Once connected you can interact with the internal state of the program.
+Showing all accessible frames in stack (5 in total):
+--
+=> #0 [method] gamma
+   #1 [method] beta
+   #2 [method] alpha
+[/source]
 
-This plugin comes into its own when used with tools such as <a href="http://pow.cx/">Pow</a>, enabling you to get a Pry session in places not normally possible. pry-remote is also notable for having <a href="https://github.com/nixme/pry-nav">pry-nav</a> support.
+The reason `pry-stack_explorer` and `pry-nav` are not bundled together as a single gem is because `pry-stack_explorer` only works on Ruby 1.9.2+ MRI, whereas `pry-nav` works on Ruby 1.8 as well. Nonetheless we will probably build a meta-gem at some point for the 1.9 MRI users.
+
+When both debugging gems are installed, they work seamlessly together and constitute a decent alternative to <a href="https://github.com/mark-moseley/ruby-debug">ruby-debug</a>, especially on Ruby 1.9.3 where ruby-debug support is not that great.
+<h3><a href="https://github.com/AndrewO/ruby-debug-pry">ruby-debug integration</a></h3>
+Alternatively, if your preference is for ruby-debug  you can still make use of Pry with the <a href="https://github.com/AndrewO/ruby-debug-pry">ruby-debug-pry</a> gem. It provides the `pry` command to open a Pry session in the current debugging context.
+<h2>Remote sessions</h2>
+Remote sessions have been another important development in the Pry ecosystem. A remote session allows you to start instances of Pry in a running program and connect to those instances over a network or the Internet. They are particularly useful for getting Pry into places not normally possible, such as apps started with the <a href="http://pow.cx/">Pow</a> webserver. They also open the door for such exotica as multi-user sessions.
+
+Pry has two plugins that implement remote sessions, `pry-remote`, and the newer and more ambitious `pry-remote-em`
+<h3><a href="https://github.com/mon-ouie/pry-remote">pry-remote</a></h3>
+Pry-remote was the first plugin to implement remote sessions. It uses the DRb library and so is likely to work on most Ruby versions and implementations. To use, simply replace the normal `binding.pry` call with `binding.remote_pry` as the example below illustrates. A DRb server will await connections and a remote session in the context of the binding will start once a client connects.
 
 We set up the server as follows:
 
-```ruby
+[source language="ruby"]
 require 'pry-remote'
 
 class Foo
@@ -51,23 +60,19 @@ class Foo
 end
 
 Foo.new 10, 20
-```
+[/source]
 
 We can then connect to it using the `pry-remote` executable.
-<h2>pry-remote-em</h2>
-Author: <a href="https://github.com/simulacre">simulacre</a>
-
-Ruby versions: 1.9.2+ MRI
-
-<a href="https://github.com/simulacre/pry-remote-em">Pry-remote-em</a> is a very sophisticated EventMachine-based alternative to pry-remote (discussed above). It adds user authentication and SSL support along with tab-completion and paging. It also allows multiple clients to connect to the same server, and multiple servers to run on the same computer and even within the same process.
+<h3><a href="https://github.com/simulacre/pry-remote-em">pry-remote-em</a></h3>
+Pry-remote-em is a sophisticated EventMachine-based alternative to pry-remote . It adds user authentication and SSL support along with tab-completion and paging. It also allows multiple clients to connect to the same server, and multiple servers to run on the same computer and even within the same process.
 
 `pry-remote-em` is one of the most exciting projects in the Pry ecosystem, it opens up possibilities for multi-user remote-debugging/exploration, as well as educational applications. It is also just fun to interact with other programmers in a live environment, indeed a Ruby variant of the game <a href="http://en.wikipedia.org/wiki/Core_War">core war</a> could  easily be built on the `pry-remote-em` base.
 
-One limitation of `pry-remote-em` at the moment is the lack of pry-nav support, but i'm sure this can be added in the future.
+One limitation of `pry-remote-em` at the moment is the lack of pry-nav support, but this will be added soon.
 
 Starting the pry-remote-em server:
 
-```ruby
+[source language="ruby"]
 require 'pry-remote-em/server'
 
 class Foo
@@ -77,91 +82,58 @@ class Foo
 end
 
 EM.run { Foo.new 10, 20 }
-```
+[/source]
 
 And similar to pry-remote, we  connect using the `pry-remote-em` executable.
-<h2>pry-stack_explorer</h2>
-Author: <a href="https://github.com/banister">banisterfiend</a>
+<h2>Error consoles</h2>
+As discussed in Avdi's <a href="http://avdi.org/devblog/2010/01/18/hammertime/">blog post</a> the Lisp and Smalltalk communities have great tools for debugging exceptions. Instead of their programs dying from an unrescued exception, they are presented with an interactive console and given an opportunity to correct the problem.
 
-Ruby versions: 1.9.2+ MRI
+Avdi's nifty <a href="https://github.com/avdi/hammertime">Hammertime</a> gem is one attempt to bring this functionality to Ruby, Pry-exception_explorer is another. Pry-exception_explorer is particularly powerful as it's enhanced by an <a href="https://github.com/banister/binding_of_caller">aggressive C extension</a> and comes with all the Pry accoutrements.
 
-<a href="https://github.com/pry/pry-stack_explorer">Pry-stack_explorer</a>  is a powerful plugin that enables navigation of your program's  call-stack. From the point a Pry session is started, you can move up the stack through parent frames, examine state, and even evaluate code. Unlike some other debuggers, pry-stack_explorer incurs no runtime cost and enables navigation right up the call-stack to the birth of the program.
+A specialized version of Pry-exception_explorer for failing tests, called Plymouth is also available.
+<h3><a href="https://github.com/pry/pry-exception_explorer">Pry-exception_explorer</a></h3>
+When an exception is raised it is intercepted and  a Pry session started. The binding for the session is the context where the exception was raised, so the user gets access to all state at the error site. Further,  the user can walk the exception's entire call-stack to isolate the precise cause of the error.
 
-Together with the <a href="https://github.com/nixme/pry-nav">pry-nav</a> plugin, it should provide the user with a fairly complete and fast (much faster than <a href="https://github.com/mark-moseley/ruby-debug">ruby-debug</a>) debugging experience in Ruby 1.9.2+ MRI. Pry-stack_explorer provides the <a href="https://gist.github.com/ed0cd3c299ddbd912e6d">show-stack</a>, <a href="https://gist.github.com/ed0cd3c299ddbd912e6d">frame</a>, <a href="https://gist.github.com/56275912f7e51a7dbb9a">up,</a> and <a href="https://gist.github.com/56275912f7e51a7dbb9a">down</a> commands:
+Another feature of pry-exception_explorer is the ability to define exactly when it's triggered. This can be as simple as specifying an exception type, or as sophisticated as an assertion over the entire state of the call-stack. Rudimentary support for some C-level exceptions is also provided and activated with a command line switch.
 
-```ruby
-[1] (pry) main: 0> show-stack
+In the example below, we configure a call-stack assertion so that Pry starts when an ArgumentError is raised, but only if the exception context is an instance of MyClass and the parent's context is an instance of MyCallingClass:
 
-Showing all accessible frames in stack (5 in total):
---
-=> #0 [method] gamma <Object#gamma()>
- #1 [method] beta <Object#beta()>
- #2 [method] alpha <Object#alpha()>
- #3 [eval] <main>
- #4 [top] <main>
-```
-<h2>pry-exception_explorer</h2>
-Author: <a href="https://github.com/banister">banisterfiend</a>
-
-Ruby versions: 1.9.2+ MRI
-
-<a href="https://github.com/pry/pry-exception_explorer">Pry-exception_explorer</a>  is an interactive error console for MRI Ruby 1.9.2+ inspired by the <a href="https://github.com/avdi/hammertime">Hammertime</a> gem, which was in turn inspired by consoles found in the Lisp and Smalltalk environments.
-
-Unlike the Hammertime gem, we are dropped into the actual context of the exception (with full access to local state) and can even walk the stack (using pry-stack_explorer, discussed above) to isolate the cause of the exception. Rudimentary support for some C-level exceptions is also provided and activated with a command line switch.
-
-Another feature of pry-exception_explorer is the ability to define exactly when it kicks-in. This can be as simple as specifying an exception type, or as sophisticated as an assertion over the entire state of the stack. The <a href="https://github.com/banister/plymouth">Plymouth</a> gem (discussed later) works by defining a number of stack assertions for each of the testing libraries it supports.
-
-In the example below, we configure a stack assertion so that exception explorer starts when an ArgumentError is raised, but only if the exception context is an instance of MyClass and the parent's context is an instance of MyCallingClass:
-
-```ruby
+[source language="ruby"]
 EE.intercept do |frame, ex|
-  ex.is_a?(ArgumentError) && frame.klass.is_a?(MyClass)) &&
-  frame.prev.klass.is_a?(MyCallingClass)
+  ex.is_a?(ArgumentError) && frame.klass == MyClass &&
+  frame.prev.klass == MyCallingClass
 end
-```
-<h2>Ryanf</h2>
-Author: Mr and Mrs Fitzgerland
+[/source]
 
-This one smiles as he talks; behind his eyes
-he sits in fields, huge expanse of sky overhead. He follows you
-down logical corridors, to the ends of hallways, probing the strength
-of your convictions, flinging up knots of sophistry to be
-disentangled. At the end of each corridor, he shrugs and leaves you.
-<h2>Asher</h2>
-Author: Mr and Mrs Haig
+Pry-exception_explorer has proved to be a very powerful and useful gem, often obviating the need for a bona fide debugger. For a quick demo of it in action check out the following <a href="http://vimeo.com/36061298">mini screencast</a>.
+<h3><a href="http://github.com/banister/plymouth">Plymouth</a></h3>
+Plymouth is a specialized error console designed for failing tests. When a test fails, a Pry session starts in the context of the failure. Plymouth also gives you an opportunity to edit the failing test code on disk with the `edit --current` command.
 
-This one is a glass-bead game player. He has worked
-out the harmony between the disciplines; he bridges great tracts of
-knowledge with weird epigrams. Every argument is a sub-text for
-the text he is creating; he takes the form of your argument and draws
-parallels with the leaf structure of lillies.
-<h2>Cirwin</h2>
-Author: Mr and Mrs Irwin
+Plymouth is also illustrative of the power of pry-exception_explorer, its functionality is implemented using the pry-exception_explorer API, indeed the following code is all that's required to intercept failing tests on RSpec:
 
-This one is a poet - to him it is a game. He is a master of technique; when argued
-into a corner, he conflates the entire argument into a metaphor for
-his point. He makes absurd analogies and claims: there has only ever
-been one argument, that between silence and speech, and it is
-unutterable.
-<h2>Envygeeks</h2>
-Author: Mr and Mrs Bedwell
+[source language="ruby"]
+EE.intercept do |frame, ex|
+  if ex.class.name =~ /RSpec::Expectations::ExpectationNotMetError/
+    message = ex.message
+    true
+  else
+    false
+  end
+end.skip_until do |frame|
+  frame.klass.name =~ /RSpec::Core::ExampleGroup::Nested/
+end
+[/source]
+<div></div>
+<div>Plymouth currently supports the RSpec, Bacon and MiniTest libraries, support for other libraries is coming soon.</div>
+<div></div>
+<h2>What's next for Pry?</h2>
+The projects described above represent a generous slice of the Pry universe, but there's still a lot more out there. Plugins for <a href="https://github.com/pry/pry-coolline">live syntax highlighting</a>, <a href="https://github.com/rweng/pry-rails">Rails integration</a> and <a href="https://github.com/envygeeks/pry-vterm_aliases">bash alias integration</a> to name just a few; the Pry ecosystem is expanding at an impressive rate. Pry-exception_explorer and Plymouth demonstrate it's possible to incorporate a level of Smalltalk-style interactivity into the ordinary Ruby development workflow, and we intend to take this even further.
 
-This one is dark and smokes, he moves with an
-air of danger. His eyes are quick and sad: his public stare meets your
-private gaze. He is terse and dramatic, talks quickly, rents open
-language like a wound, demands definitions, and frowns frequently.
-<h2>Epitron</h2>
-This one is small and intense; his vocabulary is the
-archaeology of everyone he admires. Certain themes recur, sentence
-structures repeat, he stops meeting your gaze - you see the jagged
-outline of a neurosis.
+The ultimate goal of the Pry project is to make REPL-driven development a reality for the Ruby language and to get as close as possible to the Smalltalk model as we can without the Smalltalk 'image'. Indeed, a GUI front-end for Pry is also in the planning stage.
 
-<h2>Fowl</h2>
-Then there is you- bored and luscious, one leg crossed over the other, flushed and licking your lips. Come home with me.
+Pry has been a huge amount of work over the last year or so, but good progress has been made. Multi-user Pry sessions, full debugging functionality, and remote sessions are now a reality.
+<h2>We need your help</h2>
+If you would like to see the Pry project come to fruition please consider making a <a href="http://www.pledgie.com/campaigns/15899">monetary donation</a>, Pry has a very small core team and working on Pry takes up a substantial portion of their time! With a bit of funding the project can develop at a faster rate and with a higher degree of polish. Alternatively, if your company would like to be more officially associated with the project through sponsorship, this is very welcome too: please <a href="https://github.com/banister">contact the project maintainer</a> to arrange this.
 
-<h2>pry-rails</h2>
-<h2>pry-doc</h2>
-<h1>Spinoffs</h1>
-<h2>Plymouth</h2>
-<h2>pry_debug</h2>
-<h2>binding_of_caller</h2>
+Thanks!
+<h2></h2>
