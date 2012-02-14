@@ -199,7 +199,7 @@ for other libraries is coming soon.
 
 The projects described above represent a generous slice of the Pry universe, but
 there's still a lot more out there—plugins for [live syntax
-highlighting][coolline], [Rails integration][pry-rails], and <a [bash alias
+highlighting][coolline], [Rails integration][pry-rails], and [bash alias
 integration][bash alias], to name just a few. The Pry ecosystem is expanding at
 an impressive rate.
 
