@@ -13,7 +13,7 @@
 
 [Back to Main Menu](/pry/pry/wiki)
 
-<a name="awesome_print">
+<a name="awesome_print"></a>
 ### How can I use awesome_print with Pry?
 If you miss awesome_print's way of formatting output, here's how you can use it in place of the formatting which comes with pry.
 
@@ -39,11 +39,11 @@ rescue LoadError => err
 end
 ```
 
-<a name="readline_threads">
+<a name="readline_threads"></a>
 ### Threads don't work, what's wrong?
 Some systems (Mac OS X in particular) use Editline instead of GNU Readline. The Ruby Readline library currently has an issue when compiled with the Editline library which makes it block all threads rather than just the one calling Readline.readline() (it blocks while holding the global VM lock, preventing other threads from acquiring it). This can be fixed by installing GNU Readline and then either reinstalling Ruby or going into the install folder and rebuilding the readline extension, or by simply using https://github.com/luislavena/rb-readline, a pure-Ruby implementation of Readline that does not suffer the threading issue.
 
-<a name="readline">
+<a name="readline"></a>
 ### How can I get readline support (ctrl+r etc) for Pry in OSX?
 Technically for OSX you don't need readline, and we'll focus on using libedit which OSX comes with instead.
 
@@ -64,7 +64,7 @@ Finally, Pry does work with rb-readline, a pure Ruby implementation of Readline 
 Ref: https://github.com/luislavena/rb-readline
 
 
-<a name="clear_screen">
+<a name="clear_screen"></a>
 ### How do I clear the screen in a Pry session?
 
 You can use Pry's [shell integration features](https://github.com/pry/pry/wiki/Shell-Integration) to accomplish this:
@@ -81,7 +81,7 @@ In Windows systems:
 pry(main)> .cls
 ```
 
-<a name="hirb">
+<a name="hirb"></a>
 ### How can I use the Hirb gem with Pry?
 
 To use [Hirb](https://github.com/cldwalker/hirb) with Pry add the following code to your `.pryrc` file:
@@ -126,7 +126,7 @@ Pry.config.print = proc do |output, value|
   Hirb::View.view_or_page_output(value) || old_print.call(output, value)
 end
 ```
-<a name="pow">
+<a name="pow"></a>
 ### How can I use Pry with [pow](http://pow.cx/)?
 
 Pry now supports remote sessions with the [pry-remote](https://github.com/mon-ouie/pry-remote) gem. 
@@ -135,7 +135,7 @@ After installing `pry-remote` and requiring it in your code simply use `binding.
 
 <a href="#Back_to_top">Back to top</a>
 
-<a name="source_location">
+<a name="source_location"></a>
 ### How can I use show-method with ruby 1.8.7?
 
 Unfortunately MRI 1.8.7 doesn't support the API that pry needs to find the source code of all methods in Ruby 1.8.7. You can get round this by either using [Ruby Enterprise Edition](http://www.rubyenterpriseedition.com/), or by installing the [ruby18_source_location](http://github.com/ConradIrwin/ruby18_source_location) gem.
@@ -150,7 +150,7 @@ This should fix `show-method` and `show-doc` for methods defined in the REPL, an
 
 <a href="#Back_to_top">Back to top</a>
 
-<a name="delete_key" />
+<a name="delete_key"></a>
 ### Why is `~` printed when I type the `delete` key ?
 
 #### iTerm2
