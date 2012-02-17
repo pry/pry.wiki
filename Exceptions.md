@@ -1,7 +1,7 @@
 Exception handling
 ==================
 
-<a name="Back_to_top">
+<a name="Back_to_top"></a>
 ### Quick Menu:
 
 * <a href="#__ex__">The `_ex_` local variable.</a>
@@ -17,7 +17,7 @@ Exception handling
 
 Pry catches most of the exceptions that your code raises so that you have time to work out what went wrong and fix the problem.
 
-<a name="__ex__">
+<a name="__ex__"></a>
 ### The `_ex_` local variable
 
 Pry gives you access to the most recently caught exception in a local variable called `_ex_`. Unlike Ruby's builtin `$!`, this persists until another exception is raised, so can be used for detailed digging.
@@ -39,7 +39,7 @@ For example:
 
 <a href="#Back_to_top">Back to top</a>
 
-<a name="cat___ex">
+<a name="cat___ex"></a>
 ### Using the `cat --ex` command
 
 In addition to giving you easy access to the backtrace, Pry can also show you the actual code that caused problems. This is done with the `--ex` argument to the [cat command](Shell-Integration#wiki-Cat).
@@ -95,7 +95,7 @@ It's now clear why the exception happened, and exactly what I need to do to fix 
 
 <a href="#Back_to_top">Back to top</a>
 
-<a name="Exception_window_size">
+<a name="Exception_window_size"></a>
 #### Configuring `cat --ex`
 
 [`cat --ex`](#cat___ex) usually shows five lines of context before, and five lines of context after the exception. You can override this by setting [`Pry.config.exception_window_size`](Customization-and-configuration#wiki-Config_exception_window_size) in your [~/.pryrc](Pry-rc).
@@ -110,7 +110,7 @@ This will show you a total of 21 lines of context: 10 before, 10 after and the a
 
 <a href="#Back_to_top">Back to top</a>
 
-<a name="edit___ex">
+<a name="edit___ex"></a>
 ### Using the `edit --ex` command
 
 In the previous section, we saw how `cat --ex` can be used to show you how the error came about. In that case it was because we used the library wrong. Sometimes however, the problem is caused by the code being called. In that case we want to be able to fix the code as quickly as possible.
@@ -130,7 +130,7 @@ Just like with `cat --ex`, if you provide a number to `edit --ex N` it will jump
 
 <a href="#Back_to_top">Back to top</a>
 
-<a name="Exception_handler">
+<a name="Exception_handler"></a>
 ### Customising the Exception handler
 
 By default when Pry catches an exception, it doesn't show you very much information — it only includes the message, and the first line of the backtrace. If you'd prefer to see more information without having to use additional commands, you can override [`Pry.config.exception_handler`](Customization-and-configuration#wiki-Config_exception) in your [~/.pryrc](Pry-rc).
@@ -160,7 +160,7 @@ The other thing to remember is that you need to call `output.puts`, the return v
 
 <a href="#Back_to_top">Back to top</a>
 
-<a name="Exception_whitelist">
+<a name="Exception_whitelist"></a>
 ### Configuring which exceptions are caught
 
 Pry tries to be clever about which exceptions are caught. While it tries to catch everything that your program might throw by accident, it tries not to catch exceptions that are thrown deliberately. The most obvious example of a deliberate exception is `SystemExit`, which is thrown when you call `Kernel#exit`, though Pry also allows all `SignalException`s to be passed through so that you can run the UNIX `kill` command on instances of Pry.
