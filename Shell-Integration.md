@@ -7,6 +7,7 @@
 * <a href="#Shell_mode">Shell mode</a>
 * <a href="#Cat">The `cat` command</a>
 * <a href="#File_dir_locals">The \_file\_ and \_dir\_ locals</a>
+* <a href="#Gem_cd">The `gem-cd command</a>
 
 [Back to Main Menu](https://github.com/pry/pry/wiki)
 
@@ -157,5 +158,22 @@ From: /Users/john/blah.rb @ line 7
 Some commands such as `show-method`, `show-doc`, `show-command`, `stat` and `cat` update the `_file_` and `_dir_` local variables after they run. These locals are especially useful when interpolated into shell commands. 
 
 For more information see the [Special locals](https://github.com/pry/pry/wiki/Special-Locals#wiki-Last_file_and_dir) section.
+
+<a name="Gem_cd">
+### The `gem-cd` command
+
+Change the current working directory to the directory of the given gem. Useful when used in conjunction with <a href="#Execute_shell_commands">shell commands</a>.
+
+Example:
+
+```
+[1] (pry) main: 0> .pwd
+/Users/john/ruby/projects/pry-exception_explorer
+[2] (pry) main: 0> gem-cd slop
+/Users/john/.rvm/gems/ruby-1.9.3-p125/gems/slop-2.4.4
+[3] (pry) main: 0> .pwd
+/Users/john/.rvm/gems/ruby-1.9.3-p125/gems/slop-2.4.4
+[4] (pry) main: 0> 
+```
 
 <a href="#Back_to_top">Back to the top</a>
