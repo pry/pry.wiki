@@ -170,7 +170,6 @@ Example:
 [1] (pry) main: 0> .pwd
 /Users/john/ruby/projects/pry-exception_explorer
 [2] (pry) main: 0> gem-cd slop
-/Users/john/.rvm/gems/ruby-1.9.3-p125/gems/slop-2.4.4
 [3] (pry) main: 0> .pwd
 /Users/john/.rvm/gems/ruby-1.9.3-p125/gems/slop-2.4.4
 [4] (pry) main: 0> 
