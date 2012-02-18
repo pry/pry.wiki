@@ -10,6 +10,7 @@ Exception handling
 * <a href="#edit___ex">Using the `edit --ex` command.</a>
 * <a href="#Exception_handler">Customising the exception handler.</a>
 * <a href="#Exception_whitelist">Configuring which exceptions are caught.</a>
+* <a href="#Exception_explorer">The pry-exception_explorer plugin.</a>
 
 [Back to Main Menu](https://github.com/pry/pry/wiki)
 
@@ -172,5 +173,14 @@ Pry.config.exception_whitelist = [SignalError, SystemExit, NoMemoryError]
 ```
 
 If you find a class of exception that you think Pry should not catch by default, please open a [bug report](/pry/pry/issues) and let us know.
+
+<a name="Exception_explorer">
+### The pry-exception_explorer plugin
+
+pry-exception_explorer is an interactive error console for MRI Ruby 1.9.2+ inspired by the Hammertime gem, which was in turn inspired by consoles found in the Lisp and Smalltalk environments. pry-exception_explorer is a plugin for the Pry REPL.
+
+Using pry-exception_explorer we can automatically pull up a Pry session at the point an exception arises and use Pry to inspect the state there to debug (and fix) the problem. 
+
+See the [pry-exception_explorer](https://github.com/pry/pry-exception_explorer) project for more information.
 
 <a href="#Back_to_top">Back to top</a>
