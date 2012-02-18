@@ -162,7 +162,7 @@ For more information see the [Special locals](https://github.com/pry/pry/wiki/Sp
 <a name="Gem_cd">
 ### The `gem-cd` command
 
-Change the current working directory to the directory of the given gem. Useful when used in conjunction with <a href="#Execute_shell_commands">shell commands</a>.
+Change the current working directory to the directory of a given gem. Useful when used in conjunction with <a href="#Execute_shell_commands">shell commands</a>.
 
 Example:
 
