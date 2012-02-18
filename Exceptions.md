@@ -177,9 +177,9 @@ If you find a class of exception that you think Pry should not catch by default,
 <a name="Exception_explorer">
 ### The pry-exception_explorer plugin
 
-For much more powerful exception handling, look into the `pry-exception_explorer` plugin. pry-exception_explorer is an interactive error console for MRI Ruby 1.9.2+ inspired by the Hammertime gem, which was in turn inspired by consoles found in the Lisp and Smalltalk environments. pry-exception_explorer is a plugin for the Pry REPL.
+For much more powerful exception handling, look into the `pry-exception_explorer` plugin:
 
-Using pry-exception_explorer we can automatically pull up a Pry session at the point an exception arises and use Pry to inspect the state there to debug (and fix) the problem. 
+When your program raises an exception, pry-exception_explorer intercepts it and starts a Pry session in the context where the exception was raised. The user has access to all state at the error site. Furthermore, the user can walk up the exception’s entire backtrace, evaluating arbitrary code at each level, to isolate the precise cause of the error.
 
 See the [pry-exception_explorer](https://github.com/pry/pry-exception_explorer) project for more information.
 
