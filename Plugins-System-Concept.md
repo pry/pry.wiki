@@ -5,7 +5,7 @@ Over the last month I have dreamed of a more robust plugin system that would try
 * Plugins load regardless of of start type. require 'pry' will load the plugins.
 * Plugins gemspecs merge with plugins plugin information.
 * Plugins use define_plugin to tell about the plugin this includes the gem-name, description and version.
-* Plugins are clearly separate themselves if user plugins allowing further documentation organization.
+* Plugins are clearly separate themselves from user plugins allowing further documentation organization.
 * Plugin exclusion now accepts an array or a string of comma separated plugins. It's no longer all or none.
 
 In order for plugins to switch from Legacy to new they need not modify very much at all.  If they include singleton they can even stay that we since we rescue for that too.  To modify yourself for the new plugin system you only need to make 4 small changes.  Remove VERSION or version, add define_method with `gem-name, your_description, version` you don't even need a description you can just do `gem-name, version`.
