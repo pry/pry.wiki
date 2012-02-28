@@ -130,3 +130,9 @@ Author: <a href="https://github.com/ConradIrwin">Conrad Irwin</a>
 Ruby versions: all
 
 <a href="https://github.com/ConradIrwin/pry-syntax-hacks">Pry-syntax-hacks</a> adds some syntactic sugar to Pry. Most usefully it allows you to look at instance variables of objects: `user.@password`, call private/protected methods on objects: `user.!hash_password('test')`. It also lets you access methods: `passwords.map user.&hash_password`, and access variables in previously active pry bindings (a.la. `cd`): `puts ../a`.
+
+<h2>pry-em</h2>
+Author:  <a href="https://github.com/ConradIrwin">Conrad Irwin</a>
+Ruby versions: all
+
+<a href="https://github.com/ConradIrwin/pry-em">Pry-em</a> adds an `em:` command which allows you to run code in an <a href="http://rubyeventmachine.com/">EventMachine</a> context. It also waits for asynchronous operations to complete, and binds to the `callback` and `errback` of deferrables.
