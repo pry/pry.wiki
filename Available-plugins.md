@@ -56,12 +56,11 @@ Foo.new 10, 20
 Author: <a href="https://github.com/simulacre">simulacre</a>
 Ruby versions: 1.9.2+ MRI
 
-<a href="https://github.com/simulacre/pry-remote-em">Pry-remote-em</a> is a very sophisticated EventMachine-based alternative to pry-remote. It adds user
+<a href="https://github.com/simulacre/pry-remote-em">Pry-remote-em</a> is a sophisticated EventMachine-based alternative to pry-remote. It adds user
 authentication and SSL support along with tab-completion and paging. It also allows multiple clients to connect to the same server, and multiple servers
-to run on the same computer and even within the same process. `pry-remote-em` is one of the most exciting projects in the Pry ecosystem, it opens up
+to run on the same computer and even within the same process. `pry-remote-em` is one of the most exciting projects in the Pry ecosystem, as it opens up
 possibilities for multi-user remote-debugging/exploration, as well as educational applications. It is also just fun to interact with other programmers in
-a live environment, indeed a Ruby variant of the game <a href="http://en.wikipedia.org/wiki/Core_War">core war</a> could  easily be built on the
-`pry-remote-em` base. One limitation of `pry-remote-em` at the moment is the lack of pry-nav support, but i'm sure this can be added in the future.
+a live environment. One limitation of `pry-remote-em` at the moment is the lack of pry-nav support, but this will be added in the future.
 
 Starting the pry-remote-em server:
 
