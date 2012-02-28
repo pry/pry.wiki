@@ -124,3 +124,9 @@ Author: <a href="https://github.com/envygeeks">EnvyGeeks</a>
 Ruby versions: 1.8.7+, 1.9+
 
 Pry-VTerm_Aliases brings your bash and zsh aliases into Pry as known shell commands.
+
+<h2>pry-syntax-hacks</h2>
+Author: <a href="https://github.com/ConradIrwin">Conrad Irwin</a>
+Ruby versions: all
+
+<a href="https://github.com/ConradIrwin/pry-syntax-hacks">Pry-syntax-hacks</a> adds some syntactic sugar to Pry. Most usefully it allows you to look at instance variables of objects: `user.@password`, call private/protected methods on objects: `user.!hash_password('test')`. It also lets you access methods: `passwords.map user.&hash_password`, and access variables in previously active pry bindings (a.la. `cd`): `puts ../a`.
