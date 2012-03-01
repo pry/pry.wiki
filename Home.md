@@ -56,7 +56,7 @@ Thanks!
 **Further Resources**
 
 * [[FAQ]]
-* [[List of Available Plugins]]
+* [[Available Plugins]]
 * [[Contributing]]
 * [Pry website](http://pry.github.com)
 * [API docs (YARD)](http://rdoc.info/github/pry/pry/master/file/README.markdown)
