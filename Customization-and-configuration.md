@@ -419,7 +419,7 @@ not just stdout.
 <a name="Config_exception_window_size">
 ### The exception window size
 
-`Pry.config.exception_window_size` tells Pry how many lines `cat --ex` should show before and after the line that raised an Exception.
+`Pry.config.default_window_size` tells Pry how many lines `cat --ex` should show before and after the line that raised an Exception.
 
 **Default value:** `5`
 
