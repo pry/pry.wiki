@@ -74,9 +74,7 @@ cache stores full *expressions* not just lines of code. The size of the `_in_` a
 Note that in the examples below the input/output cache index is displayed on the far left; some prompts have this by default, such as the `Pry::NAV_PROMPT`
 
 If we want to  replay an expression from the `_in_`
-cache it is best to use the <a href="#Play">play</a>  command. We use
-it like this: `play _in_[5]`. We do NOT interpolate the
-expression into the command.
+cache it is best to use the <a href="#Play">play</a>  command. We use it like this: `play -i 5`. 
 
 Example: The `_out_` cache. 
 
@@ -97,7 +95,7 @@ Example: The `_in_` cache.
 [5] pry(main)*   puts "come back to me brutal, empty room"
 [5] pry(main)*   puts "thin byzantine face"
 [5] pry(main)* end;  
-[6] pry(main)> play _in_[5] --lines 2..3
+[6] pry(main)> play -i 5 --lines 2..3
 come back to me brutal, empty room
 thin byzantine face
 => nil
