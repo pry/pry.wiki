@@ -177,10 +177,6 @@ If you find a class of exception that you think Pry should not catch by default,
 <a name="Exception_explorer">
 ### The pry-exception_explorer plugin
 
-For much more powerful exception handling, look into the `pry-exception_explorer` plugin:
-
-When your program raises an exception, pry-exception_explorer intercepts it and starts a Pry session in the context where the exception was raised. The user has access to all state at the error site. Furthermore, the user can walk up the exception’s backtrace, evaluating arbitrary code at each level, to isolate the precise cause of the error.
-
-See the [pry-exception_explorer](https://github.com/pry/pry-exception_explorer) project for more information.
+For much more powerful exception handling, look into the [pry-exception_explorer](https://github.com/pry/pry-exception_explorer) plugin.
 
 <a href="#Back_to_top">Back to top</a>
