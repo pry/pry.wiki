@@ -163,6 +163,17 @@ pry(main)>
 
 The `play` command enables you to replay code from files and methods as if they were entered directly in the Pry REPL. When `play` is passed the `-m` switch a valid method name must be given (in `ri` method syntax), when the `-m` switch is combined with the `--open` switch then the entire method is replayed except for the final line, effectively leaving it 'open' for modification using `amend-line`. Alternatively when the `-f` switch is used a valid file name must be provided. The optional `--lines A..B` option can be supplied which selects the line (or range of lines) to play from the given source.
 
+The following options are supported:
+
+*    `-m`        Play a method's source.
+*    `-d`        Play a method's documentation.
+*    `-c`        Play a command's source.
+*    `-f`        Play a file.
+*    `-l`        Only play a subset of lines.
+*    `-i`        Play entries from Pry's input expression history. Takes an index or range.
+*    `-o`        When used with the -m switch, it plays the entire method except the last line, leaving the method definition "open". `amend-line` can then be used to modify the method.
+*    `-h`, `--help`         Show this message.
+
 This command is quite powerful and there are many use-cases. Some include:
 
 Stitching together new methods from bits and pieces of other methods:
@@ -236,7 +247,6 @@ accessible from the `_in_` and `_out_` locals respectively.
 For more information see the [Special locals](https://github.com/pry/pry/wiki/Special-Locals#wiki-In_and_out) section.
 
 <a href="#Back_to_top">Back to the top</a>
-
 
 
 
