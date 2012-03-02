@@ -99,12 +99,12 @@ It's now clear why the exception happened, and exactly what I need to do to fix 
 <a name="Exception_window_size"></a>
 #### Configuring `cat --ex`
 
-[`cat --ex`](#cat___ex) usually shows five lines of context before, and five lines of context after the exception. You can override this by setting [`Pry.config.exception_window_size`](Customization-and-configuration#wiki-Config_exception_window_size) in your [~/.pryrc](Pry-rc).
+[`cat --ex`](#cat___ex) usually shows five lines of context before, and five lines of context after the exception. You can override this by setting `Pry.config.default_window_size` in your [~/.pryrc](Pry-rc).
 
 For example:
 
 ```ruby
-Pry.config.exception_window_size = 10
+Pry.config.default_window_size = 10
 ```
 
 This will show you a total of 21 lines of context: 10 before, 10 after and the actual line contained within the exception's backtrace.
