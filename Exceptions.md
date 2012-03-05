@@ -5,6 +5,7 @@ Exception handling
 ### Quick Menu:
 
 * <a href="#__ex__">The `_ex_` local variable.</a>
+* <a href="#wtf">Using the `wtf?` command.</a>
 * <a href="#cat___ex">Using the `cat --ex` command.</a>
 * <a href="#Exception_window_size">Configuring `cat --ex`.</a>
 * <a href="#edit___ex">Using the `edit --ex` command.</a>
@@ -40,6 +41,39 @@ For example:
 
 <a href="#Back_to_top">Back to top</a>
 
+<a name="wtf">
+### Using the `wtf?` command
+
+As an alternative to using `_ex_.backtrace` you can use the `wtf` command to display a few lines of the backtrace for the most recent exception. If you want to see more lines, add more question marks or exclamation marks:
+
+```
+[25] (pry) main: 0> wtf?!
+Exception: NameError: undefined local variable or method `sdf' for main:Object
+--
+ 0: (pry):17:in `<main>'
+ 1: /Users/john/.rvm/gems/ruby-1.9.3-p125/gems/pry-0.9.8.3/lib/pry/pry_instance.rb:251:in `eval'
+ 2: /Users/john/.rvm/gems/ruby-1.9.3-p125/gems/pry-0.9.8.3/lib/pry/pry_instance.rb:251:in `re'
+ 3: /Users/john/.rvm/gems/ruby-1.9.3-p125/gems/pry-0.9.8.3/lib/pry/pry_instance.rb:218:in `rep'
+ 4: /Users/john/.rvm/gems/ruby-1.9.3-p125/gems/pry-0.9.8.3/lib/pry/pry_instance.rb:202:in `block (2 levels) in repl'
+ 5: /Users/john/.rvm/gems/ruby-1.9.3-p125/gems/pry-0.9.8.3/lib/pry/pry_instance.rb:201:in `loop'
+ 6: /Users/john/.rvm/gems/ruby-1.9.3-p125/gems/pry-0.9.8.3/lib/pry/pry_instance.rb:201:in `block in repl'
+ 7: /Users/john/.rvm/gems/ruby-1.9.3-p125/gems/pry-0.9.8.3/lib/pry/pry_instance.rb:200:in `catch'
+ 8: /Users/john/.rvm/gems/ruby-1.9.3-p125/gems/pry-0.9.8.3/lib/pry/pry_instance.rb:200:in `repl'
+ 9: /Users/john/.rvm/gems/ruby-1.9.3-p125/gems/pry-0.9.8.3/lib/pry/pry_class.rb:136:in `start'
+10: /Users/john/.rvm/gems/ruby-1.9.3-p125/gems/pry-0.9.8.3/lib/pry/cli.rb:150:in `block in <top (required)>'
+11: /Users/john/.rvm/gems/ruby-1.9.3-p125/gems/pry-0.9.8.3/lib/pry/cli.rb:59:in `call'
+12: /Users/john/.rvm/gems/ruby-1.9.3-p125/gems/pry-0.9.8.3/lib/pry/cli.rb:59:in `block in parse_options'
+13: /Users/john/.rvm/gems/ruby-1.9.3-p125/gems/pry-0.9.8.3/lib/pry/cli.rb:59:in `each'
+14: /Users/john/.rvm/gems/ruby-1.9.3-p125/gems/pry-0.9.8.3/lib/pry/cli.rb:59:in `parse_options'
+15: /Users/john/.rvm/gems/ruby-1.9.3-p125/gems/pry-0.9.8.3/bin/pry:16:in `<top (required)>'
+16: /Users/john/.rvm/gems/ruby-1.9.3-p125/bin/pry:19:in `load'
+17: /Users/john/.rvm/gems/ruby-1.9.3-p125/bin/pry:19:in `<main>'
+[26] (pry) main: 0>  
+```
+
+To see the entire backtrace, pass the -v/--verbose flag, e.g: `wtf -v`
+
+<a href="#Back_to_top">Back to top</a>
 <a name="cat___ex"></a>
 ### Using the `cat --ex` command
 
@@ -93,6 +127,8 @@ This is partly useful, I know now that the code I'm calling is explicitly expect
 It's now clear why the exception happened, and exactly what I need to do to fix it.
 
 <small>HINT: If you're having problems with the standard library, you should probably use the [show-doc command](Documentation-browsing#wiki-Show_doc) command to read up on what you're doing wrong! In this case `show-doc Set#initialize` tells me it should take an `Enumerable`, not a number.</small>
+
+This command can also be used in concert with the `wtf?` comman. Use `wtf?` to show the backtrace and `cat --ex N` to show more context for a particular frame.
 
 <a href="#Back_to_top">Back to top</a>
 
