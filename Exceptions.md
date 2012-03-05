@@ -44,7 +44,7 @@ For example:
 <a name="wtf">
 ### Using the `wtf?` command
 
-As an alternative to using `_ex_.backtrace` you can use the `wtf` command to display a few lines of the backtrace for the most recent exception. If you want to see more lines, add more question marks or exclamation marks:
+As an alternative to using `_ex_.backtrace` you can use the `wtf?` command to display a few lines of the backtrace for the most recent exception. If you want to see more lines, add more question marks or exclamation marks:
 
 ```
 [25] (pry) main: 0> wtf?!
