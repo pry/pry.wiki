@@ -128,7 +128,7 @@ It's now clear why the exception happened, and exactly what I need to do to fix 
 
 <small>HINT: If you're having problems with the standard library, you should probably use the [show-doc command](Documentation-browsing#wiki-Show_doc) command to read up on what you're doing wrong! In this case `show-doc Set#initialize` tells me it should take an `Enumerable`, not a number.</small>
 
-This command can also be used in concert with the `wtf?` comman. Use `wtf?` to show the backtrace and `cat --ex N` to show more context for a particular frame.
+This command can also be used in concert with the `wtf?` command. Use `wtf?` to show the backtrace and `cat --ex N` to show more context for a particular frame.
 
 <a href="#Back_to_top">Back to top</a>
 
