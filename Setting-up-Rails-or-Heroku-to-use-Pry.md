@@ -88,7 +88,7 @@ Add this line to your gemfile:
 
 See the [pry-rails](https://github.com/rweng/pry-rails) project page for more information.
 
-<a name="#rails32up"></a>
+<a name="rails32up"></a>
 ### A minor fix needed on Rails 3.2+
 
 You may find that the console helpers (`reload!` et al.) are missing from pry in Rails 3.2+
