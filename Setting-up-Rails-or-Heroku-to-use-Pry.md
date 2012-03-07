@@ -91,9 +91,7 @@ See the [pry-rails](https://github.com/rweng/pry-rails) project page for more in
 <a name="rails32up"></a>
 ### A minor fix needed on Rails 3.2+
 
-You may find that the console helpers (`reload!` et al.) are missing from pry in Rails 3.2+
-
-As a workaround, add something like this to your `.pryrc`:
+You may find that the console helpers (`reload!` et al.) are missing from pry in Rails 3.2+ if you are not using the `pry-rails` gem. As a workaround, add something like this to your `.pryrc`:
 
 ```rails
 if defined?(Rails) && Rails.env
