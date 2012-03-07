@@ -6,9 +6,9 @@
 * <a href="#with_gemfile">With Pry in your Gemfile</a>
 * <a href="#without_gemfile">Without Pry in your Gemfile</a>
 * <a href="#pry_rails">With the pry-rails plugin (Rails >= 3 only)</a>
+* <a href="#rails32up">Rails 3.2+ fix</a>
 * <a href="#with_irbfile">With ~/.irbrc file</a>
 * <a href="#heroku">On Heroku</a>
-* <a href="#rails32up">Rails 3.2+ fix</a>
 
 ### Overview
 This page will show you how to configure your Rails application to use Pry instead of IRB.
@@ -88,6 +88,19 @@ Add this line to your gemfile:
 
 See the [pry-rails](https://github.com/rweng/pry-rails) project page for more information.
 
+<a name="#rails32up"></a>
+### A minor fix needed on Rails 3.2+
+
+You may find that the console helpers (`reload!` et al.) are missing from pry in Rails 3.2+
+
+As a workaround, add something like this to your `.pryrc`:
+
+```rails
+if defined?(Rails) && Rails.env
+  extend Rails::ConsoleMethods
+end
+```
+
 <a name="with_irbfile"></a>
 ### With ~/.irbrc file 
 
@@ -138,19 +151,6 @@ then
 else
   /usr/local/bin/heroku $@
 fi
-```
-
-<a name="#rails32up"></a>
-### A minor fix needed on Rails 3.2+
-
-You may find that the console helpers (`reload!` et al.) are missing from pry in Rails 3.2+
-
-As a workaround, add something like this to your `.pryrc`:
-
-```rails
-if defined?(Rails) && Rails.env
-  extend Rails::ConsoleMethods
-end
 ```
 
 <a href="#Back_to_top">Back to the top of the page</a>
