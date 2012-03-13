@@ -10,6 +10,7 @@
 * <a href="#Hist_grep">The `grep` option</a>
 * <a href="#Hist_tail">The `tail` option</a>
 * <a href="#Hist_head">The `head` option</a>
+* <a href="#Hist_no_numbers">The `no-numbers` option</a>
 * <a href="#Hist_replay">The `replay` option</a>
 * <a href="#Hist_exclude">The `exclude` option</a>
 * <a href="#Hist_save">The `save` option</a>
@@ -168,6 +169,28 @@ pry(main)> hist --head 3
 
 <a href="#Back_to_top">Back to top</a>
 
+<a name="Hist_no_numbers">
+### The `no-numbers` option
+
+The `--no-numbers` (or `-n`) switch turns off line numbers when displaying readline history. This can be
+useful as an alternative to `--replay` as it enables easy copy/pasting of history back into Pry for replaying.
+
+```
+[8] (pry) main: 0> hist -n -T
+hist -n
+hist -T -n
+.clear
+hist -n -T
+def hello
+  puts "hi"
+end
+(1..3).each do |v|
+  puts v * 6
+end
+[9] (pry) main: 0> 
+```
+<a href="#Back_to_top">Back to top</a>
+
 <a name="Hist_replay">
 ### The `replay` option
 
@@ -289,12 +312,7 @@ pry(main)>
 <a name="Hist_clear">
 ### The `clear` option
 
-The `--clear` option clears all history. Be careful when using this as
-exiting the session with `Pry.config.history.should_save` set to `true`
-will also clear your on-disk history.
-
-If you want to clear history just for the session then ensure that you
-set `Pry.config.history.should_save = false` before ending the session.
+The `--clear` option clears all current session history. 
 
 Example:
 
