@@ -122,6 +122,7 @@ pry(main)> def lorca
 pry(main)*   puts "because dawn will throw fistfuls of ants at me"
 pry(main)*   puts "cover me at dawn in a veil"
 pry(main)* edit
+Waiting for Emacs...
 pry(main)* show-input
 1: def lorca
 2:   puts "cover me at dawn in a veil"
@@ -260,5 +261,4 @@ accessible from the `_in_` and `_out_` locals respectively.
 For more information see the [Special locals](https://github.com/pry/pry/wiki/Special-Locals#wiki-In_and_out) section.
 
 <a href="#Back_to_top">Back to the top</a>
-
 
