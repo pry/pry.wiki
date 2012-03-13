@@ -156,6 +156,19 @@ goodbye cruel world
 pry(main)>
 ```
 
+As an alternative to using `hist --replay` you can use `hist -n` (to display history without line numbers) and then copy/paste the selected history items back into Pry. This may be faster than the `--replay` approach, especially if history is large (and numbers have many digits):
+
+```
+pry(main)> hist -n --tail 5 
+puts "hello world"
+puts "goodbye cruel world"
+puts "evening sir"
+5 + 4
+hist -n --tail 5
+```
+
+Select the lines you wish to copy from above, and paste them into Pry to replay them.
+
 <a href="#Back_to_top">Back to the top</a>
 
 <a name="Play">
@@ -247,6 +260,5 @@ accessible from the `_in_` and `_out_` locals respectively.
 For more information see the [Special locals](https://github.com/pry/pry/wiki/Special-Locals#wiki-In_and_out) section.
 
 <a href="#Back_to_top">Back to the top</a>
-
 
 
