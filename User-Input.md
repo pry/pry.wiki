@@ -170,7 +170,7 @@ The following options are supported:
 *    `-c`        Play a command's source.
 *    `-f`        Play a file.
 *    `-l`        Only play a subset of lines.
-*    `-i`        Play entries from Pry's input expression history. Takes an index or range.
+*    `-i`        Play entries from Pry's input expression history. Takes an index or range. Note this can only replay pure Ruby code, not Pry commands.
 *    `-o`        When used with the -m switch, it plays the entire method except the last line, leaving the method definition "open". `amend-line` can then be used to modify the method.
 *    `-h`, `--help`         Show this message.
 
