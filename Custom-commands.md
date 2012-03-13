@@ -262,6 +262,7 @@ Command options are parameters that tweak the behaviour of commands, they are pr
 * **:use_prefix** (Boolean) — Whether or not the command responds to the <a href="#Command_prefix">command prefix</a> config option. Defaults to true.
 * **:use_shellwords** (Boolean) — Whether the commands arguments are tokenized using <a href="http://www.ruby-doc.org/stdlib-1.9.3/libdoc/shellwords/rdoc/Shellwords.html">Shellwords</a>. Defaults to true. If false, arguments are simply split on spaces instead. Setting it to false is most useful if you want to accept arbitrary ruby as an argument, as you can re-combine the arguments before eval'ing them.
 * **:listing** (String) — The listing name of the command. That is the name by which the command is looked up by `help` and by `show-command`. Necessary for regex based commands.
+* **:takes_block** (Boolean) - Whether the command can take a block. A block is passed to a command by interposing a `|` character before providing the Ruby block syntax. e.g `my-command arg1 | { puts 'a block!' }`. The block is then made available inside the command via the `command_block` method. This method will return `nil` if no block was passed or `:takes_block` was `false`.
 
 <a name="Context_methods">
 ### Context methods
@@ -274,6 +275,7 @@ All commands can access a few special methods, in addition to those added to the
 * `args` — The arguments that remained after Slop parsed the opts. (Class Commands only)
 * `arg_string` — The string that appeared after the command name, or after the end of the regexp match for regexp commands.
 * `captures` — The captures in the regexp (Regexp Commands only)
+* `command_block` - The passed block (only available if `:takes_block => true` and a block was in fact passed).
 
 #### Pry context
 
