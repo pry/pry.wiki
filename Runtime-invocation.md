@@ -7,6 +7,7 @@
 * <a href="#Invoke_on_object">Invoking on an object</a>
 * <a href="#Customize_session">Customizing your runtime session</a>
 * <a href="#Whereami">The `whereami` command</a>
+* <a href="#Pry_backtrace">The `pry-backtrace` command</a>
 * <a href="#Runtime_cases">Runtime use cases</a>
 
 [Back to Main Menu](https://github.com/pry/pry/wiki)
@@ -199,6 +200,26 @@ From: test/test_pry.rb @ line 95 in Bacon::Context#N/A:
 pry(#<Bacon::Context:0x101136508>)>
 ```
 
+<a href="#Back_to_top">Back to top</a>
+
+<a name="Pry_backtrace">
+### The `pry-backtrace` command>
+
+Show the backtrace for the position in the code where Pry was started. This can be used to
+infer the behavior of the program immediately before it entered Pry, just like the backtrace
+property of an exception.
+
+```
+1] (pry) main: 0> pry-backtrace
+
+Backtrace:
+--
+test.rb:19:in `gamma'
+test.rb:12:in `beta'
+test.rb:6:in `alpha'
+test.rb:40:in `<main>'
+[2] (pry) main: 0> 
+```
 <a href="#Back_to_top">Back to top</a>
 
 <a name="Runtime_cases">
