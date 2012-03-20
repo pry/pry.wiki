@@ -210,14 +210,28 @@ infer the behavior of the program immediately before it entered Pry, just like t
 property of an exception.
 
 ```
-1] (pry) main: 0> pry-backtrace
+crow:play john$ ruby gamma.rb 
+
+From: gamma.rb @ line 12 in Object#gamma:
+
+     7: def beta
+     8:   gamma("hello")
+     9: end
+    10: 
+    11: def gamma(x)
+ => 12:   binding.pry
+    13: end  
+    14: 
+    15: alpha
+
+[1] (pry) main: 0> pry-backtrace
 
 Backtrace:
 --
-test.rb:19:in `gamma'
-test.rb:12:in `beta'
-test.rb:6:in `alpha'
-test.rb:40:in `<main>'
+gamma.rb:12:in `gamma'
+gamma.rb:8:in `beta'
+gamma.rb:4:in `alpha'
+gamma.rb:15:in `<main>'
 [2] (pry) main: 0> 
 ```
 <a href="#Back_to_top">Back to top</a>
