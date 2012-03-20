@@ -203,7 +203,7 @@ pry(#<Bacon::Context:0x101136508>)>
 <a href="#Back_to_top">Back to top</a>
 
 <a name="Pry_backtrace">
-### The `pry-backtrace` command>
+### The `pry-backtrace` command
 
 Show the backtrace for the position in the code where Pry was started. This can be used to
 infer the behavior of the program immediately before it entered Pry, just like the backtrace
