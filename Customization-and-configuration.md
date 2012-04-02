@@ -395,7 +395,7 @@ not just stdout.
 
 **Default value:** `Pry::DEFAULT_EXCEPTION_HANDLER`
 ```ruby
-  DEFAULT_EXCEPTION_HANDLER = proc do |output, exception, _|
+  Pry.config.exception_handler = proc do |output, exception, _|
     output.puts "#{exception.class}: #{exception.message}"
     output.puts "from #{exception.backtrace.first}"
   end
