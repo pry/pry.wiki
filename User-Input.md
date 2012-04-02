@@ -122,7 +122,7 @@ pry(main)> def lorca
 pry(main)*   puts "because dawn will throw fistfuls of ants at me"
 pry(main)*   puts "cover me at dawn in a veil"
 pry(main)* edit
-Waiting for Emacs...
+Waiting for Emacs...  <editing takes place here in an external editor>
 pry(main)* show-input
 1: def lorca
 2:   puts "cover me at dawn in a veil"
