@@ -59,6 +59,7 @@ Thanks!
 * [[Available Plugins]]
 * [[Contributing]]
 * [Pry website](http://pry.github.com)
+* [Mailing List](https://groups.google.com/forum/#!forum/pry-rb)
 * [API docs (YARD)](http://rdoc.info/github/pry/pry/master/file/README.markdown)
 * [The README file](http://rdoc.info/github/pry/pry/master/file/README.markdown)
 * [Pry with Padrino](https://github.com/johnknott/pry-padrino)
