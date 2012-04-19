@@ -260,7 +260,7 @@ pry(Pry::CommandProcessor):2> exit-all 5
 <a name="Exit_program">
 ### Exit the program completely
 
-The `exit-program` command ends the current program, including the program that invoked the Pry session. This command is equivalent  to running the Ruby `exit` method which raises the `SystemExit` exception.
+The `exit-program` command ends the current program, including the program that invoked the Pry session. This command is equivalent  to running the Ruby `exit` method which raises the `SystemExit` exception; however history is saved before exit.
 
 Aliases: `!!!`
 
