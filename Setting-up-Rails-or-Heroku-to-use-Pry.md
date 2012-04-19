@@ -127,6 +127,7 @@ end
 #### Heroku w/ a Sinatra or EM app.
 
 To convince Heroku to use Pry as the console instead of IRB add `gem 'pry'` to your Gemfile and create a file called pry with.
+
 ```ruby
 #!/usr/bin/env ruby
 # To launch push this into your Git then do:
