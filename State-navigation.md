@@ -5,6 +5,7 @@
 
 * <a href="#Changing_scope">Changing scope with cd</a>
 * <a href="#Ls">Learning about your context with the ls command</a>
+* <a href="#Find_method">Rapidly exploring with the find-method command</a>
 * <a href="#Nested_contexts">Seeing the nested contexts</a>
 * <a href="#Jump_to_context">Jump to another context</a>
 * <a href="#Switch_to_context">Switch to another context</a>
@@ -130,6 +131,57 @@ constants: BATCH_PARSERS  DAEMON_EXPORT_FILE
 pry(Grit::Repo):2> ls -m
 Object.self methods: yaml_tag
 Grit::Repo.self methods: init  init_bare  init_bare_or_open
+```
+
+<a href="#Back_to_top">Back to the top</a>
+
+<a name="find_method">
+### Rapidly exploring with the find-method command
+
+The `find-method` command allows you to easily find which method does what. It's very similar to `grep`, but instead of finding files and line-numbers, it finds ruby methods and source code. This is most useful when you're trying to get a feel for how a particular gem or application is structured, as it lets you answer questions such as "which method actually sends this to the client?", and "what's responsible for serialization".
+
+To use it you just pass in the method name you'd like to find.
+
+Example: find who's using yaml?
+
+```
+pry(main)> find-method to_yaml
+Gem::Specification#to_yaml
+```
+
+Optionally you can also pass in a namespace to narrow down the search. This enables you to quickly find structure in large applications: 
+
+Example: what does Pry do with history?
+
+```
+pry(main)> find-method history Pry
+Pry.history=
+Pry.save_history
+Pry.load_history
+Pry.history
+Pry#update_input_history
+Pry::Config
+Pry::Config#history
+Pry::Config#history=
+```
+
+The final way to use `find-method` is with the `-c` flag. When this is present, `find-method` will grep the source code of each method. This can be used to help find methods that are calling other methods, or when searching for something you're sure you remember seeing once:
+
+Example: find methods that call `save_history`:
+
+```
+pry(main)> find-method -c save_history Pry
+Pry.save_history: def self.save_history
+Pry
+Pry#repl_epilogue:   Pry.save_history if Pry.config.history.should_save && Pry.active_sessions == 0
+```
+
+Example: which method had to be paranoid?
+
+```
+pry(main)> find-method -c paranoid Pry
+Pry
+Pry#show_result:   # Being uber-paranoid here, given that this exception arose because we couldn't
 ```
 
 <a href="#Back_to_top">Back to the top</a>
@@ -272,4 +324,3 @@ crow:pry john$
 ```
 
 <a href="#Back_to_top">Back to the top</a>
-
