@@ -135,7 +135,7 @@ Grit::Repo.self methods: init  init_bare  init_bare_or_open
 
 <a href="#Back_to_top">Back to the top</a>
 
-<a name="find_method">
+<a name="Find_method">
 ### Rapidly exploring with the find-method command
 
 The `find-method` command allows you to easily find which method does what. It's very similar to `grep`, but instead of finding files and line-numbers, it finds ruby methods and source code. This is most useful when you're trying to get a feel for how a particular gem or application is structured, as it lets you answer questions such as "which method actually sends this to the client?", and "what's responsible for serialization".
