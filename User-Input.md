@@ -86,8 +86,6 @@ pry(main)* amend-line 1 def hello(name)
 
 Aside from replacing lines, `amend-line` also allows you to delete lines. Simply pass `!` as the replacement code and the line(s) will instead be deleted.
 
-Aliases: `%`
-
 Example:
 
 ```
