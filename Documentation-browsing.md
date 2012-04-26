@@ -3,7 +3,7 @@
 <a name="Back_to_top">
 ### Quick Menu:
 
-* <a href="#Show_doc">View a method's documentation</a>
+* <a href="#Show_doc">View method and class documentation</a>
 * <a href="#Stat">View basic method information</a>
 * <a href="#Ri">Access ri documentation</a>
 * <a href="#C_doc">View documentation for Ruby Core (C code)</a>
@@ -15,16 +15,29 @@
 The ability to retrieve method documentation is very important when learning a new library or code base. And the ability to read documentation in a REPL environment, where you can interact with the methods on live code is particularly useful. Pry does this without relying on any external utilities, it simply extracts what it needs at run-time from the source file. This makes Pry's native documentation viewer potentially more useful than tools such as `ri` as Pry does not rely on docs being pre-generated when a gem is installed.
 
 <a name="Show_doc">
-### Viewing a method's documentation
+### View method and class documentation
 
-To retrieve a method's documentation use the `show-doc` command. `show-doc` accepts the same options as the [`show-method`](https://github.com/pry/pry/wiki/Source-browsing) command and, like `show-method` extracts what it needs at run-time.
+To retrieve a method or class's documentation use the `show-doc` command. `show-doc` accepts the same options as the [`show-method`](https://github.com/pry/pry/wiki/Source-browsing) command and, like `show-method` extracts what it needs at run-time.
 
 `show-doc` has a basic understanding of both the `rdoc` and `YARD` documentation formats and will attempt to render the documentation properly and with syntax highlighting. 
 
-Note that, as in the case of [`show-method`](https://github.com/pry/pry/wiki/Source-browsing#wiki-Current_method_source), you can simply type `show-doc` (with no arguments) to operate on the 'current method' (when Pry is invoked inside a method using `binding.pry` at [runtime](https://github.com/pry/pry/wiki/Runtime-invocation)).
+Note that, as in the case of [`show-source`](https://github.com/pry/pry/wiki/Source-browsing#wiki-Current_method_source), you can simply type `show-doc` (with no arguments) to operate on the 'current method' (when Pry is invoked inside a method using `binding.pry` at [runtime](https://github.com/pry/pry/wiki/Runtime-invocation)).
 
-Note: show-doc 'number of lines' shows the total lines of documentation.<br />
+Note: show-doc's 'number of lines' shows the total lines of documentation.<br />
+
 Aliases: `?`
+
+Example: Viewing documentation for a class
+
+```
+[32] (pry) main: 0> show-doc Pry::Method
+
+From: /Users/john/.rvm/gems/ruby-1.9.3-p125/gems/pry-0.9.9.4/lib/pry/method.rb @ line 19:
+
+This class wraps the normal Method and UnboundMethod classes
+to provide extra functionality useful to Pry.
+[33] (pry) main: 0> 
+```
 
 Example: rdoc
 
