@@ -3,7 +3,7 @@
 <a name="Back_to_top">
 ### Quick Menu:
 
-* <a href="#Show_method">View a method's source code with show-method</a>
+* <a href="#Show_method">View method and class source code with show-source</a>
 * <a href="#Show_command">View the source code for Pry commands</a>
 * <a href="#C_source">View source for Ruby Core (MRI C code)</a>
 * <a href="#Rbx_source">View Rubinius core source code</a>
@@ -16,11 +16,11 @@
 One of Pry's killer features is its ability to display source code for methods. Pry does this without relying on any external utilities. Source browsing is an invaluable tool when you are coming to grips with a new code base and it comes into its own when the library you are exploring has little or no documentation.
 
 <a name="Show_method">
-### View a method's source code with show-method
+### View method and class source code with show-source
 
-Simply typing `show-method method_name` will pull the source for the method and display it with syntax highlighting. As a convenience, Pry looks up both instance methods and class methods using this syntax, with priority given to instance methods.
+**Note: This command was formerly known as show-method. show-method is still available as an alias**
 
-You can however force `show-method` to look up just class methods by passing the `-m` switch, and instance methods using `-M`.
+Simply typing `show-source method_name` will pull the source for the method and display it with syntax highlighting. As a convenience, Pry looks up both instance methods and class methods using this syntax, with priority given to instance methods. Alternatively, if you pass in a class (or module), Pry will show the source for that class, e.g `show-source MyClass`. 
 
 The `ri` method syntax is also supported. This enables you to specify both a context and a method. In `ri` syntax `C#m` specifies the instance method `m` on the class `C`. And `obj.m` selects the method (or class method) `m` on the object `obj`.
 
@@ -36,14 +36,14 @@ The following options are supported:
 * Use the `-c` switch to select context.
 * Use the `-l` option to include line numbers.
 * Use the `-b` option to include line numbers, but start numbering at 1 (useful when used with `play`).
-
+* Use the `-a` option to show source for all definitions and monkeypatches of the module/class
 Aliases: `$`
 
 Example:
 
 ```
 pry(main)> cd Pry
-pry(Pry):1> show-method rep
+pry(Pry):1> show-source rep
 
 From: /Users/john/ruby/projects/pry/lib/pry/pry_instance.rb @ line 191:
 Number of lines: 6
@@ -57,10 +57,26 @@ end
 pry(Pry):1>
 ```
 
+Example: showing a class's source
+
+```
+[3] (pry) main: 0> show-source Pry
+
+From: /Users/john/.rvm/gems/ruby-1.9.3-p125/gems/pry-0.9.9.4/lib/pry/pry_instance.rb @ line 3:
+Number of lines: 679
+
+class Pry
+
+  attr_accessor :input
+  attr_accessor :output
+  attr_accessor :commands
+...
+```
+
 Example: with `ri` syntax
 
 ```
-pry(main)> show-method Grit::Blob#data -l
+pry(main)> show-source Grit::Blob#data -l
 
 From: /Users/john/.rvm/gems/ruby-1.9.2-p180/gems/grit-2.4.1/lib/grit/blob.rb @ line 42:
 Number of lines: 3
@@ -78,7 +94,7 @@ pry(main)> def up_so_floating
 pry(main)*   puts "anyone lives in a pretty how town"
 pry(main)* end
 => nil
-pry(main)> show-method up_so_floating
+pry(main)> show-source up_so_floating
 
 From: (pry) @ line 5:
 Number of lines: 3
