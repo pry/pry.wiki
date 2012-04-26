@@ -37,6 +37,7 @@ The following options are supported:
 * Use the `-l` option to include line numbers.
 * Use the `-b` option to include line numbers, but start numbering at 1 (useful when used with `play`).
 * Use the `-a` option to show source for all definitions and monkeypatches of the module/class
+
 Aliases: `$`
 
 Example:
