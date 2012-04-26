@@ -17,7 +17,7 @@ The ability to retrieve method documentation is very important when learning a n
 <a name="Show_doc">
 ### View method and class documentation
 
-To retrieve a method or class's documentation use the `show-doc` command. `show-doc` accepts the same options as the [`show-method`](https://github.com/pry/pry/wiki/Source-browsing) command and, like `show-method` extracts what it needs at run-time.
+To retrieve a method or class's documentation use the `show-doc` command. `show-doc` accepts the same options as the [`show-source`](https://github.com/pry/pry/wiki/Source-browsing) command and, like `show-source` extracts what it needs at run-time.
 
 `show-doc` has a basic understanding of both the `rdoc` and `YARD` documentation formats and will attempt to render the documentation properly and with syntax highlighting. 
 
