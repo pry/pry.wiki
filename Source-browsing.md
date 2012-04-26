@@ -26,7 +26,7 @@ The `ri` method syntax is also supported. This enables you to specify both a con
 
 Note that the context and method are resolved dynamically (with respect to the current context) and so constructions such as `MyClass.new.my_method` are valid.
 
-Also note that methods defined inside Pry itself are also viewable using `show-method`.
+Also note that methods defined inside Pry itself are also viewable using `show-source`.
 
 The following options are supported:
 
@@ -152,12 +152,12 @@ pry(main)>
 <a name="C_source">
 ### View source for Ruby Core (MRI C code)
 
-When the `pry-doc` plugin is installed (`gem install pry-doc`) the C source for Ruby core methods (MRI) become available. As with pure Ruby methods, the `show-method` command is used to display the code.
+When the `pry-doc` plugin is installed (`gem install pry-doc`) the C source for Ruby core methods (MRI) become available. As with pure Ruby methods, the `show-source` command is used to display the code.
 
 Example:
 
 ```
-pry(main)> show-method Object#extend
+pry(main)> show-source Object#extend
 
 From: eval.c in Ruby Core (C Method):
 Number of lines: 16
@@ -186,12 +186,12 @@ pry(main)>
 <a name="Rbx_source">
 ### View Rubinius core source code
 
-Rubinius is a great platform for Rubyists as nearly everything is implemented in pure Ruby. Pry takes advantage of this and the `show-method` command can display Rubinius core method source almost as easily as the source for standard methods.
+Rubinius is a great platform for Rubyists as nearly everything is implemented in pure Ruby. Pry takes advantage of this and the `show-source` command can display Rubinius core method source almost as easily as the source for standard methods.
 
 Example:
 
 ```
-pry(main)> show-method Enumerable#group_by
+pry(main)> show-source Enumerable#group_by
 
 From: /Users/john/.rvm/src/rbx-head/kernel/common/enumerable.rb @ line 493:
 Number of lines: 14
@@ -218,7 +218,7 @@ pry(main)>
 <a name="Current_method_source">
 ### View the source of the current method 
 
-When Pry is [invoked at runtime](https://github.com/pry/pry/wiki/Runtime-invocation#wiki-Invoke_on_binding) from inside a method (using `binding.pry`) the source for the method can be viewed by typing simply `show-method`. No method name is required as the information on the current method is contained in the `Binding` object.
+When Pry is [invoked at runtime](https://github.com/pry/pry/wiki/Runtime-invocation#wiki-Invoke_on_binding) from inside a method (using `binding.pry`) the source for the method can be viewed by typing simply `show-source`. No method name is required as the information on the current method is contained in the `Binding` object.
 
 In the Ruby file:
 
@@ -234,7 +234,7 @@ end
 In the Pry session:
 
 ```ruby
-[1] (pry) main: 0> show-method
+[1] (pry) main: 0> show-source
 
 From: (pry) @ line 10:
 Number of lines: 6
