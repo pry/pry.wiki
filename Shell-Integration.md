@@ -92,6 +92,7 @@ Pry's `cat` command supports a number of options:
 * The `-t [FILE_TYPE]` forces the file to be syntax highlighted as the specified file type. Accepted types include: `ruby`, `cpp`, `python`, `c`, `html`, `javascript`, `diff`, among others.
 * The `-s [START_LINE]` specifies the line of the file with which to begin the `cat`. Likewise the `-e [END_LINE]` specifies the line of the file to end the `cat`. Note that negative numbers are accepted (as in most Pry commands); and follow the typical Ruby Array approach where `-1` indicates the last line, and `-2` indicates the second-to-last.
 * The `--ex`  option displays a window of lines either side of the line that generated the last exception.
+* The `-i` option displays one or more entries from Pry's input expression history. Defaults to showing last 5 input expressions, but can show a range of expressions. To see all expressions use `cat -i 0..-1`. Note that the input expression history only includes pure Ruby code, commands are excluded (they appear as empty strings).
 
 Some use cases for `cat` are for code browsing (facilitated by syntax highlighting, the pager, and line numbers), `cat` is also very useful when combined with the `play` command where lines are extracted from files to replay inside the REPL.
 
