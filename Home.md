@@ -69,6 +69,8 @@ Thanks!
 * [Blog post: Turning IRB on its head with Pry](http://banisterfiend.wordpress.com/2011/01/27/turning-irb-on-its-head-with-pry/)
 * [Blog post: The Pry Ecosystem](http://banisterfiend.wordpress.com/2012/02/14/the-pry-ecosystem/)
 * [Blog post: Give it a Pry](http://www.jonathan-jackson.net/give-it-a-pry) (By Jonathan Jackson)
+* [Blog post: Pry 102: Advanced Features](http://jonathan-jackson.net/2012/05/03/pry-session-102) (By Jonathan Jackson)
+* [Blog Post: Tossing out IRB for Pry](http://www.philaquilina.com/2012/05/17/tossing-out-irb-for-pry/) (By Phil Aquilina)
 * [Blog post: Pry Everywhere](http://lucapette.com/pry/pry-everywhere/) (By Luca Pette)
 * [Blog post: Pry Ruby Open](http://cubiclemuses.com/cm/articles/2011/12/19/pry-ruby-open/) (By William Taysom)
 
