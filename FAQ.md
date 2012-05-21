@@ -9,7 +9,8 @@
 * <a href="#pow">How can I use Pry with [pow](http://pow.cx/)?</a>
 * <a href="https://github.com/pry/pry/wiki/Setting-up-Rails-or-Heroku-to-use-Pry">Using Pry with Rails</a>
 * <a href="#source_location">How can I use show-method with Ruby 1.8.7?</a>
-* <a href="#delete_key">Why is ~ printed when I type the delete key ?</a>
+* <a href="#delete_key">Why is ~ printed when I type the delete key?</a>
+* <a href="#emacsshell">Why is my emacs shell output showing odd characters?</a>
 
 [Back to Main Menu](/pry/pry/wiki)
 
@@ -151,7 +152,7 @@ This should fix `show-method` and `show-doc` for methods defined in the REPL, an
 <a href="#Back_to_top">Back to top</a>
 
 <a name="delete_key"></a>
-### Why is `~` printed when I type the `delete` key ?
+### Why is `~` printed when I type the `delete` key?
 
 #### iTerm2
 
@@ -164,5 +165,22 @@ This should fix `show-method` and `show-doc` for methods defined in the REPL, an
 #### iTerm
 
 Take a look at [this article](http://www.21croissants.com/howto/fix-forward-delete-key-on-snow-leopard-for-irb) (works for Lion too, but you should use [iTerm2](http://www.iterm2.com/)).
+
+<a name="emacsshell"></a>
+### Why is my emacs shell output showing odd characters?
+
+If you run pry within Emacs' `M-x shell` and see output similar to this
+
+```shell
+$ pry
+input> 
+[1A[0Ginput> [1B[0Ginput> 
+```
+
+There are ansi codes embedded in the `auto_indent` that emacs' shell does not render properly. To clean this up add the following to your `.pryrc`
+
+```ruby
+Pry.config.auto_indent = false
+```
 
 <a href="#Back_to_top">Back to top</a>
