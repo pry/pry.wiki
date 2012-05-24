@@ -154,6 +154,14 @@ This should fix `show-method` and `show-doc` for methods defined in the REPL, an
 <a name="delete_key"></a>
 ### Why is `~` printed when I type the `delete` key?
 
+#### Regular OS X Terminal
+
+* Go to Terminal > Preferences > Settings > Keyboard
+* Click `Forward Delete`
+* Select `Send String to Shell`
+* Press `CTRL + ALT + d`
+* You want to see `\004`
+
 #### iTerm2
 
 * Go to iTerm > Preferences... > Keys
