@@ -43,11 +43,11 @@ binding.pry
 <a name="Customize">
 ### Customize Pry in your .pryrc
 
-Nearly every aspect of Pry can be customized in the `.pryrc` file; we can change the prompt, add or delete commands, disable certain plugins, configure Readline history loading, turn off colors and paging, and so on.
+Nearly every aspect of Pry can be customized in the `.pryrc` file; we can change the prompt, add command aliases, add or delete commands, disable certain plugins, configure Readline history loading, turn off colors and paging, and so on.
 
 In the example below we
 [`import`](https://github.com/pry/pry/wiki/Command-system#Command_import)
-the Experimental command set, turn off paging and color, define a new
+the Experimental command set, turn off paging and color, add a command alias, define a new
 command, turn off history saving, and change the prompt (these options
 explained further in the
 [customization](https://github.com/pry/pry/wiki/Customization-and-configuration)
@@ -61,6 +61,8 @@ Pry.config.commands.import Pry::ExtendedCommands::Experimental
 Pry.config.pager = false
 
 Pry.config.color = false
+
+Pry.config.commands.alias_command "lM", "ls -M"
 
 Pry.config.commands.command "add", "Add a list of numbers together" do |*args|
   output.puts "Result is: #{args.map(&:to_i).inject(&:+)}"
