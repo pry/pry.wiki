@@ -12,7 +12,7 @@
 
 The `.pryrc` file is analogous to the `.irbrc` file for IRB.  You can use the `.pryrc` file to customize Pry.
 
-When pry starts, it checks for a `.pryrc` file in your home directory(`~/.pryrc`) and also for a per-project `.pryrc` in the current directory(`./.pryrc`). Both files are used if they exist, with the file from your home directory being loaded first.
+When pry starts, it checks for a `.pryrc` file in your home directory(`~/.pryrc`) and also for a **per-project** `.pryrc` in the current directory(`./.pryrc`). Both files are used if they exist, with the file from your home directory being loaded first.
 
 <a name="Load_suppress">
 ### Loading and suppression
