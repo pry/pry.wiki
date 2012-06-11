@@ -73,6 +73,7 @@ Thanks!
 * [Blog Post: Tossing out IRB for Pry](http://www.philaquilina.com/2012/05/17/tossing-out-irb-for-pry/) (By Phil Aquilina)
 * [Blog post: Pry Everywhere](http://lucapette.com/pry/pry-everywhere/) (By Luca Pette)
 * [Blog post: Pry Ruby Open](http://cubiclemuses.com/cm/articles/2011/12/19/pry-ruby-open/) (By William Taysom)
+* [Blog post: Interactive debugging with Pry](http://www.alanmacdougall.com/blog/2012/06/08/interactive-debugging-with-pry/) (By Alan Macdougall)
 * [Blog post: Pry - A Rubyists best friend (in Russian)](http://demiazz.github.com/blog/2012/06/10/pry-luchshii-drugh-rubista/) (By Alexey Plutalov)
 
 **The Pry Core team:**
