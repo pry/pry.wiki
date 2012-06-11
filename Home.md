@@ -75,6 +75,7 @@ Thanks!
 * [Blog post: Pry Ruby Open](http://cubiclemuses.com/cm/articles/2011/12/19/pry-ruby-open/) (By William Taysom)
 * [Blog post: Interactive debugging with Pry](http://www.alanmacdougall.com/blog/2012/06/08/interactive-debugging-with-pry/) (By Alan Macdougall)
 * [Blog post: Pry - A Rubyists best friend (in Russian)](http://demiazz.github.com/blog/2012/06/10/pry-luchshii-drugh-rubista/) (By Alexey Plutalov)
+* [Blog post: Debugging With Pry](http://yorickpeterse.com/articles/debugging-with-pry) (By Yorick Peterse)
 
 **The Pry Core team:**
 
