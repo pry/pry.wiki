@@ -42,6 +42,7 @@ Thanks!
 * [Creating custom commands](https://github.com/pry/pry/wiki/Custom-commands)
 * [Plugins](https://github.com/pry/pry/wiki/Plugins)
 * [Using Pry with Rails](https://github.com/pry/pry/wiki/Setting-up-Rails-or-Heroku-to-use-Pry)
+* [Using Pry in your browser with Rails](https://github.com/mrbrdo/rack-webconsole)
 * [Remote sessions](https://github.com/pry/pry/wiki/Remote-sessions)
 
 <a name="Screencasts"></a>
