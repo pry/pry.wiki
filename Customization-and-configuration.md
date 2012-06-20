@@ -442,12 +442,11 @@ Example:
 
 ```ruby
 Pry.config.commands = Pry::CommandSet.new do
-                 import_from Pry::Commands, "ls"
-
-                 command "greet" do |name|
-                   output.puts "hello #{name}"
-                 end
-               end
+    import_from Pry::Commands, "ls"
+    command "greet" do |name|
+        output.puts "hello #{name}"
+    end
+end
 ```
 
 Example: Overriding the default at instantiation
