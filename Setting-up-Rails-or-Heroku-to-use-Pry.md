@@ -3,15 +3,29 @@
 
 ### Quick Menu:
 
+* <a href="#pry_rails">With the pry-rails plugin (Rails >= 3 only)</a>
 * <a href="#with_gemfile">With Pry in your Gemfile</a>
 * <a href="#without_gemfile">Without Pry in your Gemfile</a>
-* <a href="#pry_rails">With the pry-rails plugin (Rails >= 3 only)</a>
 * <a href="#rails32up">Rails 3.2+ fix</a>
 * <a href="#with_irbfile">With ~/.irbrc file</a>
 * <a href="#heroku">On Heroku</a>
 
 ### Overview
 This page will show you how to configure your Rails application to use Pry instead of IRB.
+
+<a name="pry_rails"></a>
+### With the pry-rails plugin (Rails >= 3 only)
+
+This is a gem which causes `rails console` to open `pry`
+
+Add this line to your gemfile:
+
+`gem 'pry-rails', :group => :development`
+
+
+`bundle install` and enjoy!
+
+See the [pry-rails](https://github.com/rweng/pry-rails) project page for more information.
 
 <a name="with_gemfile"></a>
 ### With Pry in your Gemfile.
@@ -73,20 +87,6 @@ After you've setup the `.pryrc` file, you can invoke Pry normally in the root of
 ```text 
 $ pry
 ```
-
-<a name="pry_rails"></a>
-### With the pry-rails plugin (Rails >= 3 only)
-
-This is a gem which causes `rails console` to open `pry`
-
-Add this line to your gemfile:
-
-`gem 'pry-rails', :group => :development`
-
-
-`bundle install` and enjoy!
-
-See the [pry-rails](https://github.com/rweng/pry-rails) project page for more information.
 
 <a name="rails32up"></a>
 ### A minor fix needed on Rails 3.2+
