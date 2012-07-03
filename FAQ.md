@@ -68,7 +68,7 @@ Ref: https://github.com/luislavena/rb-readline
 <a name="clear_screen"></a>
 ### How do I clear the screen in a Pry session?
 
-You can use Pry's [shell integration features](https://github.com/pry/pry/wiki/Shell-Integration) to accomplish this:
+You can either use `^L` (control-l) or use Pry's [shell integration features](https://github.com/pry/pry/wiki/Shell-Integration) to accomplish this:
 
 In *nix systems:
 
