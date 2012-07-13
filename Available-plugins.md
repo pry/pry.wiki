@@ -141,3 +141,10 @@ Author:  <a href="https://github.com/kyrylo/">Kyrylo Silin</a><br />
 Ruby versions: all, but Rubinius (albeit it should run, just hasn't been tested)
 
 <a href="https://github.com/kyrylo/pry-theme/">Pry Theme</a> plugin helps you to customize your Pry colors via `prytheme` files. It adds `pry-theme` command, which allows you to test themes on the fly and and install new ones.
+
+Put your Pry theme in `~/.pry/themes` directory and set it up in your config:
+
+```ruby
+# ~/.pryrc
+Pry.config.theme = "theme-name"
+```
