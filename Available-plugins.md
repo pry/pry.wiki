@@ -135,3 +135,9 @@ Author:  <a href="https://github.com/ConradIrwin">Conrad Irwin</a>
 Ruby versions: all
 
 <a href="https://github.com/ConradIrwin/pry-em">Pry-em</a> adds an `em:` command which allows you to run code in an <a href="http://rubyeventmachine.com/">EventMachine</a> context. It also waits for asynchronous operations to complete, and binds to the `callback` and `errback` of deferrables.
+
+<h2>pry-theme</h2>
+Author:  <a href="https://github.com/kyrylo/">Kyrylo Silin</a><br />
+Ruby versions: all, but Rubinius (albeit it should run, just hasn't been tested)
+
+<a href="https://github.com/kyrylo/pry-theme/">Pry Theme</a> plugin helps you to customize your Pry colors via `prytheme` files. It adds `pry-theme` command, which allows you to test themes on the fly and and install new ones.
