@@ -46,19 +46,6 @@ pry(main)> cd Pry
 pry(Pry):1> self
 => Pry
 pry(Pry):1> cd ..
-pry(main)> cd 1/2/3
-pry(3)> nesting
-Nesting status:
---
-0. main (Pry top level)
-1. 1
-2. 2
-3. 3
-pry(3)> cd -
-pry(main)> nesting
-Nesting status:
---
-0. main (Pry top level)
 ```
 
 Example: Extended example showing off object path syntax. 
@@ -91,6 +78,24 @@ Nesting status:
 2. Pry::CommandProcessor
 3. Pry::CommandProcessor::Result
 pry(Pry::CommandProcessor::Result):3> 
+```
+
+Example: Showing off `cd -` command. 
+
+```
+pry(main)> cd 1/2/3
+pry(3)> nesting
+Nesting status:
+--
+0. main (Pry top level)
+1. 1
+2. 2
+3. 3
+pry(3)> cd -
+pry(main)> nesting
+Nesting status:
+--
+0. main (Pry top level)
 ```
 
 <a href="#Back_to_top">Back to the top</a>
