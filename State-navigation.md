@@ -24,7 +24,7 @@ Taking inspiration from the unix command shell, Pry provides commands to make na
 
 The `cd` command is used to move into a new object (or scope) inside a Pry session. When inside the new scope it becomes the `self` for the session and all commands and methods will operate on this new self.
 
-As in unix shells you use `cd ..` to go back to the previous scope and `cd /` to return to the top-level scope for the Pry session (usually `main` but does not have to be).
+As in unix shells you use `cd ..` to go back to the previous scope, `cd /` to return to the top-level scope for the Pry session (usually `main` but does not have to be) and `cd -` to switch between last two scopes.
 
 The `cd` command also accepts complex syntax like `cd ../@x/Const/@y`
 where the `..` represents the context one level further up the
@@ -46,7 +46,19 @@ pry(main)> cd Pry
 pry(Pry):1> self
 => Pry
 pry(Pry):1> cd ..
-pry(main)>
+pry(main)> cd 1/2/3
+pry(3)> nesting
+Nesting status:
+--
+0. main (Pry top level)
+1. 1
+2. 2
+3. 3
+pry(3)> cd -
+pry(main)> nesting
+Nesting status:
+--
+0. main (Pry top level)
 ```
 
 Example: Extended example showing off object path syntax. 
