@@ -46,6 +46,7 @@ pry(main)> cd Pry
 pry(Pry):1> self
 => Pry
 pry(Pry):1> cd ..
+pry(main)>
 ```
 
 Example: Extended example showing off object path syntax. 
