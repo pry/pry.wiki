@@ -97,6 +97,14 @@ pry(main)> nesting
 Nesting status:
 --
 0. main (Pry top level)
+pry(main)> cd -
+pry(3)> nesting
+Nesting status:
+--
+0. main (Pry top level)
+1. 1
+2. 2
+3. 3
 ```
 
 <a href="#Back_to_top">Back to the top</a>
