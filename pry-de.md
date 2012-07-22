@@ -1,0 +1,21 @@
+# pry-de
+
+No, it's not a pry with sauerkraut: It's the Pry Development Environment, silly!
+
+If you've never played with Smalltalk, I recommend spending a weekend goofing around with Squeak. It's very advanced in some ways that us traditional-environment dorks have yet to be. Let's bridge that gap. Pry is the best starting point we have, I think.
+
+## Basic Ideas
+
+0. It's all runtime, compiletime, edittime, whatever. It's just time.
+0. It's all programmer, user, whatever. There's just a machine and some people.  A faulty assumption in the code throws the user a potential debugging path, not a "Gee, we're sorry.  Something bad happened."
+0. Editing is method-based. Files are an arbitrary storage detail. The whole codebaseis otherwise known by the environement. Pry is already really good on this one with the tabcompletion, cd, etc. It's just that edit/recompile loop I want tightened.  
+0. Everything should be TDD-aware. Hopping between test and code should be a
+non-speedbump. They're two faces of the same coin.
+
+## Starting Point
+
+For now, I'm going to see how for edit-method gets me in combination with pry-git.
+
+## Note
+
+This summary is really weak, and so far I'm not able to really allocate the time to do this, but it's a serious goal of mine, so I'm eager to work on it when I eventually can.
