@@ -1,10 +1,12 @@
-# pry-de
+pry-de
+======
 
 No, it's not a pry with sauerkraut: It's the Pry Development Environment, silly!
 
 If you've never played with Smalltalk, I recommend spending a weekend goofing around with Squeak. It's very advanced in some ways that us traditional-environment dorks have yet to be. Let's bridge that gap. Pry is the best starting point we have, I think.
 
-## Basic Ideas
+Basic Ideas
+-----------
 
 0. It's all runtime, compiletime, edittime, whatever. It's just time.
 0. It's all programmer, user, whatever. There's just a machine and some people.  A faulty assumption in the code throws the user a potential debugging path, not a "Gee, we're sorry.  Something bad happened."
@@ -12,10 +14,14 @@ If you've never played with Smalltalk, I recommend spending a weekend goofing ar
 0. Everything should be TDD-aware. Hopping between test and code should be a
 non-speedbump. They're two faces of the same coin.
 
-## Implementation:
+Implementation:
+---------------
 
-- Will have some snazzy UI things. Like `,,e` added to the end of a line like
-  `? Foo.bar` to act like `edit-method Foo.bar`
+- Will have some snazzy UI things.
+  * `,,e` added to the end of a line like `? Foo.bar` to act like `edit-method Foo.bar`
+  * `,,e` by itself will be `edit --current`
+  * `r` will act like zsh's `r`: Repeating previous command.
+  * …
 - pry-nav, pry-stack_explorer, and pry-exception_explorer to make the runtime
   env more maneuverable.
 - pry-git for git stuff.
@@ -23,6 +29,7 @@ non-speedbump. They're two faces of the same coin.
 - pry-theme to homogenize syntax highlighting between REPL and text editor
   (e.g., the vim-default theme).
 
-## Note
+Note
+----
 
 This summary is really weak, and so far I'm not able to really allocate the time to do this, but it's a serious goal of mine, so I'm eager to work on it when I eventually can.
