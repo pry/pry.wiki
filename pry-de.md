@@ -29,7 +29,11 @@ Implementation:
 - pry-theme to homogenize syntax highlighting between REPL and text editor
   (e.g., the vim-default theme).
 
-Note
-----
+The Future
+----------
 
-This summary is really weak, and so far I'm not able to really allocate the time to do this, but it's a serious goal of mine, so I'm eager to work on it when I eventually can.
+Some things that might happen:
+
+- It could become standard practice to make processes have a pry-remote
+  backdoor for debugging/runtime-feature-addition.
+- Something like the `hammertime` gem could also be good for users.
