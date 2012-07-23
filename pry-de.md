@@ -12,9 +12,16 @@ If you've never played with Smalltalk, I recommend spending a weekend goofing ar
 0. Everything should be TDD-aware. Hopping between test and code should be a
 non-speedbump. They're two faces of the same coin.
 
-## Starting Point
+## Implementation:
 
-For now, I'm going to see how for edit-method gets me in combination with pry-git.
+- Will have some snazzy UI things. Like `,,e` added to the end of a line like
+  `? Foo.bar` to act like `edit-method Foo.bar`
+- pry-nav, pry-stack_explorer, and pry-exception_explorer to make the runtime
+  env more maneuverable.
+- pry-git for git stuff.
+- pry-vterm_aliases to reduce the need to drop back to the shell
+- pry-theme to homogenize syntax highlighting between REPL and text editor
+  (e.g., the vim-default theme).
 
 ## Note
 
