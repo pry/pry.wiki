@@ -1,3 +1,4 @@
+<a name="Back_to_top">
 ### Quick Menu:
 
 1. <a href="https://github.com/nixme/pry-nav"><span class="mini-icon mini-icon-public-repo"></span></a> / <a href="#pry-nav">pry-nav</a>
@@ -36,6 +37,8 @@ From: ./y.rb @ line 5 in Object#hello:
 <strong>The project is still under development and has some work to go (namely thread-safety)</strong> but this gem, together with pry-stack_explorer
 provides a very capable alternative to ruby-debug, and should satisfy many user's needs for basic debugging primitives.
 
+<a href="#Back_to_top">Back to top</a>
+
 <a name="pry-coolline">
 <h2>pry-coolline</h2>
 Author: <a href="https://github.com/mon-ouie">Mon_Ouie</a>
@@ -44,6 +47,8 @@ Ruby versions: 1.9.2+ MRI
 <a href="https://github.com/pry/pry-coolline">Pry-coolline</a> is a nifty little Readline replacement that takes advantage of the new stdlib io-console
 library to provide live syntax highlighting for user input. It's unfortunately limited to Ruby versions 1.9.2+ and MRI, but generally works well. You
 can see a screenshot <a title="Coolline screenshot" href="http://dl.dropbox.com/u/26521875/coolline.png">here</a>
+
+<a href="#Back_to_top">Back to top</a>
 
 <a name="pry-remote">
 <h2>pry-remote</h2>
@@ -67,6 +72,8 @@ end
 
 Foo.new 10, 20
 ```
+
+<a href="#Back_to_top">Back to top</a>
 
 <a name="pry-remote-em">
 <h2>pry-remote-em</h2>
@@ -93,6 +100,8 @@ end
 EM.run { Foo.new 10, 20 }
 ```
 
+<a href="#Back_to_top">Back to top</a>
+
 <a name="pry-stack_explorer">
 <h2>pry-stack_explorer</h2>
 Author: <a href="https://github.com/banister">banisterfiend</a>
@@ -116,6 +125,8 @@ Showing all accessible frames in stack (5 in total):
  #4 [top] <main>
 ```
 
+<a href="#Back_to_top">Back to top</a>
+
 <a name="pry-exception_explorer">
 <h2>pry-exception_explorer</h2>
 Author: <a href="https://github.com/banister">banisterfiend</a>
@@ -138,12 +149,16 @@ EE.intercept do |frame, ex|
 end
 ```
 
+<a href="#Back_to_top">Back to top</a>
+
 <a name="pry-vterm_aliases">
 <h2>pry-vterm_aliases</h2>
 Author: <a href="https://github.com/envygeeks">EnvyGeeks</a>
 Ruby versions: 1.8.7+, 1.9+
 
 <a href="https://github.com/envygeeks/pry-vterm_aliases">Pry-VTerm_Aliases</a> brings your bash and zsh aliases into Pry as known shell commands.
+
+<a href="#Back_to_top">Back to top</a>
 
 <a name="pry-syntax-hacks">
 <h2>pry-syntax-hacks</h2>
@@ -152,12 +167,16 @@ Ruby versions: all
 
 <a href="https://github.com/ConradIrwin/pry-syntax-hacks">Pry-syntax-hacks</a> adds some syntactic sugar to Pry. Most usefully it allows you to look at instance variables of objects: `user.@password`, call private/protected methods on objects: `user.!hash_password('test')`. It also lets you access methods: `passwords.map user.&hash_password`, and access variables in previously active pry bindings (a.la. `cd`): `puts ../a`.
 
+<a href="#Back_to_top">Back to top</a>
+
 <a name="pry-em">
 <h2>pry-em</h2>
 Author:  <a href="https://github.com/ConradIrwin">Conrad Irwin</a>
 Ruby versions: all
 
 <a href="https://github.com/ConradIrwin/pry-em">Pry-em</a> adds an `em:` command which allows you to run code in an <a href="http://rubyeventmachine.com/">EventMachine</a> context. It also waits for asynchronous operations to complete, and binds to the `callback` and `errback` of deferrables.
+
+<a href="#Back_to_top">Back to top</a>
 
 <a name="pry-theme">
 <h2>pry-theme</h2>
@@ -172,3 +191,5 @@ Put your Pry theme in `~/.pry/themes` directory and set it up in your config:
 # ~/.pryrc
 Pry.config.theme = "theme-name"
 ```
+
+<a href="#Back_to_top">Back to top</a>
