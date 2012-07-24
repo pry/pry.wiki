@@ -122,7 +122,7 @@ end
 Author: <a href="https://github.com/envygeeks">EnvyGeeks</a>
 Ruby versions: 1.8.7+, 1.9+
 
-Pry-VTerm_Aliases brings your bash and zsh aliases into Pry as known shell commands.
+<a href="https://github.com/envygeeks/pry-vterm_aliases">Pry-VTerm_Aliases</a> brings your bash and zsh aliases into Pry as known shell commands.
 
 <h2>pry-syntax-hacks</h2>
 Author: <a href="https://github.com/ConradIrwin">Conrad Irwin</a>
