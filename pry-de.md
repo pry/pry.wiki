@@ -36,4 +36,4 @@ Some things that might happen:
 
 - It could become standard practice to make processes have a pry-remote
   backdoor for debugging/runtime-feature-addition.
-- Something like the `hammertime` gem could also be good for users.
+- `pry-exception_explorer` could be ready at all times, with an interface similar to the menu provided by the `hammertime` gem.
