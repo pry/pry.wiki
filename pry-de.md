@@ -43,6 +43,11 @@ Implementation:
 - pry-theme to homogenize syntax highlighting between REPL and text editor
   (e.g., the vim-default theme).
 
+Explanation
+-----------
+
+Some of this stuff is simply a matter of teaching users how to use the Pry (and Ruby (and shell)) they already have. For example, check out readline's excellent Alt+Shift+_ binding to immediately insert the token from the previous line. (Note, this is [possible with vi keys as well](https://github.com/sharpsaw/vim-dots/blob/master/.inputrc).) 
+
 The Future
 ----------
 
