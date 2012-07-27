@@ -28,10 +28,15 @@ Implementation:
   * `,,e` by itself will be `edit --current`
 - `r` will act like zsh's `r`: Repeating previous command.
     - Already done: `Pry.commands.alias_command 'r', 'history --replay -1'`
-- `Pry.commands.alias_command 'c', 'continue'`
-- `Pry.commands.alias_command 's', 'step'`
-- `Pry.commands.alias_command 'n', 'next'`
-- pry-nav, pry-stack_explorer, and pry-exception_explorer to make the runtime
+- `pry-debugger` for stepping
+  * `Pry.commands.alias_command 'c', 'continue'`
+  * `Pry.commands.alias_command 's', 'step'`
+  * `Pry.commands.alias_command 'n', 'next'`
+  * Also need a good way to start stepping when interactive. Currently I
+    `def xx; binding.pry; do_what_i_want_to_trace end; xx` but it should be
+    better. pry-debugger actually lets you set breakpoints, but this doesn't
+    work for interactive stuff.
+- pry-stack_explorer, and pry-exception_explorer to make the runtime
   env more maneuverable.
 - pry-git for git stuff.
 - pry-vterm_aliases to reduce the need to drop back to the shell
