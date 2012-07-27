@@ -17,11 +17,17 @@ non-speedbump. They're two faces of the same coin.
 Implementation:
 ---------------
 
-- Will have some snazzy UI things.
+- We need the `edit` command to:
+  * Tabcomplete filenames
+  * edit classes as well as methods (and give a good interface for when the
+    class is scattered, i.e., reopoened or dynamically created somehow)
+- After you sketch out some code interactively it should be easy to attach
+  that code as a method inside an actual file.
+- The `,,e` commandable:
   * `,,e` added to the end of a line like `? Foo.bar` to act like `edit-method Foo.bar`
   * `,,e` by itself will be `edit --current`
-  * `r` will act like zsh's `r`: Repeating previous command.
-  * …
+- `r` will act like zsh's `r`: Repeating previous command.
+    - Already done: `Pry.commands.command 'r' do run 'history --replay -1' end`
 - pry-nav, pry-stack_explorer, and pry-exception_explorer to make the runtime
   env more maneuverable.
 - pry-git for git stuff.
