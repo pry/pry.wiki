@@ -27,7 +27,10 @@ Implementation:
   * `,,e` added to the end of a line like `? Foo.bar` to act like `edit-method Foo.bar`
   * `,,e` by itself will be `edit --current`
 - `r` will act like zsh's `r`: Repeating previous command.
-    - Already done: `Pry.commands.command 'r' do run 'history --replay -1' end`
+    - Already done: `Pry.commands.alias_command 'r', 'history --replay -1'`
+- `Pry.commands.alias_command 'c', 'continue'`
+- `Pry.commands.alias_command 's', 'step'`
+- `Pry.commands.alias_command 'n', 'next'`
 - pry-nav, pry-stack_explorer, and pry-exception_explorer to make the runtime
   env more maneuverable.
 - pry-git for git stuff.
