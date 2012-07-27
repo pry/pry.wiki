@@ -16,6 +16,8 @@ Pry can be extended by way of plugins. A plugin is very simple - it is
 just a gem that is automatically loaded  when a Pry session starts.
 Plugins can be used to modify almost any aspect of Pry.
 
+For a list of available plugins check out the [Available Plugins](https://github.com/pry/pry/wiki/Available-plugins) wiki page.
+
 
 <a name="Plugin_what_is">
 ### What is a plugin?
