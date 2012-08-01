@@ -20,7 +20,9 @@ Do everything we that we can currently do from vim/emacs/TextMate/etc., faster a
 The Implementation
 ------------------
 
-- We need the `edit` command to:
+We need:
+- To actually create the `pry-de` repo and gem. Need to make a decision about what things should go in it, at first. **(bani estimate: )**
+- The `edit` command to:
   * Tabcomplete filenames **(bani estimate: )**
   * edit classes as well as methods (and give a good interface for when the
     class is scattered, i.e., reopoened or dynamically created somehow) **(bani estimate: )**
