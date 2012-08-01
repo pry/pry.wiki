@@ -25,7 +25,10 @@ Implementation:
     spec for it. This might require a mapping somewhere. Or maybe it's time to
     start putting tests inline with the implementation?
 - After you sketch out some code interactively it should be easy to attach
-  that code as a method inside an actual file.
+  that code as a method inside an actual file. (In fact, it should maybe be
+  the default behavior of `edit` that it only works in a scrap space then
+  syncs with the file. If you spend too much time camped out in the editor you
+  lose the REPL power.)
 - The `,,e` commandable:
   * `,,e` added to the end of a line like `? Foo.bar` to act like `edit-method Foo.bar`
   * `,,e` by itself will be `edit --current`
