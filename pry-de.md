@@ -21,6 +21,9 @@ Implementation:
   * Tabcomplete filenames
   * edit classes as well as methods (and give a good interface for when the
     class is scattered, i.e., reopoened or dynamically created somehow)
+  * Somehow be test/spec-aware. Like `edit -t SomeClass` brings you to the
+    spec for it. This might require a mapping somewhere. Or maybe it's time to
+    start putting tests inline with the implementation?
 - After you sketch out some code interactively it should be easy to attach
   that code as a method inside an actual file.
 - The `,,e` commandable:
