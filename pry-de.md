@@ -37,10 +37,16 @@ We need:
 - The `,,e` commandable:
   * `,,` because it's a syntax error (thus clearly not Ruby), and easy to type.
   * `,,e` added to the end of a line like `? Foo.bar` to act like `edit-method Foo.bar`
-  * `,,e` by itself will be `edit --current`
+  * `,,e` by itself will be `edit --current`n (or should it edit the current class?)
 - `r` will act like zsh's `r`: Repeating previous command.
     - Already done: `Pry.commands.alias_command 'r', 'history --replay -1'`
       **(TODO: create ~/.pry-derc, and `bin/pry-de` that does `-e load ~/.pry-derc`)**
+- Rails optimizations
+   * `,model` ⇒ `app/model/#{arg}`
+   * `,controller`
+   * …Otherwise steal everything from [rails-vim](https://github.com/tpope/vim-rails).
+- Test optimizations
+   * `,a` ⇒ "Alternate", hop from implementation to test/spec.
 - `pry-debugger` for stepping **(TODO: Add pry-debugger as dep, add these in
   .pry-derc)**
   * `Pry.commands.alias_command ',c', 'continue'`
