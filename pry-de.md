@@ -43,9 +43,10 @@ We need:
       **(TODO: create ~/.pry-derc, and `bin/pry-de` that does `-e load ~/.pry-derc`)**
 - `pry-debugger` for stepping **(TODO: Add pry-debugger as dep, add these in
   .pry-derc)**
-  * `Pry.commands.alias_command 'c', 'continue'`
-  * `Pry.commands.alias_command 's', 'step'`
-  * `Pry.commands.alias_command 'n', 'next'`
+  * `Pry.commands.alias_command ',c', 'continue'`
+  * `Pry.commands.alias_command ',s', 'step'`
+  * `Pry.commands.alias_command ',n', 'next'`
+  * Make `,,` shorten `,c ,s ,n` to `c s n`
   * Also need a good way to start stepping when interactive. Currently I
     `def xx; binding.pry; do_what_i_want_to_trace end; xx` but it should be
     better. pry-debugger actually lets you set breakpoints, but this doesn't
