@@ -1,7 +1,7 @@
 <center>
 ![Alt text](http://dl.dropbox.com/u/26521875/pry_logo_350.png)
 <br><br><br>
-(C) John Mair (banisterfiend) 2011
+(C) John Mair (banisterfiend) 2012
 </center>
 <br><br>
 
