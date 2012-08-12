@@ -77,6 +77,7 @@ Thanks!
 * [Blog post: Interactive debugging with Pry](http://www.alanmacdougall.com/blog/2012/06/08/interactive-debugging-with-pry/) (By Alan Macdougall)
 * [Blog post: Pry - A Rubyists best friend (in Russian)](http://demiazz.github.com/blog/2012/06/10/pry-luchshii-drugh-rubista/) (By Alexey Plutalov)
 * [Blog post: Debugging With Pry](http://yorickpeterse.com/articles/debugging-with-pry) (By Yorick Peterse)
+* [Blog post: Pry: A new generation of debug tool (in Chinese)](http://blog.xdite.net/posts/2012/08/12/pry-the-new-debugger/)
 
 **The Pry Core team:**
 
