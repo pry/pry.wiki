@@ -1,7 +1,7 @@
 <a name="Back_to_top">
 ### Quick Menu:
 
-1. <a href="https://github.com/nixme/pry-debugger"><span class="mini-icon mini-icon-public-repo"></span></a> / <a href="#pry-debugger">pry-nav</a>
+1. <a href="https://github.com/nixme/pry-debugger"><span class="mini-icon mini-icon-public-repo"></span></a> / <a href="#pry-debugger">pry-debugger</a>
 2. <a href="https://github.com/pry/pry-coolline"><span class="mini-icon mini-icon-public-repo"></span></a> / <a href="#pry-coolline">pry-coolline</a>
 3. <a href="https://github.com/mon-ouie/pry-remote"><span class="mini-icon mini-icon-public-repo"></span></a> / <a href="#pry-remote">pry-remote</a>
 4. <a href="https://github.com/simulacre/pry-remote-em"><span class="mini-icon mini-icon-public-repo"></span></a> / <a href="#pry-remote-em">pry-remote-em</a>
