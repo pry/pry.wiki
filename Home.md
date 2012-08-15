@@ -68,16 +68,16 @@ Thanks!
 **Blog Posts**
 
 * [“Turning IRB on its head with Pry”](http://banisterfiend.wordpress.com/2011/01/27/turning-irb-on-its-head-with-pry/)
-* [“The Pry Ecosystem”](http://banisterfiend.wordpress.com/2012/02/14/the-pry-ecosystem/)
-* [“Give it a Pry”](http://www.jonathan-jackson.net/give-it-a-pry) (By Jonathan Jackson)
-* [“Pry 102: Advanced Features”](http://jonathan-jackson.net/2012/05/03/pry-session-102) (By Jonathan Jackson)
-* [“Tossing out IRB for Pry”](http://www.philaquilina.com/2012/05/17/tossing-out-irb-for-pry/) (By Phil Aquilina)
-* [“Pry Everywhere”](http://lucapette.com/pry/pry-everywhere/) (By Luca Pette)
-* [“Pry Ruby Open”](http://cubiclemuses.com/cm/articles/2011/12/19/pry-ruby-open/) (By William Taysom)
-* [“Interactive debugging with Pry”](http://www.alanmacdougall.com/blog/2012/06/08/interactive-debugging-with-pry/) (By Alan Macdougall)
-* [“Pry - A Rubyists best friend (in Russian)”](http://demiazz.github.com/blog/2012/06/10/pry-luchshii-drugh-rubista/) (By Alexey Plutalov)
-* [“Debugging With Pry”](http://yorickpeterse.com/articles/debugging-with-pry) (By Yorick Peterse)
-* [“Pry: A new generation of debug tool (in Chinese)”](http://blog.xdite.net/posts/2012/08/12/pry-the-new-debugger/)
+* [“The Pry Ecosystem”](http://banisterfiend.wordpress.com/2012/02/14/the-pry-ecosystem/) (by John Mair)
+* [“Give it a Pry”](http://www.jonathan-jackson.net/give-it-a-pry) (by Jonathan Jackson)
+* [“Pry 102: Advanced Features”](http://jonathan-jackson.net/2012/05/03/pry-session-102) (by Jonathan Jackson)
+* [“Tossing out IRB for Pry”](http://www.philaquilina.com/2012/05/17/tossing-out-irb-for-pry/) (by Phil Aquilina)
+* [“Pry Everywhere”](http://lucapette.com/pry/pry-everywhere/) (by Luca Pette)
+* [“Pry Ruby Open”](http://cubiclemuses.com/cm/articles/2011/12/19/pry-ruby-open/) (by William Taysom)
+* [“Interactive debugging with Pry”](http://www.alanmacdougall.com/blog/2012/06/08/interactive-debugging-with-pry/) (by Alan Macdougall)
+* [“Pry - A Rubyists best friend”](http://demiazz.github.com/blog/2012/06/10/pry-luchshii-drugh-rubista/) (in Russian, by Alexey Plutalov)
+* [“Debugging With Pry”](http://yorickpeterse.com/articles/debugging-with-pry) (by Yorick Peterse)
+* [“Pry: A new generation of debug tool”](http://blog.xdite.net/posts/2012/08/12/pry-the-new-debugger/) (in Chinese, by xdite)
 
 **The Pry Core team:**
 
