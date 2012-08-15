@@ -1,7 +1,7 @@
 <a name="Back_to_top">
 ### Quick Menu:
 
-1. <a href="https://github.com/nixme/pry-nav"><span class="mini-icon mini-icon-public-repo"></span></a> / <a href="#pry-nav">pry-nav</a>
+1. <a href="https://github.com/nixme/pry-debugger"><span class="mini-icon mini-icon-public-repo"></span></a> / <a href="#pry-debugger">pry-nav</a>
 2. <a href="https://github.com/pry/pry-coolline"><span class="mini-icon mini-icon-public-repo"></span></a> / <a href="#pry-coolline">pry-coolline</a>
 3. <a href="https://github.com/mon-ouie/pry-remote"><span class="mini-icon mini-icon-public-repo"></span></a> / <a href="#pry-remote">pry-remote</a>
 4. <a href="https://github.com/simulacre/pry-remote-em"><span class="mini-icon mini-icon-public-repo"></span></a> / <a href="#pry-remote-em">pry-remote-em</a>
@@ -12,11 +12,11 @@
 9. <a href="https://github.com/ConradIrwin/pry-em"><span class="mini-icon mini-icon-public-repo"></span></a> / <a href="#pry-em">pry-em</a>
 10. <a href="https://github.com/kyrylo/pry-theme/"><span class="mini-icon mini-icon-public-repo"></span></a> / <a href="#pry-theme">pry-theme</a>
 
-<a name="pry-nav">
-<h2>pry-nav</h2>
+<a name="pry-debugger">
+<h2>pry-debugger</h2>
 Author: <a href="https://github.com/nixme/">Nixme</a>
 
-<a href="https://github.com/nixme/pry-nav">Pry-nav</a> is a great third-party plugin that provides the long-awaited `next` ,`step` and `continue`
+<a href="https://github.com/nixme/pry-debugger">Pry-debugger</a> is a great third-party plugin that provides the long-awaited `next` ,`step` and `continue`
 commands to Pry. Once this gem is installed, you invoke Pry as normal, however entering `next` will advance execution along one line:
 
 ```ruby
@@ -24,7 +24,7 @@ commands to Pry. Once this gem is installed, you invoke Pry as normal, however e
 
 From: ./y.rb @ line 5 in Object#hello:
 
-    1: require 'pry-nav'
+    1: require 'pry-debugger'
     2:
     3: def hello
     4:   binding.pry
