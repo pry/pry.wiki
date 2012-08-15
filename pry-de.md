@@ -80,6 +80,15 @@ For example, check out readline's excellent Alt+Shift+_ binding to immediately i
 
 For much of it, I imagine it should be upstreamed into pry itself, and the pry-de gem only being needed for bringing in some of the more intrusive/surprising bits (and also being useful to get the whole pack of dependencies in one shot).
 
+The Standards
+-------------
+
+Hopping around has to be as convenient (or more) than using:
+- vim
+    - with https://github.com/kien/ctrlp.vim
+    - with https://github.com/tpope/vim-rails
+- zsh with https://github.com/zsh-users/zaw
+
 The Future
 ----------
 
