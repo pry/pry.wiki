@@ -45,6 +45,10 @@ We need:
    * `,model` ⇒ `app/model/#{arg}`
    * `,controller`
    * …Otherwise steal everything from [rails-vim](https://github.com/tpope/vim-rails).
+   * Note: The newer versions of the `pry-rails` gem have some cool commands:
+       - `show-models`
+       - `show-routes`
+       - `show-middleware`
 - Test optimizations
    * `,a` ⇒ "Alternate", hop from implementation to test/spec.
 - `pry-debugger` for stepping **(TODO: Add pry-debugger as dep, add these in
