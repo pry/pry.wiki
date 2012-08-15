@@ -67,7 +67,7 @@ Thanks!
 
 **Blog Posts**
 
-* [“Turning IRB on its head with Pry”](http://banisterfiend.wordpress.com/2011/01/27/turning-irb-on-its-head-with-pry/)
+* [“Turning IRB on its head with Pry”](http://banisterfiend.wordpress.com/2011/01/27/turning-irb-on-its-head-with-pry/) (by John Mair)
 * [“The Pry Ecosystem”](http://banisterfiend.wordpress.com/2012/02/14/the-pry-ecosystem/) (by John Mair)
 * [“Give it a Pry”](http://www.jonathan-jackson.net/give-it-a-pry) (by Jonathan Jackson)
 * [“Pry 102: Advanced Features”](http://jonathan-jackson.net/2012/05/03/pry-session-102) (by Jonathan Jackson)
