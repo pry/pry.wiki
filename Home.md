@@ -64,17 +64,6 @@ Thanks!
 
 * [Pry article in Linux Journal](http://www.linuxjournaldigital.com/linuxjournal/201207?pg=34#pg29)
 
-**Further Resources**
-
-* [[FAQ]]
-* [[Available Plugins]]
-* [[Contributing]]
-* [Pry website](http://pry.github.com)
-* [Mailing List](https://groups.google.com/forum/#!forum/pry-rb)
-* [API docs (YARD)](http://rdoc.info/github/pry/pry/master/file/README.markdown)
-* [The README file](http://rdoc.info/github/pry/pry/master/file/README.markdown)
-* [Pry with Padrino](https://github.com/johnknott/pry-padrino)
-
 **Blog Posts**
 
 * [“Turning IRB on its head with Pry”](http://banisterfiend.wordpress.com/2011/01/27/turning-irb-on-its-head-with-pry/) (by John Mair)
@@ -88,6 +77,17 @@ Thanks!
 * [“Pry - A Rubyists best friend”](http://demiazz.github.com/blog/2012/06/10/pry-luchshii-drugh-rubista/) (in Russian, by Alexey Plutalov)
 * [“Debugging With Pry”](http://yorickpeterse.com/articles/debugging-with-pry) (by Yorick Peterse)
 * [“Pry: A new generation of debug tool”](http://blog.xdite.net/posts/2012/08/12/pry-the-new-debugger/) (in Chinese, by xdite)
+
+**Further Resources**
+
+* [[FAQ]]
+* [[Available Plugins]]
+* [[Contributing]]
+* [Pry website](http://pry.github.com)
+* [Mailing List](https://groups.google.com/forum/#!forum/pry-rb)
+* [API docs (YARD)](http://rdoc.info/github/pry/pry/master/file/README.markdown)
+* [The README file](http://rdoc.info/github/pry/pry/master/file/README.markdown)
+* [Pry with Padrino](https://github.com/johnknott/pry-padrino)
 
 **The Pry Core team:**
 
