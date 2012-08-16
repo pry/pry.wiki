@@ -53,6 +53,12 @@ Thanks!
 * [Another introductory screencast on the basics](http://vimeo.com/23535249)
 * [Invoking Pry at runtime for basic REPL-oriented development](http://vimeo.com/23634437)
 * [HowToCode - Portuguese screencast on Pry](http://f.simplesideias.com.br/howtocode/screencasts/pry/video.mp4)
+* [Google I/O 101: YouTube and Ruby on Rails for Education](http://www.youtube.com/watch?v=XstD6_c3hj0&feature=player_detailpage#t=819s)
+
+**Conference presentations**
+
+* [Prying into your app's private life - Corey Woodcox @ MountainWest Rubyconf 2012](http://confreaks.com/videos/959-mwrc2012-prying-into-your-app-s-private-life)
+* [Mastering the Ruby debugger - Jim Weirich @ Rocky Mountain Ruby 2011](http://confreaks.com/videos/722-rockymtnruby2011-mastering-the-ruby-debugger)
 
 **Further Resources**
 
