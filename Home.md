@@ -60,6 +60,10 @@ Thanks!
 * [Prying into your app's private life - Corey Woodcox @ MountainWest Rubyconf 2012](http://confreaks.com/videos/959-mwrc2012-prying-into-your-app-s-private-life)
 * [Mastering the Ruby debugger - Jim Weirich @ Rocky Mountain Ruby 2011](http://confreaks.com/videos/722-rockymtnruby2011-mastering-the-ruby-debugger)
 
+**Media and publications**
+
+* [Pry article in Linux Journal](http://www.linuxjournaldigital.com/linuxjournal/201207?pg=34#pg29)
+
 **Further Resources**
 
 * [[FAQ]]
