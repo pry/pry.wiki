@@ -47,7 +47,7 @@ We need:
    * …Otherwise steal everything from [rails-vim](https://github.com/tpope/vim-rails).
    * Note: The newer versions of the `pry-rails` gem have some cool commands:
        - `show-models`
-       - `show-routes`
+       - `show-routes` (Note especially how it executes instantaneously (compared to the sluggish `rake routes`). This is because working at run-time ≡ winning.)
        - `show-middleware`
 - Test optimizations
    * `,a` ⇒ "Alternate", hop from implementation to test/spec.
@@ -71,6 +71,11 @@ We need:
   defaultly-available theme when you install the pry-themes gem. Perhaps it
   should be part of .pry-derc)
 
+The Companion
+-------------
+
+pry-de will integrate with [pry-mirror](https://github.com/jasonlaster/pry-mirror) for the webbishness. (This is good for a richer screen space, plus also integration with the rendering and browser state.)
+
 The Education
 -------------
 
@@ -88,6 +93,9 @@ Hopping around has to be as convenient (or more) than using:
     - with https://github.com/kien/ctrlp.vim
     - with https://github.com/tpope/vim-rails
 - zsh with https://github.com/zsh-users/zaw
+
+- [light-table](http://www.kickstarter.com/projects/306316578/light-table) has
+  some good ideas
 
 The Future
 ----------
