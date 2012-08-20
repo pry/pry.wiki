@@ -23,7 +23,7 @@ The Implementation
 We need:
 - To actually create the `pry-de` repo and gem. Need to make a decision about what things should go in it, at first. **(bani estimate: )**
 - The `edit` command to:
-  * Tabcomplete filenames **(bani estimate: )**
+  * Tabcomplete filenames **([done](https://github.com/rking/pry/commit/4fca664ebc0e9abb9286da501900a60d924bbf7e))**
   * edit classes as well as methods (and give a good interface for when the
     class is scattered, i.e., reopoened or dynamically created somehow) **(bani estimate: )**
   * Somehow be test/spec-aware. Like `edit -t SomeClass` brings you to the
