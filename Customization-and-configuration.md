@@ -15,6 +15,7 @@
 * <a href="#Config_rc_loading">RC-file loading</a>
 * <a href="#Config_inp_out_cache_size"> The \_in\_ and \_out\_ cache size</a>
 * <a href="#Config_prompt">The prompt</a>
+* <a href="#Config_prompt_name">The prompt prefix</a>
 * <a href="#Config_input">The input object</a>
 * <a href="#Config_output">The output object</a>
 * <a href="#Config_print">The print object</a>
@@ -49,6 +50,7 @@ overridden are:
 * `Pry.config.print`
 * `Pry.config.exception_handler`
 * `Pry.config.prompt`
+* `Pry.config.prompt_name`
 
 To override a given value, pass a new value as an option to the `Pry.start` method.
 
@@ -302,6 +304,24 @@ Pry.start binding, :prompt => [proc { "ENTER INPUT> " }, proc { "MORE INPUT REQU
 
 <a href="#Back_to_top">Back to top</a>
 
+<a name="Config_prompt_name">
+### The prompt name
+`Pry.config.prompt_name` is an option determining the string that prefixes the pry prompt.  It accepts any string value. You would typically customize this on a per project basis so that the pry prompt reflects the name of the project you are in.  
+
+**Default value:** pry
+
+Example: Setting the prompt name to match the folder name of your current Rails project.  Put this in `#{ Rails.root }/.pryrc`
+
+```ruby
+Pry.config.prompt_name = File.basename(Dir.pwd)
+```
+
+Example: Setting the prompt name to whatever you want.
+
+```ruby
+Pry.config.prompt_name = 'my_project_name'
+```
+
 <a name="Config_input">
 ### The input object
 
@@ -486,6 +506,5 @@ _pry_.input = StringIO.new("ls")
 ```
 
 <a href="#Back_to_top">Back to top</a>
-
 
 
