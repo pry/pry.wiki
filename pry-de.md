@@ -107,7 +107,7 @@ Troubles so far:
 - Need a part of `,,e` that knows about `_ex_`+`pry-resuce`, and does a
   `try-again` by default.
 - Maybe the "ran all tests successfully" step should kick you back into the
-  implementation for a refactor step.
+  implementation for a refactor step. Perhaps a guard command that runs [gqvim](https://github.com/sharpsaw/git-dots/blob/master/bin/gqvim) is in order?
 - Then maybe a VCS step?
 
 The Companion
