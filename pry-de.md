@@ -71,6 +71,34 @@ We need:
   defaultly-available theme when you install the pry-themes gem. Perhaps it
   should be part of .pry-derc)
 
+The Loop
+--------
+
+Making pry-de a reality should center around one, really solid develop
+workflow.  What better than the "red/green/refactor" loop?
+
+So, here's the idea:
+
+0. Install guard to watch the files
+0. Edit the test file in one window.
+0. Use something like pry-rescue with https://gist.github.com/8a9ea68a9988bde2b622
+0. Edit/save in the guard+pry window.
+0. `try-again`
+0. Exit and watch the tests all pass.
+0. (Refactor, somehow)
+0. Start again.
+
+Troubles so far:
+- That gist's code only catches proper exceptions from within examples.
+  Out-of-band stuff, like failure to `require`, escapes its grasp.
+- Spec failures drop you into the innards of the RSpec matcher (or does it?  I
+  switched my Gemfile to use `pry-full` and for some reason it now does like
+  you'd want)
+- NoMethodError is treated as a plain exception. Would be nice if it started the
+  "class Foo; def xyz; …" in the Pry input buffer.
+- We still don't have a good `edit` command, nor `Pry.save`, both of which
+  would be huge wins, here.
+
 The Companion
 -------------
 
