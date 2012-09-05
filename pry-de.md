@@ -92,9 +92,6 @@ So, here's the idea:
 Troubles so far:
 - That gist's code only catches proper exceptions from within examples.
   Out-of-band stuff, like failure to `require`, escapes its grasp.
-- Spec failures drop you into the innards of the RSpec matcher (or does it?  I
-  switched my Gemfile to use `pry-full` and for some reason it now does like
-  you'd want)
 - NoMethodError is treated as a plain exception. Would be nice if it started the
   "class Foo; def xyz; …" in the Pry input buffer.
 - We still don't have a good `edit` command, nor `Pry.save`, both of which
@@ -107,8 +104,12 @@ Troubles so far:
 - Need a part of `,,e` that knows about `_ex_`+`pry-resuce`, and does a
   `try-again` by default.
 - Maybe the "ran all tests successfully" step should kick you back into the
-  implementation for a refactor step. Perhaps a guard command that runs [gqvim](https://github.com/sharpsaw/git-dots/blob/master/bin/gqvim) is in order?
-- Then maybe a VCS step?
+  implementation for a refactor step. I'm thinking this should happen either
+  in Guard or the RSpec testrunner: https://github.com/guard/guard/issues/321
+
+Solutions so far:
+- Installing `pry-stack_explorer` keeps spec failures from dropping you into
+  the innards of the RSpec matcher.
 
 The Companion
 -------------
