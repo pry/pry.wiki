@@ -71,6 +71,7 @@ We need:
   defaultly-available theme when you install the pry-themes gem. Perhaps it
   should be part of .pry-derc)
 
+<a name="#red-green-refactor"/>
 The Loop
 --------
 
