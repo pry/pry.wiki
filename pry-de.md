@@ -71,7 +71,7 @@ We need:
   defaultly-available theme when you install the pry-themes gem. Perhaps it
   should be part of .pry-derc)
 
-<a name="#red-green-refactor"/>
+<a name="red-green-refactor"/>
 The Loop
 --------
 
@@ -106,6 +106,9 @@ Troubles so far:
   replicate, but it requires a `\`stty echo\`` to see what you're typing.
 - Need a part of `,,e` that knows about `_ex_`+`pry-resuce`, and does a
   `try-again` by default.
+- Maybe the "ran all tests successfully" step should kick you back into the
+  implementation for a refactor step.
+- Then maybe a VCS step?
 
 The Companion
 -------------
