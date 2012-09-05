@@ -98,6 +98,13 @@ Troubles so far:
   "class Foo; def xyz; …" in the Pry input buffer.
 - We still don't have a good `edit` command, nor `Pry.save`, both of which
   would be huge wins, here.
+- Need a method like the Rails console's `reload!`. Sometimes `edit` doesn't
+  know which you changed. Maybe some kind of `pry_restart!` to clear out
+  everything except what's on the filesystem?
+- Guard has some odd interaction with readline/pry that I have yet to reliably
+  replicate, but it requires a `\`stty echo\`` to see what you're typing.
+- Need a part of `,,e` that knows about `_ex_`+`pry-resuce`, and does a
+  `try-again` by default.
 
 The Companion
 -------------
