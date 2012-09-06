@@ -11,7 +11,7 @@ Exception handling
 * <a href="#edit___ex">Using the `edit --ex` command.</a>
 * <a href="#Exception_handler">Customising the exception handler.</a>
 * <a href="#Exception_whitelist">Configuring which exceptions are caught.</a>
-* <a href="#Exception_explorer">The pry-exception_explorer plugin.</a>
+* <a href="#Exception_explorer">The pry-rescue plugin.</a>
 
 [Back to Main Menu](https://github.com/pry/pry/wiki)
 
@@ -213,8 +213,8 @@ Pry.config.exception_whitelist = [SignalError, SystemExit, NoMemoryError]
 If you find a class of exception that you think Pry should not catch by default, please open a [bug report](/pry/pry/issues) and let us know.
 
 <a name="Exception_explorer">
-### The pry-exception_explorer plugin
+### The pry-rescue plugin
 
-For much more powerful exception handling, look into the [pry-exception_explorer](https://github.com/pry/pry-exception_explorer) plugin.
+For much more powerful exception handling, look into the [pry-rescue](https://github.com/conradirwin/pry-rescue) plugin.
 
 <a href="#Back_to_top">Back to top</a>
