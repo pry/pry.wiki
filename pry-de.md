@@ -134,8 +134,14 @@ Hopping around has to be as convenient (or more) than using:
     - with https://github.com/tpope/vim-rails
 - zsh with https://github.com/zsh-users/zaw
 
+The Lisp guys show up in force when it comes to advanced REPLing:
 - [light-table](http://www.kickstarter.com/projects/306316578/light-table) has
   some good ideas
+- [Open Genera vid: 1h09m](http://www.loper-os.org/?p=932) - A look at what
+  older Lisp systems did. [Disclaimer: rking hasn't watched this yet]
+- [SLIME vid (150mb
+  .mov)](http://common-lisp.net/project/movies/movies/slime.mov) [Haven't
+  watched this yet, either.]
 
 The Future
 ----------
