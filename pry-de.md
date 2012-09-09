@@ -128,20 +128,45 @@ For much of it, I imagine it should be upstreamed into pry itself, and the pry-d
 The Standards
 -------------
 
+Factor (thanks, epitron!)
+- http://youtu.be/f_0QlhYlS8g
+
+Smalltalk:
+- [Squeak](http://squeak.org) and its fork
+  [Pharo](http://www.pharo-project.org/) ([Pharocasts](http://www.pharo-project.org/documentation/screencasts))
+
+The Lisp guys show up in force when it comes to advanced REPLing:
+- [light-table](http://www.kickstarter.com/projects/306316578/light-table) has
+  some good ideas
+- From an old Lisp machine [Open
+  Genera](https://docs.google.com/a/wipomo.com/file/d/0Bw4Wz8Ir0pl1cmNRaHYwdU1wdXM/preview?pli=1#t=30m)
+  - The REPL responds to completed expressions instantly with an evaluation @34m
+  - When prompted for a string type, you can click on the previously-displayed
+    strings (and it's smart enough not to let you click on numbers, because
+    the context is wrong) @35m
+    - Keyboard lover's note: The mouse isn't necessary for this, you could just
+      narrow the pool for tabcompletion.
+  - The data display is nested (and zoomable) @35m30s
+  - The objects update even if you go back in the history and change the
+    values @36m
+  - Fuzzy-finding @37m
+  - Keyword context (like args completion) @37m30s
+  - Mentions "CLIM" as a successor?
+  - Asynchronous output to terminal (and mostly nondisruptive, and optional
+    even when they would be trouble)
+  - Clickable pointers (zooming in) @42m30s
+  - Interactive documentation, with a smartish tree context @43m00s
+  - Runnable examples in docs @45m
+  - …will watch the rest soon.
+- [SLIME vid (150mb
+  .mov)](http://common-lisp.net/project/movies/movies/slime.mov) [Haven't
+  watched this yet, either.]
+
 Hopping around has to be as convenient (or more) than using:
 - vim
     - with https://github.com/kien/ctrlp.vim
     - with https://github.com/tpope/vim-rails
 - zsh with https://github.com/zsh-users/zaw
-
-The Lisp guys show up in force when it comes to advanced REPLing:
-- [light-table](http://www.kickstarter.com/projects/306316578/light-table) has
-  some good ideas
-- [Open Genera vid: 1h09m](http://www.loper-os.org/?p=932) - A look at what
-  older Lisp systems did. [Disclaimer: rking hasn't watched this yet]
-- [SLIME vid (150mb
-  .mov)](http://common-lisp.net/project/movies/movies/slime.mov) [Haven't
-  watched this yet, either.]
 
 The Future
 ----------
@@ -150,4 +175,13 @@ Some things that might happen:
 
 - It could become standard practice to make processes have a pry-remote
   backdoor for debugging/runtime-feature-addition.
-- `pry-exception_explorer` could be ready at all times, with an interface similar to the menu provided by the `hammertime` gem.
+- `pry-exception_explorer` could be ready at all times, with an interface
+  similar to the menu provided by the `hammertime` gem.
+- Could drive more advanced terminal interaction, such as
+  [Termkit](http://acko.net/blog/on-termkit/) (or perhaps even use the gruesome
+  w3m+xterm hack to display graphics.)
+- As epitron points out, we should look into more of the ideas from
+  [Viewpoints Research Institute](http://vpri.org/html/writings.php)
+<!--
+vim:ft=markdown
+-->
