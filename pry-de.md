@@ -139,40 +139,40 @@ The Lisp guys show up in force when it comes to advanced REPLing:
 - [light-table](http://www.kickstarter.com/projects/306316578/light-table) has
   some good ideas
 - From an old Lisp machine [Open
-  Genera](https://docs.google.com/a/wipomo.com/file/d/0Bw4Wz8Ir0pl1cmNRaHYwdU1wdXM/preview?pli=1#t=30m)
-  - The REPL responds to completed expressions instantly with an evaluation @34m
+  Genera](https://docs.google.com/a/foo.com/file/d/0Bw4Wz8Ir0pl1cmNRaHYwdU1wdXM/preview?pli=1#t=30m)
+  - The REPL responds to completed expressions instantly with an evaluation [@34m](https://docs.google.com/a/foo.com/file/d/0Bw4Wz8Ir0pl1cmNRaHYwdU1wdXM/preview?pli=1#t=34m)
   - When prompted for a string type, you can click on the previously-displayed
     strings (and it's smart enough not to let you click on numbers, because
-    the context is wrong) @35m
+    the context is wrong) [@35m](https://docs.google.com/a/foo.com/file/d/0Bw4Wz8Ir0pl1cmNRaHYwdU1wdXM/preview?pli=1#t=35m)
     - Keyboard lover's note: The mouse isn't necessary for this, you could just
       narrow the pool for tabcompletion.
-  - The data display is nested (and zoomable) @35m30s
+  - The data display is nested (and zoomable) [@35m30s](https://docs.google.com/a/foo.com/file/d/0Bw4Wz8Ir0pl1cmNRaHYwdU1wdXM/preview?pli=1#t=35m30s)
   - The objects update even if you go back in the history and change the
-    values @36m
-  - Fuzzy-finding @37m
-  - Keyword context (like args completion) @37m30s
+    values [@36m](https://docs.google.com/a/foo.com/file/d/0Bw4Wz8Ir0pl1cmNRaHYwdU1wdXM/preview?pli=1#t=36m)
+  - Fuzzy-finding [@37m](https://docs.google.com/a/foo.com/file/d/0Bw4Wz8Ir0pl1cmNRaHYwdU1wdXM/preview?pli=1#t=37m)
+  - Keyword context (like args completion) [@37m30s](https://docs.google.com/a/foo.com/file/d/0Bw4Wz8Ir0pl1cmNRaHYwdU1wdXM/preview?pli=1#t=37m30s)
   - Mentions "CLIM" as a successor?
   - Asynchronous output to terminal (and mostly nondisruptive, and optional
     even when they would be trouble)
-  - Clickable pointers (zooming in) @42m30s
-  - Interactive documentation, with a smartish tree context @43m00s
-  - Runnable examples in docs @45m
-  - Creating a record, getting an error — beginning of debug sequence @45m35s
+  - Clickable pointers (zooming in) [@42m30s](https://docs.google.com/a/foo.com/file/d/0Bw4Wz8Ir0pl1cmNRaHYwdU1wdXM/preview?pli=1#t=42m30s)
+  - Interactive documentation, with a smartish tree context [@43m00s](https://docs.google.com/a/foo.com/file/d/0Bw4Wz8Ir0pl1cmNRaHYwdU1wdXM/preview?pli=1#t=43m00s)
+  - Runnable examples in docs [@45m](https://docs.google.com/a/foo.com/file/d/0Bw4Wz8Ir0pl1cmNRaHYwdU1wdXM/preview?pli=1#t=45m)
+  - Creating a record, getting an error — beginning of debug sequence [@45m35s](https://docs.google.com/a/foo.com/file/d/0Bw4Wz8Ir0pl1cmNRaHYwdU1wdXM/preview?pli=1#t=45m35s)
     - Ctrl+b = backtrace, clickable.
     - Cool little scrollbar UI dotted line
-  - "More interesting" backtrace @47m45s
+  - "More interesting" backtrace [@47m45s](https://docs.google.com/a/foo.com/file/d/0Bw4Wz8Ir0pl1cmNRaHYwdU1wdXM/preview?pli=1#t=47m45s)
     - Ctrl+e to hop to editor
-    - Stack-down @49m30s
-    - Pull up temp REPL while editing @51m30s
+    - Stack-down [@49m30s](https://docs.google.com/a/foo.com/file/d/0Bw4Wz8Ir0pl1cmNRaHYwdU1wdXM/preview?pli=1#t=49m30s)
+    - Pull up temp REPL while editing [@51m30s](https://docs.google.com/a/foo.com/file/d/0Bw4Wz8Ir0pl1cmNRaHYwdU1wdXM/preview?pli=1#t=51m30s)
     - Holding down Ctrl makes the UI work charwise, instead of object-wise (like holding down Shift in a mouse-aware ncurses program)
     - Forgetting a paren, just to remind us he's using Lisp (though, he says the tools would have warned him if he had've taken a few more steps).
-    - M-x start-patch (like commit+push with git) @55m
+    - M-x start-patch (like commit+push with git) [@55m](https://docs.google.com/a/foo.com/file/d/0Bw4Wz8Ir0pl1cmNRaHYwdU1wdXM/preview?pli=1#t=55m)
     - M-x start-private-patch (like local commit with git)
-    - Using basic object display as GUI tool for commit task @56m45s
+    - Using basic object display as GUI tool for commit task [@56m45s](https://docs.google.com/a/foo.com/file/d/0Bw4Wz8Ir0pl1cmNRaHYwdU1wdXM/preview?pli=1#t=56m45s)
   - A mess+solution regarding Common Lisp namespacing.
   - Version control at the filesystem level.
-  - Graphics output to console @1h2m30s
-  - Peeking into running process @1h07m
+  - Graphics output to console [@1h2m30s](https://docs.google.com/a/foo.com/file/d/0Bw4Wz8Ir0pl1cmNRaHYwdU1wdXM/preview?pli=1#t=1h2m30s)
+  - Peeking into running process [@1h07m](https://docs.google.com/a/foo.com/file/d/0Bw4Wz8Ir0pl1cmNRaHYwdU1wdXM/preview?pli=1#t=1h07m)
 - [SLIME vid (150mb
   .mov)](http://common-lisp.net/project/movies/movies/slime.mov) [TOWATCH]
 
