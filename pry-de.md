@@ -157,10 +157,24 @@ The Lisp guys show up in force when it comes to advanced REPLing:
   - Clickable pointers (zooming in) @42m30s
   - Interactive documentation, with a smartish tree context @43m00s
   - Runnable examples in docs @45m
-  - …will watch the rest soon.
+  - Creating a record, getting an error — beginning of debug sequence @45m35s
+    - Ctrl+b = backtrace, clickable.
+    - Cool little scrollbar UI dotted line
+  - "More interesting" backtrace @47m45s
+    - Ctrl+e to hop to editor
+    - Stack-down @49m30s
+    - Pull up temp REPL while editing @51m30s
+    - Holding down Ctrl makes the UI work charwise, instead of object-wise (like holding down Shift in a mouse-aware ncurses program)
+    - Forgetting a paren, just to remind us he's using Lisp (though, he says the tools would have warned him if he had've taken a few more steps).
+    - M-x start-patch (like commit+push with git) @55m
+    - M-x start-private-patch (like local commit with git)
+    - Using basic object display as GUI tool for commit task @56m45s
+  - A mess+solution regarding Common Lisp namespacing.
+  - Version control at the filesystem level.
+  - Graphics output to console @1h2m30s
+  - Peeking into running process @1h07m
 - [SLIME vid (150mb
-  .mov)](http://common-lisp.net/project/movies/movies/slime.mov) [Haven't
-  watched this yet, either.]
+  .mov)](http://common-lisp.net/project/movies/movies/slime.mov) [TOWATCH]
 
 Hopping around has to be as convenient (or more) than using:
 - vim
