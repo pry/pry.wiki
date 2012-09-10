@@ -151,7 +151,8 @@ An old Lisp machine, [Open Genera](https://docs.google.com/a/foo.com/file/d/0Bw4
     values [@36m](https://docs.google.com/a/foo.com/file/d/0Bw4Wz8Ir0pl1cmNRaHYwdU1wdXM/preview?pli=1#t=36m)
   - Fuzzy-finding [@37m](https://docs.google.com/a/foo.com/file/d/0Bw4Wz8Ir0pl1cmNRaHYwdU1wdXM/preview?pli=1#t=37m)
   - Keyword context (like args completion) [@37m30s](https://docs.google.com/a/foo.com/file/d/0Bw4Wz8Ir0pl1cmNRaHYwdU1wdXM/preview?pli=1#t=37m30s)
-  - Mentions "CLIM" as a successor?
+  - Mentions [CLIM](https://en.wikipedia.org/wiki/CLIM), a successor of the
+    Symbolics machines.
   - Asynchronous output to terminal (and mostly nondisruptive, and optional
     even when they would be trouble)
   - Clickable pointers (zooming in) [@42m30s](https://docs.google.com/a/foo.com/file/d/0Bw4Wz8Ir0pl1cmNRaHYwdU1wdXM/preview?pli=1#t=42m30s)
