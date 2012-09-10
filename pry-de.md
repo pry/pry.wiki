@@ -128,18 +128,17 @@ For much of it, I imagine it should be upstreamed into pry itself, and the pry-d
 The Standards
 -------------
 
-Factor (thanks, epitron!)
-- http://youtu.be/f_0QlhYlS8g
+Factor (thanks, epitron!) http://youtu.be/f_0QlhYlS8g [TOWATCH]
 
-Smalltalk:
-- [Squeak](http://squeak.org) and its fork
+Smalltalk: [Squeak](http://squeak.org) and its fork
   [Pharo](http://www.pharo-project.org/) ([Pharocasts](http://www.pharo-project.org/documentation/screencasts))
 
-The Lisp guys show up in force when it comes to advanced REPLing:
-- [light-table](http://www.kickstarter.com/projects/306316578/light-table) has
+[light-table](http://www.kickstarter.com/projects/306316578/light-table) has
   some good ideas
-- From an old Lisp machine [Open
-  Genera](https://docs.google.com/a/foo.com/file/d/0Bw4Wz8Ir0pl1cmNRaHYwdU1wdXM/preview?pli=1#t=30m)
+
+[SLIME vid (150mb .mov)](http://common-lisp.net/project/movies/movies/slime.mov) [TOWATCH]
+
+An old Lisp machine, [Open Genera](https://docs.google.com/a/foo.com/file/d/0Bw4Wz8Ir0pl1cmNRaHYwdU1wdXM/preview?pli=1#t=30m)
   - The REPL responds to completed expressions instantly with an evaluation [@34m](https://docs.google.com/a/foo.com/file/d/0Bw4Wz8Ir0pl1cmNRaHYwdU1wdXM/preview?pli=1#t=34m)
   - When prompted for a string type, you can click on the previously-displayed
     strings (and it's smart enough not to let you click on numbers, because
@@ -173,8 +172,6 @@ The Lisp guys show up in force when it comes to advanced REPLing:
   - Version control at the filesystem level.
   - Graphics output to console [@1h2m30s](https://docs.google.com/a/foo.com/file/d/0Bw4Wz8Ir0pl1cmNRaHYwdU1wdXM/preview?pli=1#t=1h2m30s)
   - Peeking into running process [@1h07m](https://docs.google.com/a/foo.com/file/d/0Bw4Wz8Ir0pl1cmNRaHYwdU1wdXM/preview?pli=1#t=1h07m)
-- [SLIME vid (150mb
-  .mov)](http://common-lisp.net/project/movies/movies/slime.mov) [TOWATCH]
 
 Hopping around has to be as convenient (or more) than using:
 - vim
