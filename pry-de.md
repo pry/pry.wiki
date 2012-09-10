@@ -138,6 +138,7 @@ Smalltalk: [Squeak](http://squeak.org) and its fork
 
 [SLIME vid (150mb .mov)](http://common-lisp.net/project/movies/movies/slime.mov) [TOWATCH]
 
+<a name="open-genera"/>
 An old Lisp machine, [Open Genera](https://docs.google.com/a/foo.com/file/d/0Bw4Wz8Ir0pl1cmNRaHYwdU1wdXM/preview?pli=1#t=30m)
   - The REPL responds to completed expressions instantly with an evaluation [@34m](https://docs.google.com/a/foo.com/file/d/0Bw4Wz8Ir0pl1cmNRaHYwdU1wdXM/preview?pli=1#t=34m)
   - When prompted for a string type, you can click on the previously-displayed
