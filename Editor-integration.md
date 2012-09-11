@@ -7,7 +7,7 @@
 * <a href="#Set_editor">Setting the default editor</a>
 * <a href="#Edit_command">Using the `edit` command</a>
 * <a href="#Edit_method">Editing a method with the `edit-method` command </a>
-
+* [Integrating Pry into Emacs](ruby-dev.el)
 
 [Back to Main Menu](https://github.com/pry/pry/wiki)
 
