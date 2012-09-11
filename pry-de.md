@@ -111,13 +111,13 @@ Solutions so far:
 - Installing `pry-stack_explorer` keeps spec failures from dropping you into
   the innards of the RSpec matcher.
 
-The Companion
+Web Companion
 -------------
 
-pry-de will integrate with [pry-mirror](https://github.com/jasonlaster/pry-mirror) for the webbishness. (This is good for a richer screen space, plus also integration with the rendering and browser state.)
+pry-de could integrate with something like [pry-mirror](https://github.com/jasonlaster/pry-mirror). This could allow for an easy upgrade of UI, such as hyperlinking, subdividing the screen, and graphics, but it could also have some killer use cases along the lines of rapidly developing views or AJAX code.
 
-The Education
--------------
+Education
+---------
 
 Some of this stuff is simply a matter of teaching users how to use the Pry (and Ruby (and shell)) they already have.
 
