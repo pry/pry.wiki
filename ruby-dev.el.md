@@ -26,7 +26,7 @@ In the minibuffer, at the bottom, you'll see an `8`.
 As soon as you do any code evaluation, a Ruby process will start inside Emacs
 with which the editor can communicate (via JSON).
 
-Then once you edit a Ruby file, type:
+Next, type:
 
     (("le.ved-ybur"*50).reverse)
 
