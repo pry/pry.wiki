@@ -20,12 +20,21 @@ Do everything we that we can currently do from vim/emacs/TextMate/etc., faster a
 The Implementation
 ------------------
 
-We need:
-- To actually create the `pry-de` repo and gem. Need to make a decision about what things should go in it, at first. **(bani estimate: )**
+There is sort of a split path at this point.
+
+One way to go is to integrate from the editor outward, e.g.:
+- [pry-dev.el](pry-dev.el)
+- vim+tmux+tslime
+
+But the other way is to start from the Pry CLI outward, which needs some
+pieces:
+- `save-source` — a command to write REPL'd methods to disk.
+- `edit Klass` — a command to open the editor like `edit-method Klass#meth`
+- To actually create the `pry-de` repo and gem. Need to make a decision about what things should go in it, at first.
 - The `edit` command to:
   * Tabcomplete filenames **([done](https://github.com/rking/pry/commit/4fca664ebc0e9abb9286da501900a60d924bbf7e))**
   * edit classes as well as methods (and give a good interface for when the
-    class is scattered, i.e., reopoened or dynamically created somehow) **(bani estimate: )**
+    class is scattered, i.e., reopoened or dynamically created somehow)
   * Somehow be test/spec-aware. Like `edit -t SomeClass` brings you to the
     spec for it. This might require a mapping somewhere. Or maybe it's time to
     start putting tests inline with the implementation?
@@ -33,7 +42,7 @@ We need:
   that code as a method inside an actual file. (In fact, it should maybe be
   the default behavior of `edit` that it only works in a scrap space then
   syncs with the file. If you spend too much time camped out in the editor you
-  lose the REPL power.) **(bani estimate: )**
+  lose the REPL power.)
 - The `,,e` commandable:
   * `,,` because it's a syntax error (thus clearly not Ruby), and easy to type.
   * `,,e` added to the end of a line like `? Foo.bar` to act like `edit-method Foo.bar`
