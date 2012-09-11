@@ -23,7 +23,7 @@ The Implementation
 There is sort of a split path at this point.
 
 One way to go is to integrate from the editor outward, e.g.:
-- [pry-dev.el](pry-dev.el)
+- Mon Ouïe's [ruby-dev.el](ruby-dev.el)
 - vim+tmux+tslime
 
 But the other way is to start from the Pry CLI outward, which needs some
