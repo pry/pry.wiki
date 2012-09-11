@@ -23,13 +23,11 @@ The Implementation
 There is sort of a split path at this point.
 
 One way to go is to integrate from the editor outward, e.g.:
-- Mon Ouïe's [ruby-dev.el](ruby-dev.el)
-- vim+tmux+tslime
+- emacs through Mon Ouïe's [ruby-dev.el](ruby-dev.el)
+- vim through [slime.vim (for screen)](http://technotales.wordpress.com/2007/10/03/like-slime-for-vim/) or [tslime.vim (for tmux)](https://github.com/kikijump/tslime.vim)
 
 But the other way is to start from the Pry CLI outward, which needs some
 pieces:
-- `save-source` — a command to write REPL'd methods to disk.
-- `edit Klass` — a command to open the editor like `edit-method Klass#meth`
 - To actually create the `pry-de` repo and gem. Need to make a decision about what things should go in it, at first.
 - The `edit` command to:
   * Tabcomplete filenames **([done](https://github.com/rking/pry/commit/4fca664ebc0e9abb9286da501900a60d924bbf7e))**
@@ -38,15 +36,16 @@ pieces:
   * Somehow be test/spec-aware. Like `edit -t SomeClass` brings you to the
     spec for it. This might require a mapping somewhere. Or maybe it's time to
     start putting tests inline with the implementation?
-- After you sketch out some code interactively it should be easy to attach
-  that code as a method inside an actual file. (In fact, it should maybe be
-  the default behavior of `edit` that it only works in a scrap space then
-  syncs with the file. If you spend too much time camped out in the editor you
-  lose the REPL power.)
+- `save-source` — a command to write REPL'd methods to disk. After you sketch
+  out some code interactively it should be easy to attach that code as a
+  method inside an actual file. (In fact, it should maybe be the default
+  behavior of `edit` that it only works in a scrap space then syncs with the
+  file. If you spend too much time camped out in the editor you lose the REPL
+  power.) **(Note: There is already the `save-file` command, which helps)**
 - The `,,e` commandable:
   * `,,` because it's a syntax error (thus clearly not Ruby), and easy to type.
   * `,,e` added to the end of a line like `? Foo.bar` to act like `edit-method Foo.bar`
-  * `,,e` by itself will be `edit --current`n (or should it edit the current class?)
+  * `,,e` by itself will be `edit -c`
 - `r` will act like zsh's `r`: Repeating previous command.
     - Already done: `Pry.commands.alias_command 'r', 'history --replay -1'`
       **(TODO: create ~/.pry-derc, and `bin/pry-de` that does `-e load ~/.pry-derc`)**
