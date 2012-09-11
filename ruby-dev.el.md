@@ -30,7 +30,7 @@ Next, type:
 
     (("le.ved-ybur"*50).reverse)
 
-Then hit `C-c C-e` (or `C-x C-e`).
+Then hit `C-c C-e` (or `C-x C-e` ).
 
 The parens are here because this will evaluate the "Ruby sexp" (the unit of
 which is visible by pressing `C-M-b` and `C-M-f` to hop around.)
@@ -60,8 +60,10 @@ Further documentation
 ---------------------
 
 To see all keybindings, do:
+
     C-x C-h
 
 To see info about the internal functions, try:
+
     C-h a ruby-dev RET
 
