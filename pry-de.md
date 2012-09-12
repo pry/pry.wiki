@@ -212,6 +212,11 @@ An old Lisp machine, [Open Genera](https://docs.google.com/a/foo.com/file/d/0Bw4
   - Graphics output to console [@1h2m30s](https://docs.google.com/a/foo.com/file/d/0Bw4Wz8Ir0pl1cmNRaHYwdU1wdXM/preview?pli=1#t=1h2m30s)
   - Peeking into running process [@1h07m](https://docs.google.com/a/foo.com/file/d/0Bw4Wz8Ir0pl1cmNRaHYwdU1wdXM/preview?pli=1#t=1h07m)
 
+Multiple views of a project (not restricted to a single, serialized
+organization):
+- http://multiview.cs.pdx.edu/
+- Charles Simonyi's work: http://www.edge.org/digerati/simonyi/simonyi_p2.html ; ftp://ftp.research.microsoft.com/pub/tr/tr-95-52.doc 
+
 Hopping around has to be as convenient (or more) than using:
 - vim
     - with https://github.com/kien/ctrlp.vim
