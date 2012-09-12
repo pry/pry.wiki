@@ -159,7 +159,9 @@ Factor (thanks, epitron!) http://youtu.be/f_0QlhYlS8g [TOWATCH]
   seems) @10m
 - [Lengthy description of the language itself, which is really cool, but not
   related to pry-de]
-- Pausing on the bin-packing algorithm: http://youtu.be/f_0QlhYlS8gk#t=33m45s
+- `Ctrl+r` to profile @51m30
+- Pausing at http://youtu.be/f_0QlhYlS8gk#t=1h
+
 Also:
 - NoMethodError equivalents do some fuzzy-finding then offer you to pick one
   or defer definition.
