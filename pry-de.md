@@ -132,16 +132,38 @@ pry-de could integrate with something like [pry-mirror](https://github.com/jason
 Education
 ---------
 
-Some of this stuff is simply a matter of teaching users how to use the Pry (and Ruby (and shell)) they already have.
+Some of this stuff is simply a matter of teaching users how to use the Pry
+(and Ruby (and shell)) they already have.
 
-For example, check out readline's excellent Alt+Shift+_ binding to immediately insert the token from the previous line. (Note, this is [possible with vi keys as well](https://github.com/sharpsaw/vim-dots/blob/master/.inputrc).) 
+For example, I at first thought we'd need something like shell's `!$`
+expansion, but check out readline's excellent `Alt+.` (or `Alt+Shift+_`)
+binding to immediately insert the token from the previous line. (Note, this is
+[possible with vi keys as
+well](https://github.com/sharpsaw/vim-dots/blob/master/.inputrc).)
 
-For much of it, I imagine it should be upstreamed into pry itself, and the pry-de gem only being needed for bringing in some of the more intrusive/surprising bits (and also being useful to get the whole pack of dependencies in one shot).
+For much of it, I imagine it should be upstreamed into pry itself, and the
+pry-de gem only being needed for bringing in some of the more
+intrusive/surprising bits (and also being useful to get the whole pack of
+dependencies in one shot).
 
 The Standards
 -------------
 
 Factor (thanks, epitron!) http://youtu.be/f_0QlhYlS8g [TOWATCH]
+- `Ctrl+w` to start the current line in the "Walker", a step/next/etc
+  debugger [@5m15s](http://youtu.be/f_0QlhYlS8gk#t=5m15s)
+- Everything is hyperlinked, e.g. they define `factorial` using an interesting
+  `[a,b]` notation, but within the Walker you can click on it and see its
+  defintion.
+- `Ctrl+Shift+h` gives help for previous token (note: not working for me IRL, it
+  seems) @10m
+- [Lengthy description of the language itself, which is really cool, but not
+  related to pry-de]
+- Pausing on the bin-packing algorithm: http://youtu.be/f_0QlhYlS8gk#t=33m45s
+Also:
+- NoMethodError equivalents do some fuzzy-finding then offer you to pick one
+  or defer definition.
+- `F2` to refload all files
 
 Smalltalk: [Squeak](http://squeak.org) and its fork
   [Pharo](http://www.pharo-project.org/) ([Pharocasts](http://www.pharo-project.org/documentation/screencasts))
