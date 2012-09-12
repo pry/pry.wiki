@@ -15,21 +15,26 @@ An editor is a good "home base" for traditional development, because the whole m
 The Task
 --------
 
-Do everything we that we can currently do from vim/emacs/TextMate/etc., faster and with less distraction. (That "distraction" piece is why users click through inefficient menus with their mouse rather than learn the shortcuts — because the time it takes to stop and learn the efficient ways seems like too big a detraction from the current task. An example of what I mean by "with less distraction" is how you can exploratively Tab-complete things in Pry. You may not remember the method you're looking for, but after a few tabs you'll see it and remember without forgetting why you were headed there in the first place.)
+The key elements seem to be:
+- Exception handling that brings you into the code rather than just quitting.
+- Interactivity so you can explore the API
+- Promotion so you can make temporary scraps become permanent on the
+  filesystem, eventually to VCS.
+
+It's about tightening feedback cycles: shortening the time between when you
+have a question and when you get the answer.
+
 
 The Implementation
 ------------------
 
-There is sort of a split path at this point.
-
-One way to go is to integrate from the editor outward, e.g.:
+One important part is to integrate from the editor toward the REPL, e.g.:
 - emacs through Mon Ouïe's [ruby-dev.el](ruby-dev.el)
 - vim through [slime.vim (for screen)](http://technotales.wordpress.com/2007/10/03/like-slime-for-vim/) or [tslime.vim (for tmux)](https://github.com/kikijump/tslime.vim)
 
-But the other way is to start from the Pry CLI outward, which needs some
-pieces:
-- To actually create the `pry-de` repo and gem. Need to make a decision about what things should go in it, at first.
-- The `edit` command to:
+The other way is to integrate the REPL toward the filesystem (and editor):
+- To actually create the `pry-de` [repo](http://github.com/rking/pry-de) and [gem](http://rubygems.org/gems/pry-de).
+- The `edit` command needs to:
   * Tabcomplete filenames **([done](https://github.com/rking/pry/commit/4fca664ebc0e9abb9286da501900a60d924bbf7e))**
   * edit classes as well as methods (and give a good interface for when the
     class is scattered, i.e., reopoened or dynamically created somehow)
@@ -75,7 +80,7 @@ pieces:
   * These commands need more love. Will determine the missing bits soonish.
 - pry-vterm_aliases to reduce the need to drop back to the shell
 - pry-theme to homogenize syntax highlighting between REPL and text editor
-  (e.g., the vim-default theme). (Note: this is done, and vim-default a
+  (e.g., the vim-default theme). (**done**, and vim-default a
   defaultly-available theme when you install the pry-themes gem. Perhaps it
   should be part of .pry-derc)
 
@@ -189,6 +194,17 @@ Hopping around has to be as convenient (or more) than using:
     - with https://github.com/tpope/vim-rails
 - zsh with https://github.com/zsh-users/zaw
 
+We should be able to do everything we that we can currently do from
+vim/emacs/TextMate/etc., faster and with less distraction. (That "distraction"
+piece is why users click through inefficient menus with their mouse rather
+than learn the shortcuts — because the time it takes to stop and learn the
+efficient ways seems like too big a detraction from the current task. An
+example of what I mean by "with less distraction" is how you can exploratively
+Tab-complete things in Pry. You may not remember the method you're looking
+for, but after a few tabs you'll see it and remember without forgetting why
+you were headed there in the first place.)
+
+
 The Future
 ----------
 
@@ -203,6 +219,3 @@ Some things that might happen:
   w3m+xterm hack to display graphics.)
 - As epitron points out, we should look into more of the ideas from
   [Viewpoints Research Institute](http://vpri.org/html/writings.php)
-<!--
-vim:ft=markdown
--->
