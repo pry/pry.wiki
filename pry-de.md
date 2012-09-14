@@ -172,6 +172,8 @@ Also:
 Smalltalk: [Squeak](http://squeak.org) and its fork
   [Pharo](http://www.pharo-project.org/) ([Pharocasts](http://www.pharo-project.org/documentation/screencasts))
 
+[Common Lisp Exceptions](http://gigamonkeys.com/book/beyond-exception-handling-conditions-and-restarts.html)
+
 [light-table](http://www.kickstarter.com/projects/306316578/light-table) has
   some good ideas
 
