@@ -151,7 +151,7 @@ The Standards
 
 - IRT, which is this but for IRB: https://github.com/ddnexus/irt
 - Must match the speed of test runs in [this SublimeText
-  demo](http://youtu.be/05x1Jk4rT1A#3m50s). I have no idea how they're going
+  demo](http://youtu.be/05x1Jk4rT1A#t=3m50s). I have no idea how they're going
   so fast; I must be under-using Guard+Spork.
 
 Factor (thanks, epitron!) http://youtu.be/f_0QlhYlS8g [TOWATCH]
