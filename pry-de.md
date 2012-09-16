@@ -150,6 +150,9 @@ The Standards
 -------------
 
 - IRT, which is this but for IRB: https://github.com/ddnexus/irt
+- Must match the speed of test runs in [this SublimeText
+  demo](http://youtu.be/05x1Jk4rT1A#3m50s). I have no idea how they're going
+  so fast; I must be under-using Guard+Spork.
 
 Factor (thanks, epitron!) http://youtu.be/f_0QlhYlS8g [TOWATCH]
 - `Ctrl+w` to start the current line in the "Walker", a step/next/etc
@@ -267,3 +270,9 @@ Some things that might happen:
     - http://arxiv.org/abs/q-alg/9705009
     - Jaron Lanier
     - http://subtextual.org/ especially http://subtextual.org/demo1.html
+    - live/metacoding - "a company built by charles simonyi, ex senior
+      software architect at microsoft, working on making that easy intentional
+      software (intentsoft.com)"
+    - [Content Centric
+      Networking](http://en.wikipedia.org/wiki/Content-centric_networking) |
+      http://www.youtube.com/watch?v=gqGEMQveoqg
