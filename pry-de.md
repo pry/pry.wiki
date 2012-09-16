@@ -254,5 +254,16 @@ Some things that might happen:
 - Could drive more advanced terminal interaction, such as
   [Termkit](http://acko.net/blog/on-termkit/) (or perhaps even use the gruesome
   w3m+xterm hack to display graphics.)
-- As epitron points out, we should look into more of the ideas from
-  [Viewpoints Research Institute](http://vpri.org/html/writings.php)
+- epitron ideas:
+    - [Viewpoints Research Institute](http://vpri.org/html/writings.php)
+        - Especially STEPS, by Alan Kay
+    - http://chris.ill-logic.com/wiki/HCI/Speech_vs._Vision
+    - Brett Victor's [recent talk about live programming](http://vimeo.com/36579366)
+      (http://worrydream.com)
+    - [Aza Raskin (Mozilla
+      Labs)](http://www.alistapart.com/articles/neveruseawarning)
+    - http://chris.ill-logic.com/wiki/HCI/Speech_vs._Vision
+    - http://www.cs.iastate.edu/~design/vmil/2011/papers/p02-kell.pdf
+    - http://arxiv.org/abs/q-alg/9705009
+    - Jaron Lanier
+    - http://subtextual.org/ especially http://subtextual.org/demo1.html
