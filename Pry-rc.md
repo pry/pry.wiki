@@ -72,6 +72,9 @@ Pry.config.history.should_save = false
 
 Pry.config.prompt = [proc { "input> " },
                      proc { "     | " }]
+
+# Disable pry-buggy-plug:
+Pry.plugins["buggy-plug"].disable!
 ```
 
 
