@@ -56,9 +56,7 @@ The other way is to integrate the REPL toward the filesystem (and editor):
   * `,,e` added to the end of a line (like `? Foo.bar ,,e` to act like `edit-method Foo.bar`
     (`,,` because it's a syntax error (thus clearly not Ruby), and easy to type.)
   * `,e` by itself will have some context-sensitive semantics to complement `edit -c`
-- `,r` will act like zsh's `r`: Repeating previous command.
-    - Already done: `Pry.commands.alias_command 'r', 'history --replay -1'`
-      **(TODO: create ~/.pry-derc, and `bin/pry-de` that does `-e load ~/.pry-derc`)**
+- `,r` will act like zsh's `r`: Repeating previous command.  (**[done](https://github.com/rking/pry-de/blob/master/lib/pry-de.rb)**)
 - Rails optimizations
    * `,emodel` ⇒ `edit app/model/#{arg}`
    * `,econtroller`
@@ -68,14 +66,14 @@ The other way is to integrate the REPL toward the filesystem (and editor):
        - `show-models`
        - `show-routes` (Note especially how it executes instantaneously (compared to the sluggish `rake routes`). This is because working at run-time ≡ winning.)
        - `show-middleware`
-- `pry-debugger` for stepping: added as dep, and short commands for each (_[done](https://github.com/rking/pry-de/blob/master/lib/pry-de.rb)_)
-  * Make `,,` shorten `,c ,s ,n` to `c s n` (_[done](https://github.com/rking/pry-de/blob/master/lib/pry-de.rb)_)
+- `pry-debugger` for stepping: added as dep, and short commands for each (**[done](https://github.com/rking/pry-de/blob/master/lib/pry-de.rb)**)
+  * Make `,,` shorten `,c ,s ,n` to `c s n` * (**[done](https://github.com/rking/pry-de/blob/master/lib/pry-de.rb)**)
   * Also need a good way to start stepping when interactive. Currently I
     `def xx; binding.pry; do_what_i_want_to_trace end; xx` but it should be
     better. See: nixme/pry-debugger#14, where Banister said he has a local
     fix.
 - pry-stack_explorer, and pry-exception_explorer to make the runtime
-  env more maneuverable. (_[done](https://github.com/rking/pry-de/blob/master/lib/pry-de.rb)_)
+  env more maneuverable.  (**[done](https://github.com/rking/pry-de/blob/master/lib/pry-de.rb)**)
 - pry-git for git stuff.
   * These commands need more love. Will determine the missing bits soonish.
 - pry-vterm_aliases to reduce the need to drop back to the shell
