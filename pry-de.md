@@ -38,7 +38,7 @@ One important part is to integrate from the editor toward the REPL, e.g.:
       * '\\pryh' brings up interactive prompt
 
 The other way is to integrate the REPL toward the filesystem (and editor):
-- To actually create the `pry-de` [repo](http://github.com/rking/pry-de) and [gem](http://rubygems.org/gems/pry-de).
+- `pry-de` [repo](http://github.com/rking/pry-de) and [gem v0.0.0](http://rubygems.org/gems/pry-de).
 - The `edit` command needs to:
   * Tabcomplete filenames **([done](https://github.com/rking/pry/commit/4fca664ebc0e9abb9286da501900a60d924bbf7e))**
   * edit classes as well as methods (and give a good interface for when the
