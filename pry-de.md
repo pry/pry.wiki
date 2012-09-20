@@ -30,7 +30,12 @@ The Implementation
 
 One important part is to integrate from the editor toward the REPL, e.g.:
 - emacs through Mon Ouïe's [ruby-dev.el](ruby-dev.el)
-- vim through [slime.vim (for screen)](http://technotales.wordpress.com/2007/10/03/like-slime-for-vim/) or [tslime.vim (for tmux)](https://github.com/kikijump/tslime.vim)
+- vim
+  * [tslime.vim (for tmux)](https://github.com/kikijump/tslime.vim) (See the ancestry here: [slime.vim (for screen)](http://technotales.wordpress.com/2007/10/03/like-slime-for-vim/).)
+      * Note: pry-de should include a vim file to be a better version of this.
+  * Command to slurp some part of the tail of `~/.pry_history`
+      * '\\pry-1' does the last one
+      * '\\pryh' brings up interactive prompt
 
 The other way is to integrate the REPL toward the filesystem (and editor):
 - To actually create the `pry-de` [repo](http://github.com/rking/pry-de) and [gem](http://rubygems.org/gems/pry-de).
@@ -47,42 +52,37 @@ The other way is to integrate the REPL toward the filesystem (and editor):
   behavior of `edit` that it only works in a scrap space then syncs with the
   file. If you spend too much time camped out in the editor you lose the REPL
   power.) **(Note: There is already the `save-file` command, which helps)**
-- The `,,e` commandable:
-  * `,,` because it's a syntax error (thus clearly not Ruby), and easy to type.
-  * `,,e` added to the end of a line like `? Foo.bar` to act like `edit-method Foo.bar`
-  * `,,e` by itself will be `edit -c`
-- `r` will act like zsh's `r`: Repeating previous command.
+- The `,e` command:
+  * `,,e` added to the end of a line (like `? Foo.bar ,,e` to act like `edit-method Foo.bar`
+    (`,,` because it's a syntax error (thus clearly not Ruby), and easy to type.)
+  * `,e` by itself will have some context-sensitive semantics to complement `edit -c`
+- `,r` will act like zsh's `r`: Repeating previous command.
     - Already done: `Pry.commands.alias_command 'r', 'history --replay -1'`
       **(TODO: create ~/.pry-derc, and `bin/pry-de` that does `-e load ~/.pry-derc`)**
 - Rails optimizations
-   * `,model` ⇒ `app/model/#{arg}`
-   * `,controller`
+   * `,emodel` ⇒ `edit app/model/#{arg}`
+   * `,econtroller`
+   * `,a` ⇒ "Alternate", hop from implementation to test/spec.
    * …Otherwise steal everything from [rails-vim](https://github.com/tpope/vim-rails).
    * Note: The newer versions of the `pry-rails` gem have some cool commands:
        - `show-models`
        - `show-routes` (Note especially how it executes instantaneously (compared to the sluggish `rake routes`). This is because working at run-time ≡ winning.)
        - `show-middleware`
-- Test optimizations
-   * `,a` ⇒ "Alternate", hop from implementation to test/spec.
-- `pry-debugger` for stepping **(TODO: Add pry-debugger as dep, add these in
-  .pry-derc)**
-  * `Pry.commands.alias_command ',c', 'continue'`
-  * `Pry.commands.alias_command ',s', 'step'`
-  * `Pry.commands.alias_command ',n', 'next'`
-  * Make `,,` shorten `,c ,s ,n` to `c s n`
+- `pry-debugger` for stepping: added as dep, and short commands for each (_[done](https://github.com/rking/pry-de/blob/master/lib/pry-de.rb)_)
+  * Make `,,` shorten `,c ,s ,n` to `c s n` (_[done](https://github.com/rking/pry-de/blob/master/lib/pry-de.rb)_)
   * Also need a good way to start stepping when interactive. Currently I
     `def xx; binding.pry; do_what_i_want_to_trace end; xx` but it should be
-    better. pry-debugger actually lets you set breakpoints, but this doesn't
-    work for interactive stuff.
+    better. See: nixme/pry-debugger#14, where Banister said he has a local
+    fix.
 - pry-stack_explorer, and pry-exception_explorer to make the runtime
-  env more maneuverable.
+  env more maneuverable. (_[done](https://github.com/rking/pry-de/blob/master/lib/pry-de.rb)_)
 - pry-git for git stuff.
   * These commands need more love. Will determine the missing bits soonish.
 - pry-vterm_aliases to reduce the need to drop back to the shell
 - pry-theme to homogenize syntax highlighting between REPL and text editor
-  (e.g., the vim-default theme). (**done**, and vim-default a
-  defaultly-available theme when you install the pry-themes gem. Perhaps it
-  should be part of .pry-derc)
+  (e.g., the vim-default theme). (Done-ish. My new
+  [detailed.vim](https://github.com/sharpsaw/vim-dots/blob/master/.vim/colors/detailed.vim) theme is on
+  a solid start, but I need to update `pry-theme`s `vim-detailed` to match)
 
 <a name="red-green-refactor"/>
 The Loop
@@ -114,7 +114,7 @@ Troubles so far:
   everything except what's on the filesystem?
 - Guard has some odd interaction with readline/pry that I have yet to reliably
   replicate, but it requires a `\`stty echo\`` to see what you're typing.
-- Need a part of `,,e` that knows about `_ex_`+`pry-resuce`, and does a
+- Need a part of `,e` that knows about `_ex_`+`pry-resuce`, and does a
   `try-again` by default.
 - Maybe the "ran all tests successfully" step should kick you back into the
   implementation for a refactor step. I'm thinking this should happen either
