@@ -182,7 +182,33 @@ Twey │ And/or Connor McBride's ‘Frank’
 [light-table](http://www.kickstarter.com/projects/306316578/light-table) has
   some good ideas
 
-[SLIME vid (150mb .mov)](http://common-lisp.net/project/movies/movies/slime.mov) [TOWATCH]
+[SLIME vid (150mb .mov)](http://common-lisp.net/project/movies/movies/slime.mov)
+- First ~8 minutes: Cumbrous setup of Swank on remote machine, Slime on local machine
+- 8:23 `*`/`**`/`***` (like Pry's `_`/`__`/`_out_[-2]`)
+- 'Output Presentations': Allow references to any value previously output by REPL
+- 9:25 Shortcuts: Get list by hitting `,` on empty line. Includes
+  `change-directory`, `change-package`, `help`, etc. (Like Pry's commands)
+- 10:04 `C-c C-d d` = `slime-describe-symbol`. Like `show-doc`
+- 11:58 `C-c C-d h` = `slime-hyperspec-lookup`. 
+- 12:45
+  * `C-M-x` = `slime-eval-defun`, evaluate 'toplevel form'
+  * `C-x C-e` = `slime-eval-last-expression` (evaluate form to left of cursor)
+- 13:49 - Slime selector
+    * `?` - help
+    * `c` - "SLIME connections buffer" (?)
+    * `d` - "\*sldb\* buffer for the current connection" (?)
+    * `e` - most recently visited emacs-lisp-mode buffer (Like pry-de
+      `refactor` or `respec`)
+    * `i` - "\*inferior-lisp\* buffer" (?)
+    * `l` - same as `e` but for lisp-mode instead of emacs-lisp-mode
+    * `r` - SLIME REPL
+    * `s` - \*slime-scratch\* buffer
+    * `t` - "SLIME threads buffer" (?)
+    * `v` - "\*slime-events\* buffer" (?)
+    * `n` - "Cycle to the next Lisp connection" (?)
+    * `m` - "First mrepl-buffer" (?)
+- (Pausing at 14:06 for now)
+- Slime has fuzzy symbol completion (optional)
 
 <a name="open-genera"/>
 An old Lisp machine, [Open Genera](https://docs.google.com/a/foo.com/file/d/0Bw4Wz8Ir0pl1cmNRaHYwdU1wdXM/preview?pli=1#t=30m)
@@ -274,3 +300,4 @@ Some things that might happen:
     - [Content Centric
       Networking](http://en.wikipedia.org/wiki/Content-centric_networking) |
       http://www.youtube.com/watch?v=gqGEMQveoqg
+4gi
