@@ -184,18 +184,15 @@ Twey │ And/or Connor McBride's ‘Frank’
 
 [SLIME vid (150mb .mov)](http://common-lisp.net/project/movies/movies/slime.mov)
 - First ~8 minutes: Cumbrous setup of Swank on remote machine, Slime on local machine
-- 8:23 `*`/`**`/`***` (like Pry's `_`/`__`/`_out_[-2]`)
+- `*`/`**`/`***` (like Pry's `_`/`__`/`_out_[-2]`) # `mplayer slime.mov -ss 8:23`
 - 'Output Presentations': Allow references to any value previously output by REPL
-- 9:25 Shortcuts: Get list by hitting `,` on empty line. Includes
-  `change-directory`, `change-package`, `help`, etc. (Like Pry's commands)
-- 10:04 `C-c C-d d` = `slime-describe-symbol`. Like `show-doc`
-- 11:58 `C-c C-d h` = `slime-hyperspec-lookup`. 
-- 12:45
-  * `C-M-x` = `slime-eval-defun`, evaluate 'top-level form'
-  * `C-x C-e` = `slime-eval-last-expression` (evaluate form to left of cursor)
-  * 17:16 `C-c C-c` Sends top-level form to SLIME, but don't show expression
-    result
-- 13:49 - Slime selector
+- Shortcuts: Get list by hitting `,` on empty line. Includes `change-directory`, `change-package`, `help`, etc. (Like Pry's commands) # `mplayer slime.mov -ss 9:25`
+- `C-c C-d d` = `slime-describe-symbol`. Like `show-doc` # `mplayer slime.mov -ss 10:04`
+- `C-c C-d h` = `slime-hyperspec-lookup`.  # `mplayer slime.mov -ss 11:58`
+- `C-M-x` = `slime-eval-defun`, evaluate 'top-level form' # `mplayer slime.mov -ss 12:45`
+- `C-x C-e` = `slime-eval-last-expression` (evaluate form to left of cursor)
+- `C-c C-c` Sends top-level form to SLIME, but don't show expression result # `mplayer slime.mov -ss 17:16`
+- Slime selector # `mplayer slime.mov -ss 13:49`
     * `?` - help
     * `c` - "SLIME connections buffer" (you can connect to several lisps at
       once. I think that's what this is.)
@@ -210,12 +207,12 @@ Twey │ And/or Connor McBride's ‘Frank’
     * `v` - "\*slime-events\* buffer" (?)
     * `n` - "Cycle to the next Lisp connection"
     * `m` - "First mrepl-buffer" (?)
-- 14:20 `change-package` (like Pry's `cd`?)
-- 15:17 Typing function name gives signature for `lambda list` (looks like method signature)
-- 17:05 `C-M-q` = `indent-sexp` (Like vim `=`)
-- 19:15 `C-c C-k` compiles whole file
-- 19:39 SLIME's completion. Is fuzzy with visible
-- 22:22 SLIME debugger.
+- `change-package` (like Pry's `cd`?) # `mplayer slime.mov -ss 14:20`
+- Typing function name gives signature for `lambda list` (looks like method signature) # `mplayer slime.mov -ss 15:17`
+- `C-M-q` = `indent-sexp` (Like vim `=`) # `mplayer slime.mov -ss 17:05`
+- `C-c C-k` compiles whole file # `mplayer slime.mov -ss 19:15`
+- SLIME's completion. Is fuzzy with visible # `mplayer slime.mov -ss 19:39`
+- SLIME debugger. # `mplayer slime.mov -ss 22:22`
   * Error message at top
   * "Restarts"
     - `0` aka `a` = Abort-restart (maybe like pry's `restart` ?)
@@ -225,35 +222,35 @@ Twey │ And/or Connor McBride's ‘Frank’
     - Starts abbreviated, but has a `--more--` link.
     - `t` = toggle details (shows locals, like pry-de's `,loc`)
     - `v` = show-source (like pry's `edit-method`); creates an unfocused window with the buffer for the file with that code.
-- 25:42 - `(declaim (optimize …))` - Adjusting compilation details for debugging.
-- 27:05 - Emacs tools for writing Lisp
+- `(declaim (optimize …))` - Adjusting compilation details for debugging. # `mplayer slime.mov -ss 25:42`
+- Emacs tools for writing Lisp # `mplayer slime.mov -ss 27:05`
     - Opens with automatic close (like vim's `delimitMate`)
     - A few text editing tricks, either not needed in Ruby or easily done with `ruby.vim` features.
-- 33:35 - Result of compilation with faults
+- Result of compilation with faults # `mplayer slime.mov -ss 33:35`
     - Editor gets underlines with errors ← red, warnings ← orange, style warnings ← yellow.
     - Window below with result (is hyperlinked so following fault jumps to spot in editor buffer)
-    - 35:49 Strategies for API discovery:
+    - Strategies for API discovery: # `mplayer slime.mov -ss 35:49`
         * Hyperspec docs (`C-c C-d h`, above)
         * `M-.` = find definition, AKA "Meta-Point" (like pry's `edit-method`
           or `$`)
         * describe-symbol to look for macro docs
         * `C-c RET` = `slime-macroexpand-1` (would be cool if we cold hack this in in Ruby. Not going to be as clean, but it could be possible to see increasing recursions of show-source, perhaps)
-- 37:40 - `(require :asdf-install)` (like `gem install`)
+- `(require :asdf-install)` (like `gem install`) # `mplayer slime.mov -ss 37:40`
     - Does the cool installtion idiom where you get a prompt on a split `$PATH`, asking which of the pieces to use as the dest dir.
     - A GPG signature error occurs, and somehow the SLIME debugger knows to offer a `skip-gpg-check` Restart in addition to the "Abort" and "Exit" of before. Maybe pry should have an error handling framework that acts similarly.
-- 39:00 - Package description via SLIME inspector (similar to inspecting a
+- Package description via SLIME inspector (similar to inspecting a # `mplayer slime.mov -ss 39:00`
   Gem::Specification - note that this is an example of the kind of thing where
   Ruby code works almost as well as Pry commands. It isn't as polished,
   definitely not as obvious to people who don't know about the APIs, but also
   easy to implement as commands if we want, e.g. `gem-spec treetop ⇒
   output.puts Gem::Specification.find_by_name('treetop').to_yaml`)
-- 45:17 - `M-.` (like `show-source`) works inside a line. This is trickier with the namespacing of Ruby. Poor man's fix is to just show a menu of all classes that implement the given message, and let the user show-source on the one that makes most sense.
-- 45:24 - `C-c C-t` - enables tracing on function, from editor buffer. (We need "`pry-trace`" first)
-- 47:32 - Recursive inspection (showing guts of a lambda. There is a way to do similar in pry, I think requiring `ruby4ruby`, so you can inspect blocks/`Proc`s/etc.)
-- 48:18 - `i` - `sldb-inspect-in-frame`, evaluate in context of frame (like the way `pry-stack\_explorer` has always acted, letting you go `up` then run REPL code with the locals visibile like `whereami` shows)
-- 50:41 - `C-c &lt;` - `slime-list-callers` - Reverse tags, like `cscope`. Really good to see this in a dynamic language — must figure out how they do it. I still picture tracing a live execution then using that list, but maybe there's a way to figure it out. Must test this `slime-list-callers` on some dynamically generated symbols to see if it handles these cases.
+- `M-.` (like `show-source`) works inside a line. This is trickier with the namespacing of Ruby. Poor man's fix is to just show a menu of all classes that implement the given message, and let the user show-source on the one that makes most sense. # `mplayer slime.mov -ss 45:17`
+- `C-c C-t` - enables tracing on function, from editor buffer. (We need "`pry-trace`" first) # `mplayer slime.mov -ss 45:24`
+- Recursive inspection (showing guts of a lambda. There is a way to do similar in pry, I think requiring `ruby4ruby`, so you can inspect blocks/`Proc`s/etc.) # `mplayer slime.mov -ss 47:32`
+- `i` - `sldb-inspect-in-frame`, evaluate in context of frame (like the way `pry-stack\_explorer` has always acted, letting you go `up` then run REPL code with the locals visibile like `whereami` shows) # `mplayer slime.mov -ss 48:18`
+- `C-c &lt;` - `slime-list-callers` - Reverse tags, like `cscope`. Really good to see this in a dynamic language — must figure out how they do it. I still picture tracing a live execution then using that list, but maybe there's a way to figure it out. Must test this `slime-list-callers` on some dynamically generated symbols to see if it handles these cases. # `mplayer slime.mov -ss 50:41`
   * Both of these are hyperlinked to edit the files that own them. (I'm thinking of some list that commands can manage to be args for `edit`. So you could list through a query like this, then `edit -f3` to get the 3rd on the list)
-- 51:54 - `C-c &gt;` - `slime-list-callees` - List every function a function calls.
+- `C-c &gt;` - `slime-list-callees` - List every function a function calls. # `mplayer slime.mov -ss 51:54`
 
 - pry-de.vim could liberate vim from dead-coding tyranny, giving access to the live data:
   * the ruby process behind Pry should run detached from the REPL (like `ruby-dev.el`, probably using `pry-remote-em`)
