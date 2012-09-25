@@ -122,7 +122,7 @@ end
 <a name="heroku"></a>
 ### On Heroku
 
-**Heroku users with Rails apps, do not need to do this, this method is reserved for people using Sinatra or EM as their framework. For Rails you simply need to add pry-rails and pry to your Gemfile, bundle install and then push and runn `heroku run console` and it will load pry with your Rails environment as expected since Heroku can detect Rails apps and is designed to work well with them**
+**Heroku users with Rails apps, do not need to do this, this method is reserved for people using Sinatra or EM as their framework. For Rails you simply need to add pry-rails and pry to your Gemfile, bundle install and then push and run `heroku run console` and it will load pry with your Rails environment as expected since Heroku can detect Rails apps and is designed to work well with them**
 
 #### Heroku w/ a Sinatra or EM app.
 
