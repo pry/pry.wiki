@@ -84,6 +84,8 @@ Plus, there are some core spiffups to the REPL:
 - Should be able to hit a keybinding (`^d`?) and see the results of the
   current expression below the current line. This output would go away the
   next time you hit that keybinding or when you hit Enter.
+- Same widget would be good for `?` and `$` output — after you're done with
+  it, it just clutters the screen.
 - pry-stack_explorer, and pry-exception_explorer to make the runtime
   env more maneuverable.  **(done)**
 - pry-vterm_aliases to reduce the need to drop back to the shell **(done)**
