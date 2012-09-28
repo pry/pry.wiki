@@ -28,6 +28,8 @@ have a question and when you get the answer.
 The Implementation
 ------------------
 
+Work in progress: `pry-de` [repo](http://github.com/rking/pry-de) and [gem v0.0.3](http://rubygems.org/gems/pry-de).
+
 One important part is to integrate from the editor toward the REPL, e.g.:
 - emacs through Mon Ouïe's [ruby-dev.el](ruby-dev.el)
 - vim
@@ -38,7 +40,6 @@ One important part is to integrate from the editor toward the REPL, e.g.:
       * '\\pryh' brings up interactive prompt
 
 The other way is to integrate the REPL toward the filesystem (and editor):
-- `pry-de` [repo](http://github.com/rking/pry-de) and [gem v0.0.0](http://rubygems.org/gems/pry-de).
 - The `edit` command needs to:
   * Tabcomplete filenames **([done](https://github.com/rking/pry/commit/4fca664ebc0e9abb9286da501900a60d924bbf7e))**
   * edit classes as well as methods (and give a good interface for when the
@@ -56,7 +57,7 @@ The other way is to integrate the REPL toward the filesystem (and editor):
   * `,,e` added to the end of a line (like `? Foo.bar ,,e` to act like `edit-method Foo.bar`
     (`,,` because it's a syntax error (thus clearly not Ruby), and easy to type.)
   * `,e` by itself will have some context-sensitive semantics to complement `edit -c`
-- `,r` will act like zsh's `r`: Repeating previous command.  (**[done](https://github.com/rking/pry-de/blob/master/lib/pry-de.rb)**)
+- `,r` will act like zsh's `r`: Repeating previous command.  **([done](https://github.com/rking/pry-de/blob/master/lib/pry-de.rb))**
 - Rails optimizations
    * `,emodel` ⇒ `edit app/model/#{arg}`
    * `,econtroller`
@@ -66,21 +67,26 @@ The other way is to integrate the REPL toward the filesystem (and editor):
        - `show-models`
        - `show-routes` (Note especially how it executes instantaneously (compared to the sluggish `rake routes`). This is because working at run-time ≡ winning.)
        - `show-middleware`
-- `pry-debugger` for stepping: added as dep, and short commands for each (**[done](https://github.com/rking/pry-de/blob/master/lib/pry-de.rb)**)
-  * Make `,,` shorten `,c ,s ,n` to `c s n` * (**[done](https://github.com/rking/pry-de/blob/master/lib/pry-de.rb)**)
-  * Also need a good way to start stepping when interactive. Currently I
-    `def xx; binding.pry; do_what_i_want_to_trace end; xx` but it should be
-    better. See: nixme/pry-debugger#14, where Banister said he has a local
-    fix.
-- pry-stack_explorer, and pry-exception_explorer to make the runtime
-  env more maneuverable.  (**[done](https://github.com/rking/pry-de/blob/master/lib/pry-de.rb)**)
 - pry-git for git stuff.
   * These commands need more love. Will determine the missing bits soonish.
-- pry-vterm_aliases to reduce the need to drop back to the shell
 - pry-theme to homogenize syntax highlighting between REPL and text editor
   (e.g., the vim-default theme). (Done-ish. My new
   [detailed.vim](https://github.com/sharpsaw/vim-dots/blob/master/.vim/colors/detailed.vim) theme is on
   a solid start, but I need to update `pry-theme`s `vim-detailed` to match)
+
+Plus, there are some core spiffups to the REPL:
+- `pry-debugger` for stepping: added as dep, and short commands for each **([done](https://github.com/rking/pry-de/blob/master/lib/pry-de.rb))**
+  * Make `,,` shorten `,c ,s ,n` to `c s n` * **([done](https://github.com/rking/pry-de/blob/master/lib/pry-de.rb))**
+  * Also need a good way to start stepping when interactive. Currently I
+    `def xx; binding.pry; do_what_i_want_to_trace end; xx` but it should be
+    better. See: nixme/pry-debugger#14, where Banister said he has a local
+    fix.
+- Should be able to hit a keybinding (`^d`?) and see the results of the
+  current expression below the current line. This output would go away the
+  next time you hit that keybinding or when you hit Enter.
+- pry-stack_explorer, and pry-exception_explorer to make the runtime
+  env more maneuverable.  **(done)**
+- pry-vterm_aliases to reduce the need to drop back to the shell **(done)**
 
 <a name="red-green-refactor"/>
 The Loop
