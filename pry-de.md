@@ -35,6 +35,7 @@ One important part is to integrate from the editor toward the REPL, e.g.:
 - vim
   * [tslime.vim (for tmux)](https://github.com/kikijump/tslime.vim) (See the ancestry here: [slime.vim (for screen)](http://technotales.wordpress.com/2007/10/03/like-slime-for-vim/).)
       * Note: pry-de should include a vim file to be a better version of this.
+      * Also note [slimv.vim](http://www.vim.org/scripts/script.php?script_id=2531), a lisp-based tool.
   * Command to slurp some part of the tail of `~/.pry_history`
       * '\\pry-1' does the last one
       * '\\pryh' brings up interactive prompt
@@ -129,6 +130,9 @@ Troubles so far:
 Solutions so far:
 - Installing `pry-stack_explorer` keeps spec failures from dropping you into
   the innards of the RSpec matcher.
+
+See also:
+- [CheckL](https://github.com/rpav/CheckL) - A lisp tool. "install sbcl, quicklisp, and (ql:quickload :checkl)"
 
 Web Companion
 -------------
