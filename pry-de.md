@@ -132,7 +132,7 @@ Solutions so far:
   the innards of the RSpec matcher.
 
 See also:
-- [CheckL](https://github.com/rpav/CheckL) - A lisp tool. "install sbcl, quicklisp, and (ql:quickload :checkl)"
+- [CheckL](https://github.com/rpav/CheckL) - A lisp tool. "install sbcl, quicklisp, and (ql:quickload :checkl)" (And an [example project](https://github.com/rpav/fast-io) that uses it (note the `asdf` config stuff))
 
 Web Companion
 -------------
