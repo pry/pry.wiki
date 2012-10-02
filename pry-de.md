@@ -346,8 +346,7 @@ Some things that might happen:
     - [Viewpoints Research Institute](http://vpri.org/html/writings.php)
         - Especially STEPS, by Alan Kay
     - http://chris.ill-logic.com/wiki/HCI/Speech_vs._Vision
-    - Brett Victor's [recent talk about live programming](http://vimeo.com/36579366)
-      (http://worrydream.com)
+    - Brett Victor's [recent talk about live programming](http://vimeo.com/36579366) (http://worrydream.com) Learnable Programming http://goo.gl/fvRxY  Explorable Explanations http://goo.gl/8K99j  Inventing on Principle http://goo.gl/5rxDx
     - [Aza Raskin (Mozilla
       Labs)](http://www.alistapart.com/articles/neveruseawarning)
     - http://chris.ill-logic.com/wiki/HCI/Speech_vs._Vision
