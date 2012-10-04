@@ -194,6 +194,7 @@ Twey │ And/or Connor McBride's ‘Frank’
 [light-table](http://www.kickstarter.com/projects/306316578/light-table) has
   some good ideas
 
+<a name="slime"/>
 [SLIME vid (150mb .mov)](http://common-lisp.net/project/movies/movies/slime.mov)
 - First ~8 minutes: Cumbrous setup of Swank on remote machine, Slime on local machine
 - `*`/`**`/`***` (like Pry's `_`/`__`/`_out_[-2]`) # `mplayer slime.mov -ss 8:23`
@@ -260,9 +261,9 @@ Twey │ And/or Connor McBride's ‘Frank’
 - `C-c C-t` - enables tracing on function, from editor buffer. (We need "`pry-trace`" first) # `mplayer slime.mov -ss 45:24`
 - Recursive inspection (showing guts of a lambda. There is a way to do similar in pry, I think requiring `ruby4ruby`, so you can inspect blocks/`Proc`s/etc.) # `mplayer slime.mov -ss 47:32`
 - `i` - `sldb-inspect-in-frame`, evaluate in context of frame (like the way `pry-stack\_explorer` has always acted, letting you go `up` then run REPL code with the locals visibile like `whereami` shows) # `mplayer slime.mov -ss 48:18`
-- `C-c &lt;` - `slime-list-callers` - Reverse tags, like `cscope`. Really good to see this in a dynamic language — must figure out how they do it. I still picture tracing a live execution then using that list, but maybe there's a way to figure it out. Must test this `slime-list-callers` on some dynamically generated symbols to see if it handles these cases. # `mplayer slime.mov -ss 50:41`
+- `C-c <` - `slime-list-callers` - Reverse tags, like `cscope`. Really good to see this in a dynamic language — must figure out how they do it. I still picture tracing a live execution then using that list, but maybe there's a way to figure it out. Must test this `slime-list-callers` on some dynamically generated symbols to see if it handles these cases. # `mplayer slime.mov -ss 50:41`
   * Both of these are hyperlinked to edit the files that own them. (I'm thinking of some list that commands can manage to be args for `edit`. So you could list through a query like this, then `edit -f3` to get the 3rd on the list)
-- `C-c &gt;` - `slime-list-callees` - List every function a function calls. # `mplayer slime.mov -ss 51:54`
+- `C-c >` - `slime-list-callees` - List every function a function calls. # `mplayer slime.mov -ss 51:54`
 
 - pry-de.vim could liberate vim from dead-coding tyranny, giving access to the live data:
   * the ruby process behind Pry should run detached from the REPL (like `ruby-dev.el`, probably using `pry-remote-em`)
