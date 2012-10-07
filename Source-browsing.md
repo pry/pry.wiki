@@ -34,7 +34,7 @@ The following options are supported:
 
 * Use the `-M` option to select instance methods.
 * Use the `-m` option to select methods.
-* Use the `-s` option to select the super method. You can repeat `-ss` to get to the super method's super method.
+* Use the `-s` option to select the super method. You can repeat `-ss` to <a href="#super-flag">get to the super method's super method</a>.
 * Use the `-c` switch to select context.
 * Use the `-l` option to include line numbers.
 * Use the `-b` option to include line numbers, but start numbering at 1 (useful when used with `play`).
@@ -106,6 +106,34 @@ def up_so_floating
   puts "anyone lives in a pretty how town"
 end
 pry(main)>
+```
+
+<a name="super-flag"></a>
+Example: superclass methods (with help of `-s` or `--super` flag).
+
+```
+pry(main) require 'delegate'
+pry(main) show-source SimpleDelegator#__getobj__
+
+From: /usr/lib/ruby/1.9.1/delegate.rb @ line 264:
+Number of lines: 3
+Owner: SimpleDelegator
+Visibility: public
+
+def __getobj__
+  @delegate_sd_obj
+end
+
+pry(main)> show-source SimpleDelegator#__getobj__ --super
+
+From: /usr/lib/ruby/1.9.1/delegate.rb @ line 141:
+Number of lines: 3
+Owner: Delegator
+Visibility: public
+
+def __getobj__
+  raise NotImplementedError, "need to define `__getobj__'"
+end
 ```
 
 <a href="#Back_to_top">Back to top</a>
