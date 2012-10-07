@@ -112,8 +112,8 @@ pry(main)>
 Example: superclass methods (with help of `-s` or `--super` flag).
 
 ```
-pry(main) require 'delegate'
-pry(main) show-source SimpleDelegator#__getobj__
+pry(main)> require 'delegate'
+pry(main)> show-source SimpleDelegator#__getobj__
 
 From: /usr/lib/ruby/1.9.1/delegate.rb @ line 264:
 Number of lines: 3
