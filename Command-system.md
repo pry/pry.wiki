@@ -83,9 +83,26 @@ as explained on the [[Live help|Live-help#wiki-Pry_command_docs]] page.
 
 As stated above, command evaluation takes precedence over normal Ruby
 code execution. This precedence order should not normally be an issue, but if turns out
-to be, you can set a [[`Pry.config.command_prefix`|Customization-and-configuration#wiki-Config_prefix]],
-which is a short string that must be prepended before a command to further disambiguate it 
-from actual Ruby code.
+to be, there are a couple good options.
+
+For a quick fix, you can prefix any line with a semicolon (or any other valid Ruby syntax) to make that line bypass interpretation as a command. (A space also works for this, but it will be stored in history without the space, so recalling that line will cause it to be a command the second time around).
+
+Example:
+
+```ruby
+From: /home/rking/shared/src/scrap/foo.rb @ line 3 Frog#jump:
+    3: def jump
+    4:   ls = 22
+ => 5:   binding.pry
+    6: end
+[1] pry(#<Frog>)> ls
+Frog#methods: jump
+locals: _  __  _dir_  _ex_  _file_  _in_  _out_  _pry_  ls
+[2] pry(#<Frog>)> ;ls
+22
+```
+
+As a broader solution, you can set a [[`Pry.config.command_prefix`|Customization-and-configuration#wiki-Config_prefix]], which is a short string that must be prepended before a command to further disambiguate it from actual Ruby code.
 
 Note that two commands ignore this prefix for convenience: [[shell
 commands|Shell-integration#wiki-Execute_shell_commands]]
