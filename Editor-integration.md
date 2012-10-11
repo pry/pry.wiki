@@ -131,7 +131,7 @@ the method is defined.
 
 `edit-method` accepts the following options:
 
-* Use the `-p` switch to monkey-patch the method. Instead of opening the file in which the method is
+* Use the <a href="#p-flag">`-p` switch</a> to monkey-patch the method. Instead of opening the file in which the method is
     defined, this will open a temporary file containing only the method itself.
 * Use the `-M` switch to edit methods defined on instances of a class.
 * Use the `-m` switch to edit methods defined on the object itself.
@@ -141,6 +141,44 @@ the method is defined.
 * Use `--no-jump` to not fast forward editor to first line of method.
 
 Note that, as in the case of [`show-method`](https://github.com/pry/pry/wiki/Source-browsing#wiki-Current_method_source), you can simply type `edit-method` (with no arguments) to edit the 'current method' (when Pry is invoked inside a method using `binding.pry` at [runtime](https://github.com/pry/pry/wiki/Runtime-invocation)).
+
+<a name="p-flag"></a>
+Example: use -p to fix a pig's vocal organ:
+
+```
+# pig.rb
+
+class Pig      
+  def say_hello    
+    :woof
+  end
+
+  def eat
+    "Om nom nom"
+  end 
+end
+
+piggy = Pig.new
+
+binding.pry
+```
+
+```
+> ruby -rpry pig.rb
+pry(main)> piggy.say_hello
+=> :woof
+pry(main)> edit-method -p Pig#say_hello
+```
+
+Edit the `say_hello` method in your text editor:
+
+![Editing #say_hello](http://img-fotki.yandex.ru/get/6521/98991937.e/0_87640_82501400_orig)
+
+```
+pry(main)> new_piggy = Pig.new
+pry(main)> new_piggy.say_hello
+=> :oink
+```
 
 Example:
 
