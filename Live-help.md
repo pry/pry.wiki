@@ -95,6 +95,7 @@ the name of a command you will restrict the output to the help for just that com
 Example: Invoking `help` without arguments
 
 ```
+pry(main)> help
 Help
   help               Show a list of commands. Type `help <foo>` for information about <foo>.
 
