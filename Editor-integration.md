@@ -145,7 +145,7 @@ Note that, as in the case of [`show-method`](https://github.com/pry/pry/wiki/Sou
 <a name="p-flag"></a>
 Example: use -p to fix a pig's vocal organ:
 
-```
+```ruby
 # pig.rb
 
 class Pig      
