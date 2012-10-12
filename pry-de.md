@@ -344,6 +344,7 @@ Some things that might happen:
 - Could drive more advanced terminal interaction, such as
   [Termkit](http://acko.net/blog/on-termkit/) (or perhaps even use the gruesome
   w3m+xterm hack to display graphics.)
+- ["automatic debugging"](http://www2.cs.uidaho.edu/~jeffery/aadebug.html)
 - epitron ideas:
     - [Viewpoints Research Institute](http://vpri.org/html/writings.php)
         - Especially STEPS, by Alan Kay
