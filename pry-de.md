@@ -98,41 +98,37 @@ The Loop
 Making pry-de a reality should center around one, really solid develop
 workflow.  What better than the "red/green/refactor" loop?
 
-So, here's the idea:
+## Guard loop
 
-0. Install guard to watch the files
-0. Edit the test file in one window.
-0. Use something like pry-rescue with https://gist.github.com/8a9ea68a9988bde2b622
-0. Edit/save in the guard+pry window.
-0. `try-again`
-0. Exit and watch the tests all pass.
-0. (Refactor, somehow)
-0. Start again.
+0. Use the
+[interactor/pry](https://github.com/guard/guard/tree/interactor/pry) feature
+of guard.
+0. Tinker around at the command line until you get the data you want. E.g.:
+`a = 1+2+3 ⇒ 6`
+0. Run `new-test Foo monkeys assert_equal #{a}, monkeys([1,2,3])` (TODO: write
+this command. It evaluates to: a pretty-formatted version of
+`class FooTest; def test_monkeys; assert_equal… end end`)
+0. `try-test input; input.inject 0 do |a,e| a += e end` (TODO: write this
+command. Since you already set the stage with `new-test`, it knows to define
+this as a pretty-formatted `class Foo; def monkeys input; input.inject… end end`)
+0. This will show a success for that run.
+0. `save-test` (will invoke `save-source Foo` and `save-source FooTest`, both
+of which will trigger the existing Guard logic to run those saved `.rb`s and
+then the whole suite)
+0. `refactor` (Just runs `Pry.config.editor` on `$(git status --porcelain lib | cut -b4-) "$@"`)
+0. `git-commit`
+0. Repeat until time to lock the laptop.
 
-Troubles so far:
-- That gist's code only catches proper exceptions from within examples.
-  Out-of-band stuff, like failure to `require`, escapes its grasp.
-- NoMethodError is treated as a plain exception. Would be nice if it started the
-  "class Foo; def xyz; …" in the Pry input buffer.
-- We still don't have a good `edit` command, nor `Pry.save`, both of which
-  would be huge wins, here.
-- Need a method like the Rails console's `reload!`. Sometimes `edit` doesn't
-  know which you changed. Maybe some kind of `pry_restart!` to clear out
-  everything except what's on the filesystem?
+Notice that you never leave the Guard's pry loop.
+
+- Will probably a method like the Rails console's `reload!`.
 - Guard has some odd interaction with readline/pry that I have yet to reliably
   replicate, but it requires a `\`stty echo\`` to see what you're typing.
-- Need a part of `,e` that knows about `_ex_`+`pry-resuce`, and does a
-  `try-again` by default.
-- Maybe the "ran all tests successfully" step should kick you back into the
-  implementation for a refactor step. I'm thinking this should happen either
-  in Guard or the RSpec testrunner: https://github.com/guard/guard/issues/321
-
-Solutions so far:
-- Installing `pry-stack_explorer` keeps spec failures from dropping you into
-  the innards of the RSpec matcher.
+- Maybe the "ran all tests successfully" step should automatically prompt to
+  `refactor` the first time.
 
 See also:
-- [CheckL](https://github.com/rpav/CheckL) - A lisp tool. "install sbcl, quicklisp, and (ql:quickload :checkl)" (And an [example project](https://github.com/rpav/fast-io) that uses it (note the `asdf` config stuff))
+- [CheckL](https://github.com/rpav/CheckL) - A lisp tool. <!-- install sbcl, quicklisp, and (ql:quickload :checkl)" (And an [example project](https://github.com/rpav/fast-io) that uses it (note the `asdf` config stuff)) -->
 
 Web Companion
 -------------
@@ -313,6 +309,11 @@ Multiple views of a project (not restricted to a single, serialized
 organization):
 - http://multiview.cs.pdx.edu/
 - Charles Simonyi's work: http://www.edge.org/digerati/simonyi/simonyi_p2.html ; ftp://ftp.research.microsoft.com/pub/tr/tr-95-52.doc 
+
+- [Agda + Emacs](http://code.haskell.org/Agda/src/data/emacs-mode/agda2-mode.el) seems interesting
+  - One cool thing is how you can leave parts unimplemented, then the system
+    helps you fill those in. Perhaps this would apply to Ruby in the form of
+    TODO-tests and [Yada Yada](https://github.com/ConradIrwin/yada_yada)s?
 
 Hopping around has to be as convenient (or more) than using:
 - vim
