@@ -35,5 +35,17 @@ The software is the best command-line interaction I've dealt with.
 
 I think using it would be smoothest if we had a 2nd I/O channel for Pry, so that the normal `$stdout` would work, but that we could also query it for completion, `show-doc` output, `show-source`, etc.
 
+
+Another option entirely:
+
+## LeoNerd's stuff
+
+Several of [his projects](http://home.leonerd.org.uk/code/) are relevant.
+- [`libtermkey`](http://home.leonerd.org.uk/code/libtermkey/) - Keyboard input
+- [`libtickit`](http://home.leonerd.org.uk/code/libtickit/) - UI (input via libtermkey)
+- …several others.
+
+The advantage here is that he's committed and very knowledgeable about terminals.
+
 <!-- vim:ft=markdown
 -->
