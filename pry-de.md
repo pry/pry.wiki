@@ -155,7 +155,10 @@ dependencies in one shot).
 The Standards
 -------------
 
-- IRT, which is this but for IRB: https://github.com/ddnexus/irt
+- [4 Levels of Liveness
+  (.pdf)](http://reference.kfupm.edu.sa/content/i/m/implementing_level_4_liveness_in_declara_56942.pdf)
+  - A paper that seems to have taken this even more seriously than I did.
+- [IRT](https://github.com/ddnexus/irt), which tries hard, but doesn't quite achieve pry-de levels (most of its time is spent catching IRB up to Pry).
 - Must match the speed of test runs in [this SublimeText
   demo](http://youtu.be/05x1Jk4rT1A#t=3m50s). I have no idea how they're going
   so fast; I must be under-using Guard+Spork.
