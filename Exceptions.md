@@ -28,14 +28,14 @@ The `_ex_` variable is a 'special local', read more about those [here](https://g
 
 For example:
 
-    [1] pry(main)> 4/0
+    pry(main)> 4/0
     ZeroDivisionError: divided by 0
     from (pry):1:in `/'
 
-    [2] pry(main)> _ex_.message
+    pry(main)> _ex_.message
      => "divided by 0"
 
-    [3] pry(main)> puts _ex_.backtrace
+    pry(main)> puts _ex_.backtrace
     (pry):1:in `/'
     (pry):1
 
@@ -44,12 +44,52 @@ For example:
 <a name="wtf">
 ### Using the `wtf?` command
 
-As an alternative to using `_ex_.backtrace` you can use the `wtf?` command to display a few lines of the backtrace for the most recent exception. If you want to see more lines, **add more question marks or exclamation marks**:
+As an alternative to using `_ex_.backtrace` you can use the `wtf?` command to display a few lines of the backtrace for the most recent exception. If you want to see more lines, **add more question marks or exclamation marks**.
+
+Example: Using `wtf` to investigate the very top of the backtrace
 
 ```
-[25] (pry) main: 0> wtf?!
+pry(main)> sdf
+NameError: undefined local variable or method `sdf' for main:Object
+from (pry):17:in `__pry__'
+pry(main)> wtf
 Exception: NameError: undefined local variable or method `sdf' for main:Object
 --
+ 0: (pry):17:in `<main>'
+ 1: /Users/john/.rvm/gems/ruby-1.9.3-p125/gems/pry-0.9.8.3/lib/pry/pry_instance.rb:251:in `eval'
+ 2: /Users/john/.rvm/gems/ruby-1.9.3-p125/gems/pry-0.9.8.3/lib/pry/pry_instance.rb:251:in `re'
+ 3: /Users/john/.rvm/gems/ruby-1.9.3-p125/gems/pry-0.9.8.3/lib/pry/pry_instance.rb:218:in `rep'
+ 4: /Users/john/.rvm/gems/ruby-1.9.3-p125/gems/pry-0.9.8.3/lib/pry/pry_instance.rb:202:in `block (2 levels) in repl'
+```
+
+Example: Append `?` to see more of the backtrace
+
+```
+pry(main)> sdf
+NameError: undefined local variable or method `sdf' for main:Object
+from (pry):17:in `__pry__'
+pry(main)> wtf?
+ 0: (pry):17:in `<main>'
+ 1: /Users/john/.rvm/gems/ruby-1.9.3-p125/gems/pry-0.9.8.3/lib/pry/pry_instance.rb:251:in `eval'
+ 2: /Users/john/.rvm/gems/ruby-1.9.3-p125/gems/pry-0.9.8.3/lib/pry/pry_instance.rb:251:in `re'
+ 3: /Users/john/.rvm/gems/ruby-1.9.3-p125/gems/pry-0.9.8.3/lib/pry/pry_instance.rb:218:in `rep'
+ 4: /Users/john/.rvm/gems/ruby-1.9.3-p125/gems/pry-0.9.8.3/lib/pry/pry_instance.rb:202:in `block (2 levels) in repl'
+ 5: /Users/john/.rvm/gems/ruby-1.9.3-p125/gems/pry-0.9.8.3/lib/pry/pry_instance.rb:201:in `loop'
+ 6: /Users/john/.rvm/gems/ruby-1.9.3-p125/gems/pry-0.9.8.3/lib/pry/pry_instance.rb:201:in `block in repl'
+ 7: /Users/john/.rvm/gems/ruby-1.9.3-p125/gems/pry-0.9.8.3/lib/pry/pry_instance.rb:200:in `catch'
+ 8: /Users/john/.rvm/gems/ruby-1.9.3-p125/gems/pry-0.9.8.3/lib/pry/pry_instance.rb:200:in `repl'
+ 9: /Users/john/.rvm/gems/ruby-1.9.3-p125/gems/pry-0.9.8.3/lib/pry/pry_class.rb:136:in `start'
+```
+
+Example: Append even more `?` and `!` marks to see the full backtrace
+
+```
+pry(main)> sdf
+NameError: undefined local variable or method `sdf' for main:Object
+from (pry):17:in `__pry__'
+pry(main)> wtf?!?!!!
+NameError: undefined local variable or method `sdf' for main:Object
+from (pry):17:in `__pry__'
  0: (pry):17:in `<main>'
  1: /Users/john/.rvm/gems/ruby-1.9.3-p125/gems/pry-0.9.8.3/lib/pry/pry_instance.rb:251:in `eval'
  2: /Users/john/.rvm/gems/ruby-1.9.3-p125/gems/pry-0.9.8.3/lib/pry/pry_instance.rb:251:in `re'
@@ -67,8 +107,7 @@ Exception: NameError: undefined local variable or method `sdf' for main:Object
 14: /Users/john/.rvm/gems/ruby-1.9.3-p125/gems/pry-0.9.8.3/lib/pry/cli.rb:59:in `parse_options'
 15: /Users/john/.rvm/gems/ruby-1.9.3-p125/gems/pry-0.9.8.3/bin/pry:16:in `<top (required)>'
 16: /Users/john/.rvm/gems/ruby-1.9.3-p125/bin/pry:19:in `load'
-17: /Users/john/.rvm/gems/ruby-1.9.3-p125/bin/pry:19:in `<main>'
-[26] (pry) main: 0>  
+17: /Users/john/.rvm/gems/ruby-1.9.3-p125/bin/pry:19:in `<main>' 
 ```
 
 To see the entire backtrace, pass the -v/--verbose flag, e.g: `wtf -v`
