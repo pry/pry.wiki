@@ -107,7 +107,7 @@ from (pry):17:in `__pry__'
 14: /Users/john/.rvm/gems/ruby-1.9.3-p125/gems/pry-0.9.8.3/lib/pry/cli.rb:59:in `parse_options'
 15: /Users/john/.rvm/gems/ruby-1.9.3-p125/gems/pry-0.9.8.3/bin/pry:16:in `<top (required)>'
 16: /Users/john/.rvm/gems/ruby-1.9.3-p125/bin/pry:19:in `load'
-17: /Users/john/.rvm/gems/ruby-1.9.3-p125/bin/pry:19:in `<main>' 
+17: /Users/john/.rvm/gems/ruby-1.9.3-p125/bin/pry:19:in `<main>'
 ```
 
 To see the entire backtrace, pass the `-v` (`--verbose`) flag, e.g: `wtf -v`
