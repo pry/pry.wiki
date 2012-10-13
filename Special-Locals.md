@@ -90,11 +90,11 @@ pry(main)> _out_[25] + _out_[26]
 Example: The `_in_` cache.
 
 ```
-pry(main)> def poem
-pry(main)*   puts "come back to me brutal, empty room"
-pry(main)*   puts "thin byzantine face"
-pry(main)* end;  
-pry(main)> play -i 5 --lines 2..3
+[5] pry(main)> def poem
+[5] pry(main)*   puts "come back to me brutal, empty room"
+[5] pry(main)*   puts "thin byzantine face"
+[5] pry(main)* end;  
+[6] pry(main)> play -i 5 --lines 2..3
 come back to me brutal, empty room
 thin byzantine face
 => nil
