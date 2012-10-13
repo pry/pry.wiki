@@ -81,7 +81,7 @@ pry(main)> wtf?
  9: /Users/john/.rvm/gems/ruby-1.9.3-p125/gems/pry-0.9.8.3/lib/pry/pry_class.rb:136:in `start'
 ```
 
-Example: Append even more `?` and `!` marks to see the full backtrace
+Example: Append even more `?` or `!` marks to see everything
 
 ```
 pry(main)> sdf
@@ -110,7 +110,7 @@ from (pry):17:in `__pry__'
 17: /Users/john/.rvm/gems/ruby-1.9.3-p125/bin/pry:19:in `<main>' 
 ```
 
-To see the entire backtrace, pass the -v/--verbose flag, e.g: `wtf -v`
+To see the entire backtrace, pass the `-v` (`--verbose`) flag, e.g: `wtf -v`
 
 <a href="#Back_to_top">Back to top</a>
 <a name="cat___ex"></a>
