@@ -94,7 +94,7 @@ Example: The `_in_` cache.
 [5] pry(main)*   puts "come back to me brutal, empty room"
 [5] pry(main)*   puts "thin byzantine face"
 [5] pry(main)* end;  
-[6] pry(main)> play --i 5 --lines 2..3
+[6] pry(main)> play --in 5 --lines 2..3
 come back to me brutal, empty room
 thin byzantine face
 => nil
