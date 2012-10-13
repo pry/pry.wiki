@@ -27,9 +27,9 @@ The `_` local always stores the result of the last expression, allowing you to r
 Example:
 
 ```
-[14] pry(main)> 5 + 5
+pry(main)> 5 + 5
 => 10
-[15] pry(main)> _ + 10
+pry(main)> _ + 10
 => 20
 ```
 
@@ -47,17 +47,17 @@ For more information on exceptions check out the [Exception handling](https://gi
 Example:
 
 ```
-[2] pry(main)> 4 + "j"
+pry(main)> 4 + "j"
 TypeError: String can't be coerced into Fixnum
 from (pry):2:in `+'
-[3] pry(main)> _ex_
+pry(main)> _ex_
 => #<TypeError: String can't be coerced into Fixnum>
-[4] pry(main)> _ex_.backtrace.first(4)
+pry(main)> _ex_.backtrace.first(4)
 => ["(pry):2:in `+'",
  "(pry):2:in `<main>'",
  "/Users/john/ruby/projects/pry/lib/pry/pry_instance.rb:229:in `eval'",
  "/Users/john/ruby/projects/pry/lib/pry/pry_instance.rb:229:in `re'"]
-[5] pry(main)> 
+pry(main)> 
 ```
 
 <a href="#Back_to_top">Back to top</a>
@@ -79,23 +79,23 @@ cache it is best to use the <a href="#Play">play</a>  command. We use it like th
 Example: The `_out_` cache. 
 
 ```
-[25] (pry) main: 0> 1 + 1
+(pry) main: 0> 1 + 1
 => 2.
-[26] (pry) main: 0> 2 + 3
+(pry) main: 0> 2 + 3
 => 5
-[27] (pry) main: 0> _out_[25] + _out_[26]
+(pry) main: 0> _out_[25] + _out_[26]
 => 7
-[28] (pry) main: 0> 
+(pry) main: 0> 
 ```
 
 Example: The `_in_` cache.
 
 ```
-[5] pry(main)> def poem
-[5] pry(main)*   puts "come back to me brutal, empty room"
-[5] pry(main)*   puts "thin byzantine face"
-[5] pry(main)* end;  
-[6] pry(main)> play -i 5 --lines 2..3
+pry(main)> def poem
+pry(main)*   puts "come back to me brutal, empty room"
+pry(main)*   puts "thin byzantine face"
+pry(main)* end;  
+pry(main)> play -i 5 --lines 2..3
 come back to me brutal, empty room
 thin byzantine face
 => nil
@@ -145,7 +145,7 @@ The `_pry_` local stores a reference to the `Pry` instance managing the current 
 Example:
 
 ```
-[7] pry(main)> _pry_.prompt = proc { "> " };
+pry(main)> _pry_.prompt = proc { "> " };
 > puts "look at my new prompt!"
 look at my new prompt!
 => nil
@@ -153,5 +153,3 @@ look at my new prompt!
 ```
 
 <a href="#Back_to_top">Back to top</a>
-
-
