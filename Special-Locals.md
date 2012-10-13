@@ -79,13 +79,12 @@ cache it is best to use the <a href="#Play">play</a>  command. We use it like th
 Example: The `_out_` cache. 
 
 ```
-(pry) main: 0> 1 + 1
+pry(main)> 1 + 1
 => 2.
-(pry) main: 0> 2 + 3
+pry(main)> 2 + 3
 => 5
-(pry) main: 0> _out_[25] + _out_[26]
+pry(main)> _out_[25] + _out_[26]
 => 7
-(pry) main: 0> 
 ```
 
 Example: The `_in_` cache.
