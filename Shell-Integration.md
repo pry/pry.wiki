@@ -7,7 +7,7 @@
 * <a href="#Shell_mode">Shell mode</a>
 * <a href="#Cat">The `cat` command</a>
 * <a href="#File_dir_locals">The \_file\_ and \_dir\_ locals</a>
-* <a href="#Gem_cd">The `gem-cd command</a>
+* <a href="#Gem_cd">The `gem-cd` command</a>
 
 [Back to Main Menu](https://github.com/pry/pry/wiki)
 
