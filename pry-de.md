@@ -269,8 +269,6 @@ Twey │ And/or Connor McBride's ‘Frank’
   * then we do something like:
     Pry.config.editor += ' +let\\ g:pry_de_proc='+$? if Pry.config.editor[/^vim/]
 
-- Definitely need a way to stuff REPL interaction into a test-after result. I think `IRT` has this going on.
-
 <a name="open-genera"/>
 An old Lisp machine, [Open Genera](https://docs.google.com/a/foo.com/file/d/0Bw4Wz8Ir0pl1cmNRaHYwdU1wdXM/preview?pli=1#t=30m)
   - The REPL responds to completed expressions instantly with an evaluation [@34m](https://docs.google.com/a/foo.com/file/d/0Bw4Wz8Ir0pl1cmNRaHYwdU1wdXM/preview?pli=1#t=34m)
@@ -319,6 +317,8 @@ organization):
     TODO-tests and [Yada Yada](https://github.com/ConradIrwin/yada_yada)s?
 
 - [Blocky](http://blocky.io/)
+
+- https://github.com/dmbarbour/Sirea
 
 Hopping around has to be as convenient (or more) than using:
 - vim
