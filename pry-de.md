@@ -39,6 +39,7 @@ One important part is to integrate from the editor toward the REPL, e.g.:
   * Command to slurp some part of the tail of `~/.pry_history`
       * '\\pry-1' does the last one
       * '\\pryh' brings up interactive prompt
+  * C.f.: https://github.com/ivanov/vim-ipython
 
 The other way is to integrate the REPL toward the filesystem (and editor):
 - The `edit` command needs to:
