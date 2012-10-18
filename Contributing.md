@@ -33,14 +33,14 @@ Whenever you write new code for Pry, you should run the tests, to check that you
 
 1. Run `rake test` inside the `pry` directory.
 
-If you want to get colourful output then set `PRY_COLORED_BACON` environment variable in your `.zshrc`, `.bashrc` or other configuration file for your favourite shell.
+If you don't want to see colourful output then set `NO_PRY_COLORED_BACON` environment variable in your `.zshrc`, `.bashrc` or other configuration file for your favourite shell.
 
 Example
 
 ```
 # ~/.zshrc
 # ...
-export PRY_COLORED_BACON=true
+export NO_PRY_COLORED_BACON=true
 # ...
 ```
 
