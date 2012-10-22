@@ -4,7 +4,7 @@ Here are some solutions.
 
 # Vim mappings
 
-    " Add the pry debug line with \\p (or <Space><Space>p, if you mapped it)
+    " Add the pry debug line with \bp (or <Space>bp, if you did: map <Space> <Leader> )
     map <Leader>bp orequire'pry';binding.pry<esc>:w<cr>
     " Alias for one-handed operation:
     map <Leader><Leader>p <Leader>bp
