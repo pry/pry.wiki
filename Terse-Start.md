@@ -7,10 +7,17 @@ Here are some solutions.
     " Make \\p add the pry debug line
     map <Leader><Leader>p orequire 'pry';binding.pry<esc>:w<cr>
 
+    " …and use bpry from Insert Mode:
+    iabbr bpry require 'pry';binding.pry
+
+    " Nab the last line from ~/.pry_history. (TODO: Make another one like it that prompts for the #)
+    map <leader>pry1 o<esc>:.!tail -1 ~/.pry_history<cr>==
+
 # Shell Script + eval ?
 
     echo 'echo "require \"pry\"; binding.pry"' > ~/bin/dbg; chmod +x ~/bin/dbg
-…but when you do that the "binding" is wrong. Any ideas?
+
+Then you're supposed to be able to `dbg`, and it works except for a critical detail: when you do that the "binding" is wrong. Any ideas?
 
 # Global method
 ```rb
