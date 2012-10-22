@@ -2,16 +2,18 @@ Saying `require 'pry';binding.pry` is too much to type every time you want to dr
 
 Here are some solutions.
 
-# Vim mapping
+# Vim mappings
 
-    " Make \\p add the pry debug line
-    map <Leader><Leader>p orequire 'pry';binding.pry<esc>:w<cr>
+    " Add the pry debug line with \\p (or <Space><Space>p, if you mapped it)
+    map <Leader>bp orequire'pry';binding.pry<esc>:w<cr>
+    " Alias for one-handed operation:
+    map <Leader><Leader>p <Leader>bp
+    " …also, Insert Mode as bpry<space>
+    iabbr bpry require'pry';binding.pry
 
-    " …and use bpry from Insert Mode:
-    iabbr bpry require 'pry';binding.pry
-
-    " Nab the last line from ~/.pry_history. (TODO: Make another one like it that prompts for the #)
-    map <leader>pry1 o<esc>:.!tail -1 ~/.pry_history<cr>==
+    " Nab lines from ~/.pry_history (respects "count")
+    nmap <Leader>pry :<C-U>read !tail -<C-R>=(v:count1 ? v:count1 : 1)<CR> ~/.pry_history<CR>
+    " ↑ thanks to Houl, ZyX-i, and paradigm of #vim for all dogpiling on this one.
 
 # Shell Script + eval ?
 
