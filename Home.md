@@ -23,7 +23,7 @@ If you have any problems or queries first check the [FAQ](https://github.com/pry
 
 Thanks!
 
-**Guides:**
+**<img src="http://img-fotki.yandex.ru/get/6420/98991937.f/0_88d88_e95b3d0f_orig" style="border: 1px solid black" /> Guides:**
 
 * [Entering input](https://github.com/pry/pry/wiki/User-Input)
 * [Navigating around Pry](https://github.com/pry/pry/wiki/State-navigation)
@@ -46,7 +46,7 @@ Thanks!
 * [Remote sessions](https://github.com/pry/pry/wiki/Remote-sessions)
 
 <a name="Screencasts"></a>
-**Screencasts**
+**![Screencasts](http://img-fotki.yandex.ru/get/6421/98991937.f/0_88d87_91bcd7_orig) Screencasts**
 
 * [Joshua Cheek's Introductory screencast](http://vimeo.com/26391171)
 * [Pry with Rails (Railscasts)](http://railscasts.com/episodes/280-pry-with-rails)
@@ -55,16 +55,16 @@ Thanks!
 * [HowToCode - Portuguese screencast on Pry](http://f.simplesideias.com.br/howtocode/screencasts/pry/video.mp4)
 * [Google I/O 101: YouTube and Ruby on Rails for Education](http://www.youtube.com/watch?v=XstD6_c3hj0&feature=player_detailpage#t=819s)
 
-**Conference presentations**
+**![Conference presentations](http://img-fotki.yandex.ru/get/6621/98991937.f/0_88d86_87dc35f4_orig) Conference presentations**
 
 * [Prying into your app's private life - Corey Woodcox @ MountainWest Rubyconf 2012](http://confreaks.com/videos/959-mwrc2012-prying-into-your-app-s-private-life)
 * [Mastering the Ruby debugger - Jim Weirich @ Rocky Mountain Ruby 2011](http://confreaks.com/videos/722-rockymtnruby2011-mastering-the-ruby-debugger)
 
-**Media and publications**
+**![Media and publications](http://img-fotki.yandex.ru/get/6520/98991937.f/0_88d85_c556a5f_orig) Media and publications**
 
 * [Pry article in Linux Journal](http://www.linuxjournaldigital.com/linuxjournal/201207?pg=34#pg29)
 
-**Blog Posts**
+**![Blog Posts](http://img-fotki.yandex.ru/get/6621/98991937.f/0_88d84_6d76af6d_orig) Blog Posts**
 
 * [“Turning IRB on its head with Pry”](http://banisterfiend.wordpress.com/2011/01/27/turning-irb-on-its-head-with-pry/) (by John Mair)
 * [“The Pry Ecosystem”](http://banisterfiend.wordpress.com/2012/02/14/the-pry-ecosystem/) (by John Mair)
@@ -78,7 +78,7 @@ Thanks!
 * [“Debugging With Pry”](http://yorickpeterse.com/articles/debugging-with-pry) (by Yorick Peterse)
 * [“Pry: A new generation of debug tool”](http://blog.xdite.net/posts/2012/08/12/pry-the-new-debugger/) (in Chinese, by xdite)
 
-**Further Resources**
+**![Further](http://img-fotki.yandex.ru/get/6420/98991937.f/0_88d88_e95b3d0f_orig) Further Resources**
 
 * [[FAQ]]
 * [[Available Plugins]]
@@ -89,15 +89,15 @@ Thanks!
 * [The README file](http://rdoc.info/github/pry/pry/master/file/README.markdown)
 * [Pry with Padrino](https://github.com/johnknott/pry-padrino)
 
-**The Pry Core team:**
+**![The Pry Core team](http://img-fotki.yandex.ru/get/6622/98991937.f/0_88d83_84540a07_orig) The Pry Core team:**
 
 * [banisterfiend](http://github.com/banister)
 * [cirwin](https://github.com/conradirwin)
 * [ryanf](https://github.com/rwfitzge/)
 
-**Reserve**
+**![Reserve](http://img-fotki.yandex.ru/get/6522/98991937.f/0_88d82_58bf4fea_orig) Reserve**
 
 * [Rob Gleeson](https://github.com/robgleeson)
 * [Mon_Ouie](https://github.com/mon-ouie)
 
-**Don't forget** to [DONATE](http://www.pledgie.com/campaigns/15899) to the Pry project - every donation received is encouraging and supports Pry's continued development! :)
+**![Donate](http://img-fotki.yandex.ru/get/6420/98991937.f/0_88d81_c8e00d37_orig) Don't forget** to [DONATE](http://www.pledgie.com/campaigns/15899) to the Pry project - every donation received is encouraging and supports Pry's continued development! :)
