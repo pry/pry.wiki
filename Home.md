@@ -23,7 +23,7 @@ If you have any problems or queries first check the [FAQ](https://github.com/pry
 
 Thanks!
 
-**<img src="http://img-fotki.yandex.ru/get/6420/98991937.f/0_88d88_e95b3d0f_orig" style="border: 1px solid black" /> Guides:**
+**![Guides](http://img-fotki.yandex.ru/get/6420/98991937.f/0_88d88_e95b3d0f_orig) Guides:**
 
 * [Entering input](https://github.com/pry/pry/wiki/User-Input)
 * [Navigating around Pry](https://github.com/pry/pry/wiki/State-navigation)
