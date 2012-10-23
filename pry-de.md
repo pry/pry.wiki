@@ -42,6 +42,7 @@ One important part is to integrate from the editor toward the REPL, e.g.:
   * Also: https://github.com/MarcWeber/vim-addon-async#repl-read-print-eval-loop-implementations-are-available-for
   * Also: [vim conqueshell thing](http://www.vim.org/scripts/script.php?script_id=4222)
   * C.f.: https://github.com/ivanov/vim-ipython
+- Consider adding [DBGP](http://xdebug.org/docs-dbgp.php) ?
 
 The other way is to integrate the REPL toward the filesystem (and editor):
 - The `edit` command needs to:
