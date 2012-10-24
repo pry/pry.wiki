@@ -24,45 +24,68 @@ The key elements seem to be:
 It's about tightening feedback cycles: shortening the time between when you
 have a question and when you get the answer.
 
+What We Have
+------------
 
-The Implementation
-------------------
+Integration from editor toward REPL:
 
-Work in progress: `pry-de` [repo](http://github.com/rking/pry-de) and [gem v0.0.3](http://rubygems.org/gems/pry-de).
-
-One important part is to integrate from the editor toward the REPL, e.g.:
 - emacs through Mon Ouïe's [ruby-dev.el](ruby-dev.el)
-- vim
+- vim:
+  * [pry-de's vim file](https://github.com/rking/pry-de/blob/master/vim/ftplugin/ruby_pry-de.vim)
+    - `<leader>bp` to add `require'pry';binding.pry`
+    - `bpry` from Insert Mode (to do the same thing) 
+
+Integration from the REPL straight to the filesystem:
+
+- Pry's existing `edit` command:
+  * Tabcompletes filenames (git pry with the bond gem installed does this)
+  * [demo in showterm](http://showterm.io/ba798d63ac1d24c0db8bf#slow)
+- The new `save-source` command (on the [feature/save-source branch](https://github.com/pry/pry/tree/feature/save-source)) 
+  * Has some bugs, but is already looking very promising
+  * [demo in showterm](http://showterm.io/5dfdc641a558cdb1eabb0#slow)
+
+Integration from the REPL toward the editor:
+
+- vim:
+  * [pry-de's vim file](https://github.com/rking/pry-de/blob/master/vim/ftplugin/ruby_pry-de.vim)
+    - `<leader>pry` to read N lines from the tail of the `~/.pry_history`
   * [tslime.vim (for tmux)](https://github.com/kikijump/tslime.vim) (See the ancestry here: [slime.vim (for screen)](http://technotales.wordpress.com/2007/10/03/like-slime-for-vim/).)
       * Note: pry-de should include a vim file to be a better version of this.
       * Also note [slimv.vim](http://www.vim.org/scripts/script.php?script_id=2531), a lisp-based tool.
-  * Command to slurp some part of the tail of `~/.pry_history`
-      * '\\pry-1' does the last one
-      * '\\pryh' brings up interactive prompt
   * Also: https://github.com/MarcWeber/vim-addon-async#repl-read-print-eval-loop-implementations-are-available-for
-  * Also: [vim conqueshell thing](http://www.vim.org/scripts/script.php?script_id=4222)
-  * C.f.: https://github.com/ivanov/vim-ipython
-- Consider adding [DBGP](http://xdebug.org/docs-dbgp.php) ?
 
-The other way is to integrate the REPL toward the filesystem (and editor):
-- The `edit` command needs to:
-  * Tabcomplete filenames **([done](https://github.com/rking/pry/commit/4fca664ebc0e9abb9286da501900a60d924bbf7e))**
-  * edit classes as well as methods (and give a good interface for when the
+Plus the eponymous Work-in-Progress:
+
+- `pry-de` [repo](http://github.com/rking/pry-de) and [gem
+  v0.0.3](http://rubygems.org/gems/pry-de) has only a small handful of things.
+  * `,s` == `step` `,n` == `next`, etc.
+  * `,loc` shows locals (should become `ls -l`)
+  * `,w` == `whereami`
+  * Bare `,,` shortens `,c ,s ,n` to `c s n`
+  * `,,e` added to the end of a line (like `? Foo.bar ,,e` to act like `edit-method Foo.bar`
+    (`,,` because it's a syntax error (thus clearly not Ruby), and easy to type.)
+  * See the repo [README.md](http://github.com/rking/pry-de#readme) for details.
+
+What We Need
+------------
+
+Integration from editor toward REPL:
+
+- vim:
+    - Possibly add [DBGP](http://xdebug.org/docs-dbgp.php) support, then
+      [Vdebug](http://www.vim.org/scripts/script.php?script_id=4170) would work.
+
+TODO: Add "Integration… categories"
+
+- Pry's existing `edit` command:
+  * Should edit classes as well as methods (and give a good interface for when the
     class is scattered, i.e., reopoened or dynamically created somehow)
   * Somehow be test/spec-aware. Like `edit -t SomeClass` brings you to the
     spec for it. This might require a mapping somewhere. Or maybe it's time to
     start putting tests inline with the implementation?
-- `save-source` — a command to write REPL'd methods to disk. After you sketch
-  out some code interactively it should be easy to attach that code as a
-  method inside an actual file. (In fact, it should maybe be the default
-  behavior of `edit` that it only works in a scrap space then syncs with the
-  file. If you spend too much time camped out in the editor you lose the REPL
-  power.) **(Note: There is already the `save-file` command, which helps)**
-- The `,e` command:
-  * `,,e` added to the end of a line (like `? Foo.bar ,,e` to act like `edit-method Foo.bar`
-    (`,,` because it's a syntax error (thus clearly not Ruby), and easy to type.)
   * `,e` by itself will have some context-sensitive semantics to complement `edit -c`
-- `,r` will act like zsh's `r`: Repeating previous command.  **([done](https://github.com/rking/pry-de/blob/master/lib/pry-de.rb))**
+- `,r` will act like zsh's `r`: Repeating previous command. (TODO: make this
+  work without recursion)
 - Rails optimizations
    * `,emodel` ⇒ `edit app/model/#{arg}`
    * `,econtroller`
@@ -72,20 +95,15 @@ The other way is to integrate the REPL toward the filesystem (and editor):
        - `show-models`
        - `show-routes` (Note especially how it executes instantaneously (compared to the sluggish `rake routes`). This is because working at run-time ≡ winning.)
        - `show-middleware`
+
 - pry-git for git stuff.
   * These commands need more love. Will determine the missing bits soonish.
+
 - pry-theme to homogenize syntax highlighting between REPL and text editor
   (e.g., the vim-default theme). (Done-ish. My new
   [detailed.vim](https://github.com/sharpsaw/vim-dots/blob/master/.vim/colors/detailed.vim) theme is on
   a solid start, but I need to update `pry-theme`s `vim-detailed` to match)
 
-Plus, there are some core spiffups to the REPL:
-- `pry-debugger` for stepping: added as dep, and short commands for each **([done](https://github.com/rking/pry-de/blob/master/lib/pry-de.rb))**
-  * Make `,,` shorten `,c ,s ,n` to `c s n` * **([done](https://github.com/rking/pry-de/blob/master/lib/pry-de.rb))**
-  * Also need a good way to start stepping when interactive. Currently I
-    `def xx; binding.pry; do_what_i_want_to_trace end; xx` but it should be
-    better. See: nixme/pry-debugger#14, where Banister said he has a local
-    fix.
 - Should be able to hit a keybinding (`^d`?) and see the results of the
   current expression below the current line. This output would go away the
   next time you hit that keybinding or when you hit Enter.
@@ -139,25 +157,8 @@ Web Companion
 
 pry-de could integrate with something like [pry-mirror](https://github.com/jasonlaster/pry-mirror). This could allow for an easy upgrade of UI, such as hyperlinking, subdividing the screen, and graphics, but it could also have some killer use cases along the lines of rapidly developing views or AJAX code.
 
-Education
----------
-
-Some of this stuff is simply a matter of teaching users how to use the Pry
-(and Ruby (and shell)) they already have.
-
-For example, I at first thought we'd need something like shell's `!$`
-expansion, but check out readline's excellent `Alt+.` (or `Alt+Shift+_`)
-binding to immediately insert the token from the previous line. (Note, this is
-[possible with vi keys as
-well](https://github.com/sharpsaw/vim-dots/blob/master/.inputrc).)
-
-For much of it, I imagine it should be upstreamed into pry itself, and the
-pry-de gem only being needed for bringing in some of the more
-intrusive/surprising bits (and also being useful to get the whole pack of
-dependencies in one shot).
-
-The Standards
--------------
+Further Research
+----------------
 
 - [4 Levels of Liveness
   (.pdf)](http://reference.kfupm.edu.sa/content/i/m/implementing_level_4_liveness_in_declara_56942.pdf)
@@ -374,4 +375,3 @@ Some things that might happen:
     - [Content Centric
       Networking](http://en.wikipedia.org/wiki/Content-centric_networking) |
       http://www.youtube.com/watch?v=gqGEMQveoqg
-4gi
