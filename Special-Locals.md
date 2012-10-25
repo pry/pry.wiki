@@ -42,7 +42,7 @@ pry(main)> _ + 10
 
 Pry gives you access to the most recently caught exception in a local variable called `_ex_`. Unlike Ruby's builtin `$!`, this persists until another exception is raised, so can be used for detailed digging.
 
-For more information on exceptions check out the [Exception handling](https://github.com/pry/pry/wiki/Exceptions) section.
+You can also use the the `wtf?` command to view the exception's backtrace, and `cat --ex` to view the code that raised the exception. For more information on exceptions check out the [Exception handling](https://github.com/pry/pry/wiki/Exceptions) section.
 
 Example:
 
