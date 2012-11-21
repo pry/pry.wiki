@@ -1,5 +1,5 @@
 <center>
-![Alt text](http://dl.dropbox.com/u/26521875/pry_logo_350.png)
+![Alt text](https://dl.dropbox.com/u/26521875/pry%20stuff/logo/pry_logo_350.png)
 <br><br><br>
 (C) John Mair (banisterfiend) 2012
 </center>
