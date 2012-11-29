@@ -195,14 +195,14 @@ Pry.config.auto_indent = false
 
 <a href="#Back_to_top">Back to top</a>
 
-<a name="#etoomuch">
+<a name="etoomuch">
 ### What if the output of a line is going to dump a huge object?
 
 Make a `;` the last char on the line, and that line will output nothing.
 
 <a href="#Back_to_top">Back to top</a>
 
-<a href="#commands_mix">
+<a name="commands_mix">
 ### How can I ignore commands on incompleted lines?
 
 An example is:
