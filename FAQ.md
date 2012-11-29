@@ -11,6 +11,8 @@
 * <a href="#source_location">How can I use show-method with Ruby 1.8.7?</a>
 * <a href="#delete_key">Why is ~ printed when I type the delete key?</a>
 * <a href="#emacsshell">Why is my emacs shell output showing odd characters?</a>
+* <a href="#etoomuch">What if the output of a line is going to dump a huge object?</a>
+* <a href="#commands_mix">How can I ignore commands on incompleted lines?</a>
 
 [Back to Main Menu](/pry/pry/wiki)
 
@@ -190,5 +192,32 @@ There are ansi codes embedded in the `auto_indent` that emacs' shell does not re
 ```ruby
 Pry.config.auto_indent = false
 ```
+
+<a href="#Back_to_top">Back to top</a>
+
+<a name="#etoomuch">
+### What if the output of a line is going to dump a huge object?
+
+Make a `;` the last char on the line, and that line will output nothing.
+
+<a href="#Back_to_top">Back to top</a>
+
+<a href="#commands_mix">
+### How can I ignore commands on incompleted lines?
+
+An example is:
+```ruby
+[1] pry(main)> class Example1
+[1] pry(main)*   def exit
+[1] pry(main)*     exit
+```
+
+In this example, the *Pry* command `exit` is being called, not the Ruby one. Such precedence of Pry commands over Ruby (when in conflict) preserves the functionality of commands like `edit`, `amend-line`, `play`, and even `show-source`, which are pretty cool.
+
+0. Prefix a semicolon (or space) before you type the line
+0. Disable the annoying commands (`Pry.commands.delete 'exit'`) in your `~/.pryrc`
+0. Rename the annoying commands (`Pry.commands.rename_command '%exit', 'exit'`)
+0. Use a Pry.config.command_prefix
+0. Turn on command collision warnings (`Pry.config.collision_warnings = true`)
 
 <a href="#Back_to_top">Back to top</a>
