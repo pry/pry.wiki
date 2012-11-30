@@ -260,7 +260,7 @@ end
 ```
 
 Command sets also allow you to define helper modules. These are
-modules with auxillary methods for use by all commands in that
+modules with auxiliary methods for use by all commands in that
 set:
 
 Example:
