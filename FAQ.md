@@ -13,6 +13,7 @@
 * <a href="#emacsshell">Why is my emacs shell output showing odd characters?</a>
 * <a href="#etoomuch">What if the output of a line is going to dump a huge object?</a>
 * <a href="#commands_mix">How can I ignore commands on incompleted lines?</a>
+* <a href="#clipit">Does Pry have an easy way to copy to clipboard instead of to Gist?</a>
 
 [Back to Main Menu](/pry/pry/wiki)
 
@@ -219,5 +220,34 @@ In this example, the *Pry* command `exit` is being called, not the Ruby one. Suc
 0. Rename the annoying commands (`Pry.commands.rename_command '%exit', 'exit'`)
 0. Use a Pry.config.command_prefix
 0. Turn on command collision warnings (`Pry.config.collision_warnings = true`)
+
+<a href="#Back_to_top">Back to top</a>
+
+<a name="clipit">
+### Does Pry have an easy way to copy to clipboard instead of to Gist?
+
+Yes. There is `gist --clip` command (aliased to `clipit`).
+
+Copying a variable.
+
+```
+pry(main)> a = :clipit!
+=> :clipit!
+pry(main)> clipit --var a
+Copied content to clipboard!
+```
+
+Another example: copying a class.
+
+```
+pry(main)> class Foo
+pry(main)*   def bar
+pry(main)*     :bar
+pry(main)*   end  
+pry(main)* end  
+=> nil
+pry(main)> gist -c Foo --clip
+Copied content to clipboard!
+```
 
 <a href="#Back_to_top">Back to top</a>
