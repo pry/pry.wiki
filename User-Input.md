@@ -173,7 +173,7 @@ Select the lines you wish to copy from above, and paste them into Pry to replay 
 <a name="Play">
 ### Play files and methods as input
 
-The `play` command enables you to replay code from files and methods as if they were entered directly in the Pry REPL. When `play` is passed the `-m` switch a valid method name must be given (in `ri` method syntax), when the `-m` switch is combined with the `--open` switch then the entire method is replayed except for the final line, effectively leaving it 'open' for modification using `amend-line`. Alternatively when the `-f` switch is used a valid file name must be provided. The optional `--lines A..B` option can be supplied which selects the line (or range of lines) to play from the given source.
+The `play` command enables you to replay code from files and methods as if they were entered directly in the Pry REPL. When `play` is passed the `-m` switch a valid method name must be given (in `ri` method syntax), when the `-m` switch is combined with the `--open` switch then the entire method is replayed except for the final line, effectively leaving it 'open' for modification using `amend-line`. Alternatively, when the `-f` switch is used a valid file name must be provided. The optional `--lines A..B` option can be supplied which selects the line (or range of lines) to play from the given source.
 
 The following options are supported:
 
@@ -238,7 +238,9 @@ pry(main)>
 ```
 
 Note that in the above we are interpolating the [special local](https://github.com/pry/pry/wiki/Special-Locals#wiki-Last_file_and_dir) `_file_`
-into the `play` command: see more on interpolation [here](https://github.com/pry/pry/wiki/Command-system#wiki-Command_interpolation)
+into the `play` command: see more on interpolation [here](https://github.com/pry/pry/wiki/Command-system#wiki-Command_interpolation).
+
+Instead of `play -f #{_file_} --lines 19..24` you can use a handy shortcut: `play 19..24`, which will perform exactly the same action. Or, if you want to play only a single line, use `play 19`.
 
 We have just scratched the surface of what's possible with
 the `play` command - the combination of `play`, `amend-line` and
@@ -259,4 +261,3 @@ accessible from the `_in_` and `_out_` locals respectively.
 For more information see the [Special locals](https://github.com/pry/pry/wiki/Special-Locals#wiki-In_and_out) section.
 
 <a href="#Back_to_top">Back to the top</a>
-
