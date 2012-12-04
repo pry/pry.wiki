@@ -45,8 +45,7 @@ Author: <a href="https://github.com/mon-ouie">Mon_Ouie</a>
 Ruby versions: 1.9.2+ MRI
 
 <a href="https://github.com/pry/pry-coolline">Pry-coolline</a> is a nifty little Readline replacement that takes advantage of the new stdlib io-console
-library to provide live syntax highlighting for user input. It's unfortunately limited to Ruby versions 1.9.2+ and MRI, but generally works well. You
-can see a screenshot <a title="Coolline screenshot" href="http://dl.dropbox.com/u/26521875/coolline.png">here</a>
+library to provide live syntax highlighting for user input. It's unfortunately limited to Ruby versions 1.9.2+ and MRI, but generally works well.
 
 <a href="#Back_to_top">Back to top</a>
 
