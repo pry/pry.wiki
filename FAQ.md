@@ -177,6 +177,17 @@ This should fix `show-method` and `show-doc` for methods defined in the REPL, an
 
 Take a look at [this article](http://www.21croissants.com/howto/fix-forward-delete-key-on-snow-leopard-for-irb) (works for Lion too, but you should use [iTerm2](http://www.iterm2.com/)).
 
+
+#### Build ruby with readline
+
+(can somebody confirm this for iTerm too?)   
+The solution proposed for the regular OS X Terminal might have the side effect that your `delete` key will issue `CTRL + d` (same as when you type `exit`) when there is nothing on the current line.
+
+Ruby on OS X will use libedit instead of libreadline by default. Building Ruby with readline usually solves the problem. The obvious downside of this solution is that you might have to reinstall your gems. For rbenv/ruby-build you can use something like this: 
+```
+brew install readline && CONFIGURE_OPTS="--with-readline-dir=$(brew --prefix readline)" rbenv install <your version, e.g: 1.9.3-p194>
+```
+
 <a name="emacsshell"></a>
 ### Why is my emacs shell output showing odd characters?
 
