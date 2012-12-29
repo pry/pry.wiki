@@ -359,7 +359,10 @@ Some things that might happen:
 - ["automatic debugging"](http://www2.cs.uidaho.edu/~jeffery/aadebug.html)
 - epitron ideas:
     - [Viewpoints Research Institute](http://vpri.org/html/writings.php)
-        - Especially STEPS, by Alan Kay
+        - Especially STEPS, by Alan Kay. Working bits include:
+          - http://tinlizzie.org/ometa/
+          - http://piumarta.com/software/peg/
+          - http://piumarta.com/software/maru/
     - http://chris.ill-logic.com/wiki/HCI/Speech_vs._Vision
     - Brett Victor's [recent talk about live programming](http://vimeo.com/36579366) (http://worrydream.com) Learnable Programming http://goo.gl/fvRxY  Explorable Explanations http://goo.gl/8K99j  Inventing on Principle http://goo.gl/5rxDx
     - [Aza Raskin (Mozilla
