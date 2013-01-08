@@ -14,6 +14,7 @@
 * <a href="#etoomuch">What if the output of a line is going to dump a huge object?</a>
 * <a href="#commands_mix">How can I ignore commands on incompleted lines?</a>
 * <a href="#clipit">Does Pry have an easy way to copy to clipboard instead of to Gist?</a>
+* <a href="#ruby191">Why doesn't Pry work with Ruby 1.9.1?</a>
 
 [Back to Main Menu](/pry/pry/wiki)
 
@@ -260,5 +261,14 @@ pry(main)* end
 pry(main)> gist -c Foo --clip
 Copied content to clipboard!
 ```
+
+<a href="#Back_to_top">Back to top</a>
+
+<a name="ruby191">
+### Why doesn't Pry work with Ruby 1.9.1?
+
+Ruby 1.9.1 is not supported. The way that `class_eval` and `instance_eval` works in 1.9.1 is anomalous and different to anything in 1.8 or 1.9.2 and higher. Try to upgrade your Ruby to 1.9.2.
+
+Link for curious people: [Ruby 1.9.1: uninitialized constant Pry::CommandSet::Ls (NameError)](https://github.com/pry/pry/issues/209)
 
 <a href="#Back_to_top">Back to top</a>
