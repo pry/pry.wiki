@@ -267,7 +267,7 @@ Copied content to clipboard!
 <a name="ruby191">
 ### Why doesn't Pry work with Ruby 1.9.1?
 
-Ruby 1.9.1 is not supported. The way that `class_eval` and `instance_eval` works in 1.9.1 is anomalous and different to anything in 1.8 or 1.9.2 and higher. Try to upgrade your Ruby to 1.9.2.
+Ruby 1.9.1 is not supported. The way that `class_eval` and `instance_eval` works in 1.9.1 is anomalous and different to anything in 1.8 or 1.9.2 and higher. Try to upgrade your Ruby to 1.9.3.
 
 Link for curious people: [Ruby 1.9.1: uninitialized constant Pry::CommandSet::Ls (NameError)](https://github.com/pry/pry/issues/209)
 
