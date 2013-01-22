@@ -77,6 +77,7 @@ Thanks!
 * [“Pry - A Rubyists best friend”](http://demiazz.github.com/blog/2012/06/10/pry-luchshii-drugh-rubista/) (in Russian, by Alexey Plutalov)
 * [“Debugging With Pry”](http://yorickpeterse.com/articles/debugging-with-pry) (by Yorick Peterse)
 * [“Pry: A new generation of debug tool”](http://blog.xdite.net/posts/2012/08/12/pry-the-new-debugger/) (in Chinese, by xdite)
+* [“Debugging Ruby with Pry”](http://knomedia.com/blog/2013/01/21/debugging-ruby-with-pry/) (by Jason Madsen, mostly covers the _pry-debugger_ plugin)
 
 **![Further](http://img-fotki.yandex.ru/get/6420/98991937.f/0_88d88_e95b3d0f_orig) Further Resources**
 
