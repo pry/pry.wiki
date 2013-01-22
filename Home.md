@@ -54,6 +54,7 @@ Thanks!
 * [Invoking Pry at runtime for basic REPL-oriented development](http://vimeo.com/23634437)
 * [HowToCode - Portuguese screencast on Pry](http://f.simplesideias.com.br/howtocode/screencasts/pry/video.mp4)
 * [Google I/O 101: YouTube and Ruby on Rails for Education](http://www.youtube.com/watch?v=XstD6_c3hj0&feature=player_detailpage#t=819s)
+* [“Debugging Ruby with Pry”](http://knomedia.com/blog/2013/01/21/debugging-ruby-with-pry/) (by Jason Madsen, mostly covers the _pry-debugger_ plugin)
 
 **![Conference presentations](http://img-fotki.yandex.ru/get/6621/98991937.f/0_88d86_87dc35f4_orig) Conference presentations**
 
@@ -77,7 +78,6 @@ Thanks!
 * [“Pry - A Rubyists best friend”](http://demiazz.github.com/blog/2012/06/10/pry-luchshii-drugh-rubista/) (in Russian, by Alexey Plutalov)
 * [“Debugging With Pry”](http://yorickpeterse.com/articles/debugging-with-pry) (by Yorick Peterse)
 * [“Pry: A new generation of debug tool”](http://blog.xdite.net/posts/2012/08/12/pry-the-new-debugger/) (in Chinese, by xdite)
-* [“Debugging Ruby with Pry”](http://knomedia.com/blog/2013/01/21/debugging-ruby-with-pry/) (by Jason Madsen, mostly covers the _pry-debugger_ plugin)
 
 **![Further](http://img-fotki.yandex.ru/get/6420/98991937.f/0_88d88_e95b3d0f_orig) Further Resources**
 
