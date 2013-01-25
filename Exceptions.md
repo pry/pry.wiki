@@ -4,14 +4,14 @@ Exception handling
 <a name="Back_to_top"></a>
 ### Quick Menu:
 
-* <a href="#__ex__">The `_ex_` local variable.</a>
-* <a href="#wtf">Using the `wtf?` command.</a>
-* <a href="#cat___ex">Using the `cat --ex` command.</a>
-* <a href="#Exception_window_size">Configuring `cat --ex`.</a>
-* <a href="#edit___ex">Using the `edit --ex` command.</a>
-* <a href="#Exception_handler">Customising the exception handler.</a>
-* <a href="#Exception_whitelist">Configuring which exceptions are caught.</a>
-* <a href="#Exception_explorer">The pry-rescue plugin.</a>
+* <a href="#__ex__">The `_ex_` local variable</a>
+* <a href="#wtf">Using the `wtf?` command</a>
+* <a href="#cat___ex">Using the `cat --ex` command</a>
+* <a href="#Exception_window_size">Configuring `cat --ex`</a>
+* <a href="#edit___ex">Using the `edit --ex` command</a>
+* <a href="#Exception_handler">Customising the exception handler</a>
+* <a href="#Exception_whitelist">Configuring which exceptions are caught</a>
+* <a href="#Exception_explorer">The pry-rescue plugin</a>
 
 [Back to Main Menu](https://github.com/pry/pry/wiki)
 
