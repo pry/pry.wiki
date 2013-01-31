@@ -46,7 +46,9 @@ end
 
 <a name="readline_threads"></a>
 ### Threads don't work, what's wrong?
-Some systems (Mac OS X in particular) use Editline instead of GNU Readline. The Ruby Readline library currently has an issue when compiled with the Editline library which makes it block all threads rather than just the one calling Readline.readline() (it blocks while holding the global VM lock, preventing other threads from acquiring it). This can be fixed by installing GNU Readline and then either reinstalling Ruby or going into the install folder and rebuilding the readline extension, or by simply using https://github.com/luislavena/rb-readline, a pure-Ruby implementation of Readline that does not suffer the threading issue.
+Some systems (Mac OS X in particular) use Editline instead of GNU Readline. The Ruby Readline library currently has an issue when compiled with the Editline library which makes it block all threads rather than just the one calling Readline.readline() (it blocks while holding the global VM lock, preventing other threads from acquiring it). This can be fixed by installing [GNU Readline on OS X](https://github.com/guard/guard/wiki/Add-proper-Readline-support-to-Ruby-on-Mac-OS-X).
+
+An alternative is using https://github.com/luislavena/rb-readline, a pure-Ruby implementation of Readline that does not suffer the threading issue, though this has other issues.
 
 <a name="readline"></a>
 ### How can I get readline support (ctrl+r etc) for Pry in OSX?
@@ -61,9 +63,7 @@ You can now use ctrl+r to do a reverse history search.
 
 Ref: http://hints.macworld.com/article.php?story=20080313113705760
 
-Alternatively, install GNU Readline and get Ruby to use it. For Snow Leopard:
-
-Ref: http://jorgebernal.info/2009/11/18/fixing-snow-leopard-ruby-readline/
+Alternatively, install GNU Readline and get Ruby to use it: https://github.com/guard/guard/wiki/Add-proper-Readline-support-to-Ruby-on-Mac-OS-X
 
 Finally, Pry does work with rb-readline, a pure Ruby implementation of Readline which shouldn't suffer from the platform and install dependencies of the standard Readline.
 Ref: https://github.com/luislavena/rb-readline
