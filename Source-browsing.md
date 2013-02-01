@@ -10,6 +10,7 @@
 * <a href="#C_source">View source for Ruby Core (MRI C code)</a>
 * <a href="#Rbx_source">View Rubinius core source code</a>
 * <a href="#Current_method_source">View the source of the current method</a>
+* <a href="#Lambdas_and_procs_source">View the source of the Lambdas and Procs</a>
 
 <a href="https://github.com/pry/pry/wiki"><img src="http://img-fotki.yandex.ru/get/4131/98991937.10/0_8ed1e_b36c4722_orig" /></a>
 [Home page](https://github.com/pry/pry/wiki)
@@ -332,7 +333,7 @@ end
 
 In the Pry session:
 
-```ruby
+```
 [1] pry(main)> show-source
 
 From: /home/curacao/moon.rb @ line 1:
@@ -347,7 +348,55 @@ def moon
   binding.pry
 end
 [2] pry(main)>
-```  
+```
+
+<a href="#Back_to_top">![Back][top] Back</a>
+
+<a name="Lambdas_and_procs_source">
+### View the source of the Lambdas and Procs
+
+Pry can show source code of any Lambda or Proc object.
+
+Example ([recorded](http://showterm.io/5eebd44e418183e760616)): defined inside Pry
+
+```
+[1] pry(main)> my_lambda = lambda { :hello_lambda! }
+=> #<Proc:0x9f977e4@(pry):1 (lambda)>
+[2] pry(main)> show-source my_lambda
+
+From: (pry) 
+Number of lines: 1
+
+my_lambda = lambda { :hello_lambda! }
+[3] pry(main)> my_proc = proc { :hello_proc! }
+=> #<Proc:0xa7f3500@(pry):2>
+[4] pry(main)> show-source my_proc
+
+From: (pry) 
+Number of lines: 1
+
+my_proc = proc { :hello_proc! }
+[5] pry(main)>
+```
+
+Example ([recorded](http://showterm.io/88520aa97e00f62e872d4)): defined in a file
+
+```
+[1] pry(main)> show-source Pry::DEFAULT_EXCEPTION_HANDLER
+
+From: /home/curacao/.gem/ruby/1.9.3/gems/pry-0.9.11.3/lib/pry.rb 
+Number of lines: 8
+
+DEFAULT_EXCEPTION_HANDLER = proc do |output, exception, _|
+  if UserError === exception && SyntaxError === exception
+    output.puts "SyntaxError: #{exception.message.sub(/.*syntax error, */m, '')}"
+  else
+    output.puts "#{exception.class}: #{exception.message}"
+    output.puts "from #{exception.backtrace.first}"
+  end
+end
+[2] pry(main)>
+```
 
 <a href="#Back_to_top">![Back][top] Back</a>
 
