@@ -5,7 +5,7 @@
 <a name="Back_to_top">
 ### Quick Menu:
 
-* <a href="#Show_method">View method and class source code with show-source</a>
+* <a href="#Show_method">View method and class source code</a>
 * <a href="#Show_command">View the source code for Pry commands</a>
 * <a href="#C_source">View source for Ruby Core (MRI C code)</a>
 * <a href="#Rbx_source">View Rubinius core source code</a>
