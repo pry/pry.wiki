@@ -1,5 +1,7 @@
 # Documentation browsing
 
+![show-doc](http://img-fotki.yandex.ru/get/5624/98991937.10/0_8ed2e_eac95b26_orig)
+
 <a name="Back_to_top">
 ### Quick Menu:
 
