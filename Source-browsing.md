@@ -187,41 +187,46 @@ end
 <a name="Show_command">
 ### View the source code for Pry commands
 
-In keeping with Pry's philosophy of making all source code accessible, even command source is viewable.
+In keeping with Pry's philosophy of making all source code accessible, even command source is viewable. Simply use `show-source command_name`.
 
-Simply use `show-command command_name`.
-
-Use the the `-l` option to include line numbers.
-
-Example:
+Example ([recorded](http://showterm.io/50b50040956bde6e2ffcf)):
 
 ```
-pry(main)> show-command gem-list
+[1] pry(main)> show-source gem-list
 
-From: /Users/john/.rvm/gems/ruby-1.9.2-p180/gems/pry-0.9.2/lib/pry/default_commands/gems.rb @ line 27:
-Number of lines: 20
+From: /home/curacao/.gem/ruby/1.9.3/gems/pry-0.9.11.4/lib/pry/commands/gem_list.rb 
+Number of lines: 29
 
-command "gem-list", "List/search installed gems. (Optional parameter: a regexp to limit the search)" do |pattern|
-  pattern = Regexp.new pattern.to_s, Regexp::IGNORECASE
-  gems    = if Gem::Specification.respond_to?(:each)
-              Gem::Specification.select{|spec| spec.name =~ pattern }.group_by(&:name)
-            else
-              Gem.source_index.gems.values.group_by(&:name).select { |gemname, specs| gemname =~ pattern }
-            end
+class Command::GemList < Pry::ClassCommand
+  match 'gem-list'
+  group 'Gems'
+  description 'List and search installed gems.'
 
-  gems.each do |gem, specs|
-    specs.sort! do |a,b|
-      Gem::Version.new(b.version) <=> Gem::Version.new(a.version)
+  banner <<-'BANNER'
+    Usage: gem-list [REGEX]
+
+    List all installed gems, when a regex is provided, limit the output to those
+    that match the regex.
+  BANNER
+
+  def process(pattern = nil)
+    pattern = Regexp.compile(pattern || '')
+    gems    = Rubygem.list(pattern).group_by(&:name)
+
+    gems.each do |gem, specs|
+      specs.sort! do |a,b|
+        Gem::Version.new(b.version) <=> Gem::Version.new(a.version)
+      end
+
+      versions = specs.each_with_index.map do |spec, index|
+        index == 0 ? text.bright_green(spec.version.to_s) : text.green(spec.version.to_s)
+      end
+
+      output.puts "#{text.default gem} (#{versions.join ', '})"
     end
-
-    versions = specs.each_with_index.map do |spec, index|
-      index == 0 ? text.bright_green(spec.version.to_s) : text.green(spec.version.to_s)
-    end
-
-    output.puts "#{text.white gem} (#{versions.join ', '})"
   end
 end
-pry(main)>
+[2] pry(main)>
 ```
 
 <a href="#Back_to_top">Back to top</a>
@@ -229,14 +234,16 @@ pry(main)>
 <a name="C_source">
 ### View source for Ruby Core (MRI C code)
 
-When the `pry-doc` plugin is installed (`gem install pry-doc`) the C source for Ruby core methods (MRI) become available. As with pure Ruby methods, the `show-source` command is used to display the code.
+When the [`pry-doc`](https://github.com/pry/pry-doc) plugin is installed (`gem install pry-doc`) the C source for Ruby core methods (MRI) become available. As with pure Ruby methods, the `show-source` command is used to display the code.
 
-Example:
+Example ([recorded](http://showterm.io/5abe8182a48080a5dd810)):
 
 ```
-pry(main)> show-source Object#extend
+[1] pry(main)> show-source Object#extend
 
-From: eval.c in Ruby Core (C Method):
+From: eval.c (C Method):
+Owner: Kernel
+Visibility: public
 Number of lines: 16
 
 static VALUE
@@ -255,7 +262,7 @@ rb_obj_extend(int argc, VALUE *argv, VALUE obj)
     }
     return obj;
 }
-pry(main)>
+[2] pry(main)>
 ```
 
 <a href="#Back_to_top">Back to top</a>
@@ -265,19 +272,22 @@ pry(main)>
 
 Rubinius is a great platform for Rubyists as nearly everything is implemented in pure Ruby. Pry takes advantage of this and the `show-source` command can display Rubinius core method source almost as easily as the source for standard methods.
 
-Example:
+Example ([recorded](http://showterm.io/e583707de08b6f3288e17)):
 
 ```
-pry(main)> show-source Enumerable#group_by
+[1] pry(main)> show-source Enumerable#group_by 
 
-From: /Users/john/.rvm/src/rbx-head/kernel/common/enumerable.rb @ line 493:
-Number of lines: 14
+From: /opt/rubies/rubinius-2.0.0-rc1/kernel/common/enumerable.rb @ line 274:
+Owner: Enumerable
+Visibility: public
+Number of lines: 15
 
 def group_by
-  return to_enum :group_by unless block_given?
+  return to_enum(:group_by) unless block_given?
+
   h = {}
-  i = 0
-  each do |o|
+  each do
+    o = Rubinius.single_block_arg
     key = yield(o)
     if h.key?(key)
       h[key] << o
@@ -287,7 +297,6 @@ def group_by
   end
   h
 end
-pry(main)>
 ```
 
 <a href="#Back_to_top">Back to top</a>
@@ -296,6 +305,8 @@ pry(main)>
 ### View the source of the current method 
 
 When Pry is [invoked at runtime](https://github.com/pry/pry/wiki/Runtime-invocation#wiki-Invoke_on_binding) from inside a method (using `binding.pry`) the source for the method can be viewed by typing simply `show-source`. No method name is required as the information on the current method is contained in the `Binding` object.
+
+([recorded](http://showterm.io/88298c1ead9221320bc39))
 
 In the Ruby file:
 
@@ -311,9 +322,11 @@ end
 In the Pry session:
 
 ```ruby
-[1] (pry) main: 0> show-source
+[1] pry(main)> show-source
 
-From: (pry) @ line 10:
+From: /home/curacao/moon.rb @ line 1:
+Owner: Object
+Visibility: private
 Number of lines: 6
 
 def moon
@@ -322,7 +335,7 @@ def moon
   puts "to make white necklaces and rings."
   binding.pry
 end
-[2] (pry) main: 0> 
-``` 
+[2] pry(main)>
+```  
 
 <a href="#Back_to_top">Back to top</a>
