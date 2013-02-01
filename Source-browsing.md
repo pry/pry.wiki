@@ -431,6 +431,25 @@ end
 Example ([recorded](http://showterm.io/3aefa17ac44984b156048)): objects whose classes are defined in a file
 
 ```
+[1] pry(main)> require 'tempfile'
+=> false
+[2] pry(main)> tf = Tempfile.new('hello')                                                                                                                                             
+=> #<File:/tmp/hello20130201-7601-1qyalim>
+[3] pry(main)> show-source tf
+
+From: /opt/rubies/ruby-1.9.3-p327/lib/ruby/1.9.1/tempfile.rb 
+Number of lines: 269
+
+class Tempfile < DelegateClass(File)
+  MAX_TRY = 10  # :nodoc:
+  include Dir::Tmpname
+
+  # call-seq:
+  #    new(basename, [tmpdir = Dir.tmpdir], [options])
+  #
+  # Creates a temporary file with permissions 0600 (= only readable and
+  # writable by the owner) and opens it with mode "w+".
+:
 ```
 
 <a href="#Back_to_top">![Back][top] Back</a>
