@@ -39,7 +39,6 @@ The following options are supported:
 * Use the `-s` option to select the super method. You can repeat `-ss` to <a href="#super-flag">get to the super method's super method</a>.
 * Use the `-l` option to include line numbers
 * Use the `-b` option to include line numbers, but start numbering at 1 (useful when used with `play`)
-* Use the `-f` option to not use a pager to view text longer than one screen
 * Use the `-a` option to show source for all definitions and monkey-patches of the module/class
 
 Aliases: `$`
