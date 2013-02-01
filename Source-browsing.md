@@ -11,7 +11,7 @@
 * <a href="#Rbx_source">View Rubinius core source code</a>
 * <a href="#Current_method_source">View the source of the current method</a>
 * <a href="#Lambdas_and_procs_source">View the source of the Lambdas and Procs</a>
-* <a href="#Arbitrary_objects">View the source of arbitrary objects</a>
+* <a href="#Arbitrary_objects">View the source of classes of arbitrary objects</a>
 
 <a href="https://github.com/pry/pry/wiki"><img src="http://img-fotki.yandex.ru/get/4131/98991937.10/0_8ed1e_b36c4722_orig" /></a>
 [Home page](https://github.com/pry/pry/wiki)
@@ -402,7 +402,7 @@ end
 <a href="#Back_to_top">![Back][top] Back</a>
 
 <a name="Arbitrary_objects">
-### View the source of arbitrary objects
+### View the source of classes of arbitrary objects
 
 It is possible to view the class definition of almost every Ruby object. The exception is empty classes. A class must define at least one method (either an instance method or a class method).
 
