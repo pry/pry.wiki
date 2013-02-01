@@ -182,7 +182,7 @@ def __getobj__
 end
 ```
 
-<a href="#Back_to_top">Back to top</a>
+<a href="#Back_to_top">![Back][top] Back</a>
 
 <a name="Show_command">
 ### View the source code for Pry commands
@@ -229,7 +229,7 @@ end
 [2] pry(main)>
 ```
 
-<a href="#Back_to_top">Back to top</a>
+<a href="#Back_to_top">![Back][top] Back</a>
 
 <a name="C_source">
 ### View source for Ruby Core (MRI C code)
@@ -265,7 +265,7 @@ rb_obj_extend(int argc, VALUE *argv, VALUE obj)
 [2] pry(main)>
 ```
 
-<a href="#Back_to_top">Back to top</a>
+<a href="#Back_to_top">![Back][top] Back</a>
 
 <a name="Rbx_source">
 ### View Rubinius core source code
@@ -299,7 +299,7 @@ def group_by
 end
 ```
 
-<a href="#Back_to_top">Back to top</a>
+<a href="#Back_to_top">![Back][top] Back</a>
 
 <a name="Current_method_source">
 ### View the source of the current method 
@@ -338,6 +338,7 @@ end
 [2] pry(main)>
 ```  
 
-<a href="#Back_to_top">Back to top</a>
+<a href="#Back_to_top">![Back][top] Back</a>
 
 [external_link]: http://img-fotki.yandex.ru/get/6443/98991937.10/0_8ed28_b5bf519f_orig
+[top]: http://img-fotki.yandex.ru/get/5638/98991937.10/0_8ed2c_2c7b9e70_orig
