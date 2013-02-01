@@ -99,18 +99,21 @@ example
 
 The `stat` command displays basic information about a method, including: its arity, its owner, its signature (if possible), and its type (i.e whether it's bound or unbound).
 
-Example:
+Example ([recorded](http://showterm.io/b8397f7d3f1b71e63a386)):
 
 ```
-pry(main)> stat Pry#r
+[1] pry(main)> stat Array#length
 Method Information:
 --
-Name: Pry#r
-Owner: Pry
+Name: length
+Alias: size
+Owner: Array
+Visibility: public
 Type: Unbound
-Arity: -1
-Method Signature: r(target=?, eval_string=?)
-pry(main)>
+Arity: 0
+Method Signature: length()
+Source Location: Not found.
+[2] pry(main)>
 ```
 
 <a href="#Back_to_top">![Back][top] Back</a>
@@ -120,22 +123,24 @@ pry(main)>
 
 The standard `ri` shell command can be accessed from within a Pry session using exactly the same syntax it has on the command line.
 
-Example:
+Example ([recorded](http://showterm.io/c82d879221859826b1c11)):
 
 ```
-pry(main)> ri Fixnum#+
+[1] pry(main)> ri Fixnum#++
 Fixnum#+
 
-(from ruby site)
+(from ruby core)
 ------------------------------------------------------------------------------
   fix + numeric  ->  numeric_result
+   
 
 ------------------------------------------------------------------------------
 
 Performs addition: the class of the resulting object depends on the class of
 numeric and on the magnitude of the result.
 
-pry(main)>
+
+[2] pry(main)> 
 ```
 
 <a href="#Back_to_top">![Back][top] Back</a>
