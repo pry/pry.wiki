@@ -43,38 +43,43 @@ The following options are supported:
 
 Aliases: `$`
 
-Example:
+Example ([recorded](http://showterm.io/6ccbb158e568f989e9a52)) :
 
 ```
-pry(main)> cd Pry
-pry(Pry):1> show-source rep
+[1] pry(main)> cd Pry
+[2] pry(Pry):1> show-source rep
 
-From: /Users/john/ruby/projects/pry/lib/pry/pry_instance.rb @ line 191:
-Number of lines: 6
+From: /home/curacao/.gem/ruby/1.9.3/gems/pry-0.9.11.4/lib/pry/pry_instance.rb @ line 252:
+Owner: Pry
+Visibility: public
+Number of lines: 8
 
 def rep(target=TOPLEVEL_BINDING)
   target = Pry.binding_for(target)
   result = re(target)
 
-  show_result(result) if should_print?
+  Pry.critical_section do
+    show_result(result)
+  end
 end
-pry(Pry):1>
+[3] pry(Pry):1>
 ```
 
-Example: showing a class's source
+Example ([recorded](http://showterm.io/c17b9cde0e85ab645f6b0)): showing a class' source
 
 ```
-[3] (pry) main: 0> show-source Pry
+[1] pry(main)> show-source Pry
 
-From: /Users/john/.rvm/gems/ruby-1.9.3-p125/gems/pry-0.9.9.4/lib/pry/pry_instance.rb @ line 3:
-Number of lines: 679
+From: /home/curacao/.gem/ruby/1.9.3/gems/pry-0.9.11.4/lib/pry/pry_instance.rb
+Number of lines: 737
 
 class Pry
 
   attr_accessor :input
   attr_accessor :output
   attr_accessor :commands
-...
+  attr_accessor :print
+:                 
 ```
 
 Example: with `ri` syntax
@@ -110,27 +115,65 @@ pry(main)>
 ```
 
 <a name="super-flag"></a>
-Example: superclass methods (with help of `-s` or `--super` flag).
+Example ([recorded](http://showterm.io/8c746d30c8c1b26bfa768)): superclass methods (with help of `-s` or `--super` flag).
 
 ```
-pry(main)> require 'delegate'
-pry(main)> show-source SimpleDelegator#__getobj__
+[1] pry(main)> class Parent
+[1] pry(main)*   def foo
+[1] pry(main)*     :original
+[1] pry(main)*   end  
+[1] pry(main)* end  
+=> nil
+[2] pry(main)> class Child < Parent
+[2] pry(main)*   def foo
+[2] pry(main)*     :modified
+[2] pry(main)*   end  
+[2] pry(main)* end  
+=> nil
+[3] pry(main)> show-source Child#foo -s
 
-From: /usr/lib/ruby/1.9.1/delegate.rb @ line 264:
+From: (pry) @ line 2:
+Owner: Parent
+Visibility: public
 Number of lines: 3
+
+def foo
+  :original
+end
+[4] pry(main)> show-source Child#foo
+
+From: (pry) @ line 7:
+Owner: Child
+Visibility: public
+Number of lines: 3
+
+def foo
+  :modified
+end
+[5] pry(main)> 
+```
+
+Advanced example ([recorded](http://showterm.io/7e6485e80bcc3d5c92172)):
+
+```
+[1] pry(main)> require 'delegate'
+=> false
+[2] pry(main)> show-source SimpleDelegator#__getobj__
+
+From: /opt/rubies/ruby-1.9.3-p327/lib/ruby/1.9.1/delegate.rb @ line 264:
 Owner: SimpleDelegator
 Visibility: public
+Number of lines: 3
 
 def __getobj__
   @delegate_sd_obj
 end
+[3] pry(main)> show-source SimpleDelegator#__getobj__ --super
 
-pry(main)> show-source SimpleDelegator#__getobj__ --super
-
-From: /usr/lib/ruby/1.9.1/delegate.rb @ line 141:
-Number of lines: 3
+From: /opt/rubies/ruby-1.9.3-p327/lib/ruby/1.9.1/delegate.rb @ line 141:
 Owner: Delegator
 Visibility: public
+Number of lines: 3
 
 def __getobj__
   raise NotImplementedError, "need to define `__getobj__'"
