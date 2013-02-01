@@ -143,7 +143,7 @@ pry(main)>
 <a name="C_doc">
 ### View documentation for Ruby Core (C code)
 
-When the `pry-doc` plugin is installed (`gem install pry-doc`) the C documentation for Ruby core methods (MRI) become available. As with pure Ruby methods, the `show-doc` command is used to display the documentation.
+When the <a href="https://github.com/pry/pry-doc">![][external_link] pry-doc</a> plugin is installed (`gem install pry-doc`) the C documentation for Ruby core methods (MRI) become available. As with pure Ruby methods, the `show-doc` command is used to display the documentation.
 
 Example:
 
