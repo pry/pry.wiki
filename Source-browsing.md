@@ -96,22 +96,24 @@ Number of lines: 3
 pry(main)>
 ```
 
-Example: methods defined inside Pry
+Example ([recorded](http://showterm.io/6e0f44d2f0c2515a28b44)): methods defined inside Pry
 
 ```
-pry(main)> def up_so_floating
-pry(main)*   puts "anyone lives in a pretty how town"
-pry(main)* end
+[1] pry(main)> def up_so_floating
+[1] pry(main)*   puts "anyone lives in a pretty how town"
+[1] pry(main)* end  
 => nil
-pry(main)> show-source up_so_floating
+[2] pry(main)> show-source up_so_floating
 
-From: (pry) @ line 5:
+From: (pry) @ line 1:
+Owner: Object
+Visibility: private
 Number of lines: 3
 
 def up_so_floating
   puts "anyone lives in a pretty how town"
 end
-pry(main)>
+[3] pry(main)>
 ```
 
 <a name="super-flag"></a>
