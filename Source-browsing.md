@@ -21,8 +21,6 @@ One of Pry's killer features is its ability to display source code for methods a
 <a name="Show_method">
 ### View method and class source code with show-source
 
-**Note: This command was formerly known as show-method. show-method is still available as an alias**
-
 The `show-source` command is capable of showing source code for classes/modules and methods. Simply typing `show-source method_name` will pull the source for the method and display it with syntax highlighting. As a convenience, Pry looks up both instance methods and class methods using this syntax, with priority given to instance methods. 
 
 Alternatively, if you pass in a class (or module), Pry will show the source for that class, e.g `show-source MyClass`. 
