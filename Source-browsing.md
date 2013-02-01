@@ -433,11 +433,11 @@ Example ([recorded](http://showterm.io/3aefa17ac44984b156048)): objects whose cl
 ```
 [1] pry(main)> require 'tempfile'
 => false
-[2] pry(main)> tf = Tempfile.new('hello')                                                                                                                                             
+[2] pry(main)> tf = Tempfile.new('hello')
 => #<File:/tmp/hello20130201-7601-1qyalim>
 [3] pry(main)> show-source tf
 
-From: /opt/rubies/ruby-1.9.3-p327/lib/ruby/1.9.1/tempfile.rb 
+From: /opt/rubies/ruby-1.9.3-p327/lib/ruby/1.9.1/tempfile.rb
 Number of lines: 269
 
 class Tempfile < DelegateClass(File)
