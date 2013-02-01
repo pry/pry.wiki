@@ -82,18 +82,29 @@ class Pry
 :                 
 ```
 
-Example: with `ri` syntax
+Example ([recorded](http://showterm.io/cb35b0f394b21a172fe46)): with `ri` syntax
 
 ```
-pry(main)> show-source Grit::Blob#data -l
+[1] pry(main)> require 'set'
+=> true
+[2] pry(main)> show-source Set#replace -l
 
-From: /Users/john/.rvm/gems/ruby-1.9.2-p180/gems/grit-2.4.1/lib/grit/blob.rb @ line 42:
-Number of lines: 3
+From: /opt/rubies/ruby-1.9.3-p327/lib/ruby/1.9.1/set.rb @ line 132:
+Owner: Set
+Visibility: public
+Number of lines: 10
 
-42: def data
-43:   @data ||= @repo.git.cat_file({:p => true}, id)
-44: end
-pry(main)>
+132: def replace(enum)
+133:   if enum.instance_of?(self.class)
+134:     @hash.replace(enum.instance_variable_get(:@hash))
+135:   else
+136:     clear
+137:     merge(enum)
+138:   end
+139: 
+140:   self
+141: end
+[3] pry(main)>
 ```
 
 Example ([recorded](http://showterm.io/6e0f44d2f0c2515a28b44)): methods defined inside Pry
