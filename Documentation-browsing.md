@@ -25,46 +25,59 @@ To retrieve a method or class's documentation use the `show-doc` command. `show-
 
 Note that, as in the case of [`show-source`](https://github.com/pry/pry/wiki/Source-browsing#wiki-Current_method_source), you can simply type `show-doc` (with no arguments) to operate on the 'current method' (when Pry is invoked inside a method using `binding.pry` at [runtime](https://github.com/pry/pry/wiki/Runtime-invocation)).
 
-Note: show-doc's 'number of lines' shows the total lines of documentation.<br />
+Note: show-doc's 'number of lines' shows the total lines of documentation.
+
+The following options are supported:
+
+* Use the `-s` option to select the super method. You can repeat `-ss` to <a href="#super-flag">get to the super method's super method</a>.
+* Use the `-l` option to include line numbers
+* Use the `-b` option to include line numbers, but start numbering at 1 (useful when used with `play`)
+* Use the `-f` option to not use a pager to view text longer than one screen
+* Use the `-a` option to show comments for all definitions and monkey-patches of the module/class
 
 Aliases: `?`
 
-Example: Viewing documentation for a class
+Example ([recorded](http://showterm.io/95a1fd3d1b4cf9caa6875)): viewing documentation for a class
 
 ```
-[32] (pry) main: 0> show-doc Pry::Method
+[1] pry(main)> show-doc Pry::Method
 
-From: /Users/john/.rvm/gems/ruby-1.9.3-p125/gems/pry-0.9.9.4/lib/pry/method.rb @ line 19:
-
-This class wraps the normal Method and UnboundMethod classes
-to provide extra functionality useful to Pry.
-[33] (pry) main: 0> 
-```
-
-Example: rdoc
-
-```
-pry(main)> show-doc Set#add
-
-From: /Users/john/.rvm/rubies/ruby-1.9.2-p180/lib/ruby/1.9.1/set.rb @ line 228:
+From: /home/curacao/.gem/ruby/1.9.3/gems/pry-0.9.11.4/lib/pry/method.rb 
 Number of lines: 2
 
-signature: add(o)
+This class wraps the normal `Method` and `UnboundMethod` classes
+to provide extra functionality useful to Pry.
+[2] pry(main)>
+```
+
+Example ([recorded](http://showterm.io/231a11adf48b80e9dc415)): with `ri` syntax
+
+```
+[1] pry(main)> require 'set'
+=> true
+[2] pry(main)> show-doc Set#add
+
+From: /opt/rubies/ruby-1.9.3-p327/lib/ruby/1.9.1/set.rb @ line 226:
+Owner: Set
+Visibility: public
+Signature: add(o)
+Number of lines: 2
 
 Adds the given object to the set and returns self.  Use merge to
 add many elements at once.
-pry(main)>
+[3] pry(main)>
 ```
 
-Example: YARD
+Example ([recorded](http://showterm.io/275b40e1b9ce1114bf75d)): YARD
 
 ```
-pry(main)> show-doc Pry#r
+[1] pry(main)> show-doc Pry#r
 
-From: /Users/john/ruby/projects/pry/lib/pry/pry_instance.rb @ line 249:
+From: /home/curacao/.gem/ruby/1.9.3/gems/pry-0.9.11.4/lib/pry/pry_instance.rb @ line 284:
+Owner: Pry
+Visibility: public
+Signature: r(target=?, eval_string=?)
 Number of lines: 10
-
-signature: r(target=?, eval_string=?)
 
 Perform a read.
 If no parameter is given, default to top-level (main).
@@ -72,12 +85,10 @@ This is a multi-line read; so the read continues until a valid
 Ruby expression is received.
 Pry commands are also accepted here and operate on the target.
 param [Object, Binding] target The receiver of the read.
-param [String] eval_string Optionally Prime eval_string with a start value.
+param [String] eval_string Optionally Prime `eval_string` with a start value.
 return [String] The Ruby expression.
 example
   Pry.new.r(Object.new)
-pry(main)>
-
 ```
 
 <a href="#Back_to_top">Back to top</a>
