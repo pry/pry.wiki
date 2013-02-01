@@ -153,12 +153,13 @@ When the <a href="https://github.com/pry/pry-doc">![][external_link] pry-doc</a>
 Example:
 
 ```
-pry(main)> show-doc Object#extend
+[1] pry(main)> show-doc Object#extend
 
-From: eval.c in Ruby Core (C Method):
+From: eval.c (C Method):
+Owner: Kernel
+Visibility: public
+Signature: extend(*arg1)
 Number of lines: 19
-
-signature: extend(*)
 
 Adds to _obj_ the instance methods from each module given as a
 parameter.
@@ -179,7 +180,7 @@ parameter.
    k.hello         #=> "Hello from Klass.\n"
    k.extend(Mod)   #=> #<Klass:0x401b3bc8>
    k.hello         #=> "Hello from Mod.\n"
-pry(main)>
+[2] pry(main)>
 ```
 
 <a href="#Back_to_top">![Back][top] Back</a>
