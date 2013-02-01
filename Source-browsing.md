@@ -11,7 +11,8 @@
 * <a href="#Rbx_source">View Rubinius core source code</a>
 * <a href="#Current_method_source">View the source of the current method</a>
 
-![Home page](http://img-fotki.yandex.ru/get/4131/98991937.10/0_8ed1e_b36c4722_orig) [Back to Main Menu](https://github.com/pry/pry/wiki)
+<a href="https://github.com/pry/pry/wiki"><img src="http://img-fotki.yandex.ru/get/4131/98991937.10/0_8ed1e_b36c4722_orig" /></a>
+[Back to Main Menu](https://github.com/pry/pry/wiki)
 
 ### Overview
 
