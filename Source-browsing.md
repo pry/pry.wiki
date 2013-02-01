@@ -234,7 +234,7 @@ end
 <a name="C_source">
 ### View source for Ruby Core (MRI C code)
 
-When the [`pry-doc`](https://github.com/pry/pry-doc) plugin is installed (`gem install pry-doc`) the C source for Ruby core methods (MRI) become available. As with pure Ruby methods, the `show-source` command is used to display the code.
+When the <a href="https://github.com/pry/pry-doc">![][external_link] pry-doc</a> plugin is installed (`gem install pry-doc`) the C source for Ruby core methods (MRI) become available. As with pure Ruby methods, the `show-source` command is used to display the code.
 
 Example ([recorded](http://showterm.io/5abe8182a48080a5dd810)):
 
@@ -339,3 +339,5 @@ end
 ```  
 
 <a href="#Back_to_top">Back to top</a>
+
+[external_link]: http://img-fotki.yandex.ru/get/6443/98991937.10/0_8ed28_b5bf519f_orig
