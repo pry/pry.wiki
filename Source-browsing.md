@@ -384,7 +384,7 @@ Example ([recorded](http://showterm.io/88520aa97e00f62e872d4)): defined in a fil
 ```
 [1] pry(main)> show-source Pry::DEFAULT_EXCEPTION_HANDLER
 
-From: /home/curacao/.gem/ruby/1.9.3/gems/pry-0.9.11.3/lib/pry.rb 
+From: /home/curacao/.gem/ruby/1.9.3/gems/pry-0.9.11.4/lib/pry.rb 
 Number of lines: 8
 
 DEFAULT_EXCEPTION_HANDLER = proc do |output, exception, _|
