@@ -12,6 +12,7 @@
 * <a href="#Current_method_source">View the source of the current method</a>
 * <a href="#Lambdas_and_procs_source">View the source of the Lambdas and Procs</a>
 * <a href="#Arbitrary_objects">View the source of classes of arbitrary objects</a>
+* <a href="#All_definitions">View the source of all definitions and monkey-patches of classes or modules</a>
 
 <a href="https://github.com/pry/pry/wiki"><img src="http://img-fotki.yandex.ru/get/4131/98991937.10/0_8ed1e_b36c4722_orig" /></a>
 [Home page](https://github.com/pry/pry/wiki)
@@ -39,7 +40,7 @@ The following options are supported:
 * Use the `-l` option to include line numbers
 * Use the `-b` option to include line numbers, but start numbering at 1 (useful when used with `play`)
 * Use the `-f` option to not use a pager to view text longer than one screen
-* Use the `-a` option to show source for all definitions and monkeypatches of the module/class
+* Use the `-a` option to show source for all definitions and monkey-patches of the module/class
 
 Aliases: `$`
 
@@ -402,7 +403,7 @@ end
 <a name="Arbitrary_objects">
 ### View the source of classes of arbitrary objects
 
-It is possible to view the class definition of almost every Ruby object. The exception is empty classes. A class must define at least one method (either an instance method or a class method).
+It is possible to view a class definition of almost every Ruby object. The exception is empty classes. A class must define at least one method (either an instance method or a class method).
 
 Example ([recorded](http://showterm.io/04491fb23eb8a5689f6ba)): objects whose classes are defined inside Pry
 
@@ -448,6 +449,51 @@ class Tempfile < DelegateClass(File)
   # Creates a temporary file with permissions 0600 (= only readable and
   # writable by the owner) and opens it with mode "w+".
 :
+```
+
+<a href="#Back_to_top">![Back][top] Back</a>
+
+<a name="All_definitions">
+### View the source of all definitions and monkey-patches of classes or modules
+
+Note that Pry assumes a class is only monkey-patched at most _once_ per file, so will not find multiple monkey-patches in the _same_ file.
+
+Example ([recorded](http://showterm.io/683f1f6979a579b201f7b)):
+
+```
+[1] pry(main)> edit a.rb
+[2] pry(main)> edit b.rb
+[3] pry(main)> show-source Foo
+
+From: /home/curacao/a.rb 
+Number of lines: 5
+
+class Foo
+  def one
+
+  end
+end
+[4] pry(main)> show-source Foo -a
+Found 2 candidates for `Foo` definition:
+
+Candidate 1/2: /home/curacao/a.rb @ line 1:
+Number of lines: 5
+
+class Foo
+  def one
+
+  end
+end
+
+Candidate 2/2: /home/curacao/b.rb @ line 1:
+Number of lines: 5
+
+class Foo
+  def two
+
+  end
+end
+[5] pry(main)>
 ```
 
 <a href="#Back_to_top">![Back][top] Back</a>
