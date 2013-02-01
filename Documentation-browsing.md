@@ -91,7 +91,7 @@ example
   Pry.new.r(Object.new)
 ```
 
-<a href="#Back_to_top">Back to top</a>
+<a href="#Back_to_top">![Back][top] Back</a>
 
 <a name="Stat">
 ### View basic method information
@@ -112,7 +112,7 @@ Method Signature: r(target=?, eval_string=?)
 pry(main)>
 ```
 
-<a href="#Back_to_top">Back to top</a>
+<a href="#Back_to_top">![Back][top] Back</a>
 
 <a name="Ri">
 ### Access ri documentation
@@ -137,7 +137,7 @@ numeric and on the magnitude of the result.
 pry(main)>
 ```
 
-<a href="#Back_to_top">Back to top</a>
+<a href="#Back_to_top">![Back][top] Back</a>
 
 <a name="C_doc">
 ### View documentation for Ruby Core (C code)
@@ -176,4 +176,7 @@ parameter.
 pry(main)>
 ```
 
-<a href="#Back_to_top">Back to top</a>
+<a href="#Back_to_top">![Back][top] Back</a>
+
+[external_link]: http://img-fotki.yandex.ru/get/6443/98991937.10/0_8ed28_b5bf519f_orig
+[top]: http://img-fotki.yandex.ru/get/5638/98991937.10/0_8ed2c_2c7b9e70_orig
