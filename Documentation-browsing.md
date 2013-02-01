@@ -10,7 +10,8 @@
 * <a href="#Ri">Access ri documentation</a>
 * <a href="#C_doc">View documentation for Ruby Core (C code)</a>
 
-[Back to Main Menu](https://github.com/pry/pry/wiki)
+<a href="https://github.com/pry/pry/wiki"><img src="http://img-fotki.yandex.ru/get/4131/98991937.10/0_8ed1e_b36c4722_orig" /></a>
+[Home page](https://github.com/pry/pry/wiki)
 
 ### Overview
 
