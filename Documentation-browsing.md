@@ -149,7 +149,7 @@ numeric and on the magnitude of the result.
 
 When the <a href="https://github.com/pry/pry-doc">![][external_link] pry-doc</a> plugin is installed (`gem install pry-doc`) the C documentation for Ruby core methods (MRI) become available. As with pure Ruby methods, the `show-doc` command is used to display the documentation.
 
-Example:
+Example ([recorded](http://showterm.io/22b3e39ad406e66e5ef00)):
 
 ```
 [1] pry(main)> show-doc Object#extend
