@@ -93,6 +93,83 @@ example
 
 <a href="#Back_to_top">![Back][top] Back</a>
 
+Example ([recorded](http://showterm.io/f488093a1d79243dcb517)): superclass methods documentation (with help of `-s` or `--super` flag).
+
+```
+[1] pry(main)> class Parent
+[1] pry(main)*   # Parent!
+[1] pry(main)*   def foo; end
+[1] pry(main)* end  
+=> nil
+[2] pry(main)> class Child < Parent
+[2] pry(main)*   # Child!
+[2] pry(main)*   def foo; end
+[2] pry(main)* end  
+=> nil
+[3] pry(main)> show-doc Parent#foo
+
+From: (pry) @ line 2:
+Owner: Parent
+Visibility: public
+Signature: foo()
+Number of lines: 1
+
+Parent!
+[4] pry(main)> show-doc Child#foo
+
+From: (pry) @ line 6:
+Owner: Child
+Visibility: public
+Signature: foo()
+Number of lines: 1
+
+Child!
+[5] pry(main)> show-doc Child#foo -s
+
+From: (pry) @ line 2:
+Owner: Parent
+Visibility: public
+Signature: foo()
+Number of lines: 1
+
+Parent!
+[6] pry(main)> class ChildChild < Child
+[6] pry(main)*   # ChildChild!
+[6] pry(main)*   def foo; end
+[6] pry(main)* end  
+=> nil
+[7] pry(main)> show-doc ChildChild#foo
+
+From: (pry) @ line 10:
+Owner: ChildChild
+Visibility: public
+Signature: foo()
+Number of lines: 1
+
+ChildChild!
+[8] pry(main)> show-doc ChildChild#foo -s
+
+From: (pry) @ line 6:
+Owner: Child
+Visibility: public
+Signature: foo()
+Number of lines: 1
+
+Child!
+[9] pry(main)> show-doc ChildChild#foo -ss
+
+From: (pry) @ line 2:
+Owner: Parent
+Visibility: public
+Signature: foo()
+Number of lines: 1
+
+Parent!
+[10] pry(main)>
+```
+
+<a href="#Back_to_top">![Back][top] Back</a>
+
 <a name="Stat">
 ### View basic method information
 
