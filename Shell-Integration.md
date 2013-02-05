@@ -156,7 +156,7 @@ From: /Users/john/blah.rb @ line 7
 <a name="File_dir_locals">
 ### The \_file\_ and \_dir\_ locals
 
-Some commands such as `show-method`, `show-doc`, `show-command`, `stat` and `cat` update the `_file_` and `_dir_` local variables after they run. These locals are especially useful when interpolated into shell commands. 
+Some commands such as `show-method`, `show-doc`, `show-source`, `stat` and `cat` update the `_file_` and `_dir_` local variables after they run. These locals are especially useful when interpolated into shell commands. 
 
 For more information see the [Special locals](https://github.com/pry/pry/wiki/Special-Locals#wiki-Last_file_and_dir) section.
 
