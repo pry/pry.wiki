@@ -54,6 +54,10 @@ Integration from the REPL toward the editor:
       * Also note [slimv.vim](http://www.vim.org/scripts/script.php?script_id=2531), a lisp-based tool.
   * Also: https://github.com/MarcWeber/vim-addon-async#repl-read-print-eval-loop-implementations-are-available-for
 
+Integration from the run-time toward the REPL:
+
+- [better_errors](https://github.com/charliesome/better_errors) - Automatically drop into a REPL on any Rack/Rails errors. See especially: `BetterErrors.use_pry!`
+
 Plus the eponymous Work-in-Progress:
 
 - `pry-de` [repo](http://github.com/rking/pry-de) and [gem
