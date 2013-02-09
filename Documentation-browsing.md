@@ -170,6 +170,34 @@ Parent!
 
 <a href="#Back_to_top">![Back][top] Back</a>
 
+Example ([recorded](http://showterm.io/cf13164cbdfa01a8a5298)): view the documentation of all definitions and monkey-patches of classes or modules. Note that Pry assumes a class is only monkey-patched at most _once_ per file, so will not find multiple monkey-patches in the _same_ file.
+
+```
+[1] pry(main)> edit a.rb
+[2] pry(main)> edit b.rb
+[3] pry(main)> show-doc A
+
+From: /home/curacao/a.rb 
+Number of lines: 1
+
+Original.
+[4] pry(main)> show-doc A -a
+Found 2 candidates for `A` definition:
+
+Candidate 1/2: /home/curacao/a.rb @ line 2:
+Number of lines: 1
+
+Original.
+
+Candidate 2/2: /home/curacao/b.rb @ line 2:
+Number of lines: 1
+
+Reopened.
+[5] pry(main)>
+```
+
+<a href="#Back_to_top">![Back][top] Back</a>
+
 <a name="Stat">
 ### View basic method information
 
