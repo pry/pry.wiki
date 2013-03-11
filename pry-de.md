@@ -199,8 +199,9 @@ Twey │ rking: You should look at Andrej Bauer's ‘Eff’, too, if you're inte
 Twey │ And/or Connor McBride's ‘Frank’
 -->
 
-[light-table](http://www.kickstarter.com/projects/306316578/light-table) has
+[light-table](http://www.kickstarter.com/projects/306316578/light-table) - has
   some good ideas
+[Tern.JS](http://www.indiegogo.com/projects/tern-intelligent-javascript-editing) - an editor for JS that knows about types and such
 
 <a name="slime"/>
 [SLIME vid (150mb .mov)](http://common-lisp.net/project/movies/movies/slime.mov)
