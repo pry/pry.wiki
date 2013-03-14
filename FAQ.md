@@ -209,3 +209,68 @@ Pry.config.auto_indent = false
 
 <a href="#Back_to_top">Back to top</a>
 
+<a name="etoomuch"></a>
+### What if the output of a line is going to dump a huge object?
+
+Make a `;` the last char on the line, and that line will output nothing.
+
+<a href="#Back_to_top">Back to top</a>
+
+<a name="commands_mix"></a>
+### How can I ignore commands on incompleted lines?
+
+An example is:
+```ruby
+[1] pry(main)> class Example1
+[1] pry(main)*   def exit
+[1] pry(main)*     exit
+```
+
+In this example, the *Pry* command `exit` is being called, not the Ruby one. Such precedence of Pry commands over Ruby (when in conflict) preserves the functionality of commands like `edit`, `amend-line`, `play`, and even `show-source`, which are pretty cool.
+
+0. Prefix a semicolon (or space) before you type the line
+0. Disable the annoying commands (`Pry.commands.delete 'exit'`) in your `~/.pryrc`
+0. Rename the annoying commands (`Pry.commands.rename_command '%exit', 'exit'`)
+0. Use a Pry.config.command_prefix
+0. Turn on command collision warnings (`Pry.config.collision_warnings = true`)
+
+<a href="#Back_to_top">Back to top</a>
+
+<a name="clipit"></a>
+### Does Pry have an easy way to copy to clipboard instead of to Gist?
+
+Yes. There is `gist --clip` command (aliased to `clipit`).
+
+Copying a variable.
+
+```
+pry(main)> a = :clipit!
+=> :clipit!
+pry(main)> clipit --var a
+Copied content to clipboard!
+```
+
+Another example: copying a class.
+
+```
+pry(main)> class Foo
+pry(main)*   def bar
+pry(main)*     :bar
+pry(main)*   end  
+pry(main)* end  
+=> nil
+pry(main)> gist -c Foo --clip
+Copied content to clipboard!
+```
+
+<a href="#Back_to_top">Back to top</a>
+
+<a name="ruby191"></a>
+### Why doesn't Pry work with Ruby 1.9.1?
+
+Ruby 1.9.1 is not supported. The way that `class_eval` and `instance_eval` works in 1.9.1 is anomalous and different to anything in 1.8 or 1.9.2 and higher. Try to upgrade your Ruby to 1.9.3.
+
+Link for curious people: [Ruby 1.9.1: uninitialized constant Pry::CommandSet::Ls (NameError)](https://github.com/pry/pry/issues/209)
+
+<a href="#Back_to_top">Back to top</a>
+
