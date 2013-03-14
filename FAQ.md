@@ -371,3 +371,5 @@ end
 ```
 
 Now, just execute the freshly added command and try to run `magic_loop` again.
+
+<a href="#Back_to_top">Back to top</a>
