@@ -15,6 +15,7 @@
 * <a href="#commands_mix">How can I ignore commands on incompleted lines?</a>
 * <a href="#clipit">Does Pry have an easy way to copy to clipboard instead of to Gist?</a>
 * <a href="#ruby191">Why doesn't Pry work with Ruby 1.9.1?</a>
+* <a href="#disable_pry">How do I stop executing a `binding.pry` call in a loop?</a>
 
 [Back to Main Menu](/pry/pry/wiki)
 
@@ -272,3 +273,101 @@ Ruby 1.9.1 is not supported. The way that `class_eval` and `instance_eval` works
 Link for curious people: [Ruby 1.9.1: uninitialized constant Pry::CommandSet::Ls (NameError)](https://github.com/pry/pry/issues/209)
 
 <a href="#Back_to_top">Back to top</a>
+
+<a name="disable_pry">
+### How do I stop executing a `binding.pry` call in a loop?
+
+Let's consider the following example.
+
+```ruby
+def magic_loop
+  5.times do |i|
+    puts "Iteration #{ i + 1 }"
+    binding.pry
+  end
+  
+  puts "Sorry, no more magic left for today!"
+end
+```
+
+Pay attetion to the line with `binding.pry` invocation. Let's run the code.
+
+```
+[2] pry(main)> magic_loop
+Iteration 1
+
+From: (pry) @ line 4 Object#magic_loop:
+
+    1: def magic_loop
+    2:   5.times do |i|
+    3:     puts "Iteration #{ i + 1 }"
+ => 4:     binding.pry
+    5:   end
+    6: 
+    7:   puts "Sorry, no more magic left for today!"
+    8: end
+
+[1] pry(main)> exit
+Iteration 2
+
+From: (pry) @ line 4 Object#magic_loop:
+
+    1: def magic_loop
+    2:   5.times do |i|
+    3:     puts "Iteration #{ i + 1 }"
+ => 4:     binding.pry
+    5:   end
+    6: 
+    7:   puts "Sorry, no more magic left for today!"
+    8: end
+
+[1] pry(main)> exit
+Iteration 3
+
+From: (pry) @ line 4 Object#magic_loop:
+
+    1: def magic_loop
+    2:   5.times do |i|
+    3:     puts "Iteration #{ i + 1 }"
+ => 4:     binding.pry
+    5:   end
+    6: 
+    7:   puts "Sorry, no more magic left for today!"
+    8: end
+```
+
+Meh, I cannot exit the loop quickly. I have to type `exit` (or press `^D`) 5 times! Keep calm, because there is a simple solution. Use `disable-pry` command.
+
+```
+[1] pry(main)> disable-pry 
+Iteration 4
+Iteration 5
+Sorry, no more magic left for today!
+=> nil
+[3] pry(main)> 
+```
+
+Great! Check the description of the command with `help disable-pry`. Now, let's try to run the method one more time.
+
+```
+[3] pry(main)> magic_loop
+Iteration 1
+Iteration 2
+Iteration 3
+Iteration 4
+Iteration 5
+Sorry, no more magic left for today!
+=> nil
+[4] pry(main)> 
+```
+
+Wait, what? How do I re-enable Pry? Although there is no `enable-pry` command in Pry, there is an easy way to add it: you can roll up your own command. Add this to your `~/.pryrc`.
+
+```ruby
+# ~/.pryrc
+Pry::Commands.block_command('enable-pry', 'Enable `binding.pry` feature') do
+  ENV['DISABLE_PRY'] = nil
+end
+```
+
+Now, just execute the freshly added command and try to run `magic_loop` again.
