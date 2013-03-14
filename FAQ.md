@@ -336,3 +336,40 @@ From: (pry) @ line 4 Object#magic_loop:
     8: end
 ```
 
+Meh, I cannot exit the loop quickly. I have to type `exit` (or press `^D`) 5 times! Keep calm, because there is a simple solution. Use `disable-pry` command.
+
+```
+[1] pry(main)> disable-pry 
+Iteration 4
+Iteration 5
+Sorry, no more magic left for today!
+=> nil
+[3] pry(main)> 
+```
+
+Great! Check the description of the command with `help disable-pry`. Now, let's try to run the method one more time.
+
+```
+[3] pry(main)> magic_loop
+Iteration 1
+Iteration 2
+Iteration 3
+Iteration 4
+Iteration 5
+Sorry, no more magic left for today!
+=> nil
+[4] pry(main)> 
+```
+
+Wait, what? How do I re-enable Pry? Although there is no `enable-pry` command in Pry, there is an easy way to add it: you can roll up your own command. Add this to your `~/.pryrc`.
+
+```ruby
+# ~/.pryrc
+Pry::Commands.block_command('enable-pry', 'Enable `binding.pry` feature') do
+  ENV['DISABLE_PRY'] = nil
+end
+```
+
+Now, just execute the freshly added command and try to run `magic_loop` again.
+
+<a href="#Back_to_top">Back to top</a>
