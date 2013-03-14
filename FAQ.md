@@ -209,14 +209,14 @@ Pry.config.auto_indent = false
 
 <a href="#Back_to_top">Back to top</a>
 
-<a name="etoomuch">
+<a name="etoomuch"></a>
 ### What if the output of a line is going to dump a huge object?
 
 Make a `;` the last char on the line, and that line will output nothing.
 
 <a href="#Back_to_top">Back to top</a>
 
-<a name="commands_mix">
+<a name="commands_mix"></a>
 ### How can I ignore commands on incompleted lines?
 
 An example is:
@@ -236,7 +236,7 @@ In this example, the *Pry* command `exit` is being called, not the Ruby one. Suc
 
 <a href="#Back_to_top">Back to top</a>
 
-<a name="clipit">
+<a name="clipit"></a>
 ### Does Pry have an easy way to copy to clipboard instead of to Gist?
 
 Yes. There is `gist --clip` command (aliased to `clipit`).
@@ -265,7 +265,7 @@ Copied content to clipboard!
 
 <a href="#Back_to_top">Back to top</a>
 
-<a name="ruby191">
+<a name="ruby191"></a>
 ### Why doesn't Pry work with Ruby 1.9.1?
 
 Ruby 1.9.1 is not supported. The way that `class_eval` and `instance_eval` works in 1.9.1 is anomalous and different to anything in 1.8 or 1.9.2 and higher. Try to upgrade your Ruby to 1.9.3.
@@ -274,7 +274,7 @@ Link for curious people: [Ruby 1.9.1: uninitialized constant Pry::CommandSet::Ls
 
 <a href="#Back_to_top">Back to top</a>
 
-<a name="disable_pry">
+<a name="disable_pry"></a>
 ### How do I stop executing a `binding.pry` call in a loop?
 
 Let's consider the following example.
