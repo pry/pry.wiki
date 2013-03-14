@@ -292,3 +292,47 @@ end
 
 Pay attetion to the line with `binding.pry` invocation. Let's run the code.
 
+```
+[2] pry(main)> magic_loop
+Iteration 1
+
+From: (pry) @ line 4 Object#magic_loop:
+
+    1: def magic_loop
+    2:   5.times do |i|
+    3:     puts "Iteration #{ i + 1 }"
+ => 4:     binding.pry
+    5:   end
+    6: 
+    7:   puts "Sorry, no more magic left for today!"
+    8: end
+
+[1] pry(main)> exit
+Iteration 2
+
+From: (pry) @ line 4 Object#magic_loop:
+
+    1: def magic_loop
+    2:   5.times do |i|
+    3:     puts "Iteration #{ i + 1 }"
+ => 4:     binding.pry
+    5:   end
+    6: 
+    7:   puts "Sorry, no more magic left for today!"
+    8: end
+
+[1] pry(main)> exit
+Iteration 3
+
+From: (pry) @ line 4 Object#magic_loop:
+
+    1: def magic_loop
+    2:   5.times do |i|
+    3:     puts "Iteration #{ i + 1 }"
+ => 4:     binding.pry
+    5:   end
+    6: 
+    7:   puts "Sorry, no more magic left for today!"
+    8: end
+```
+
