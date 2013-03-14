@@ -274,3 +274,21 @@ Link for curious people: [Ruby 1.9.1: uninitialized constant Pry::CommandSet::Ls
 
 <a href="#Back_to_top">Back to top</a>
 
+<a name="disable_pry"></a>
+### How do I stop executing a `binding.pry` call in a loop?
+
+Let's consider the following example.
+
+```ruby
+def magic_loop
+  5.times do |i|
+    puts "Iteration #{ i + 1 }"
+    binding.pry
+  end
+  
+  puts "Sorry, no more magic left for today!"
+end
+```
+
+Pay attetion to the line with `binding.pry` invocation. Let's run the code.
+
