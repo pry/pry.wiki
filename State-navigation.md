@@ -12,6 +12,7 @@
 * <a href="#Exit_with_value">Exit a context with a value</a>
 * <a href="#Exit_all">Exit all nested contexts</a>
 * <a href="#Exit_program">Exit the running program</a>
+* <a href="#Control_d_handling">`^D` handling</a>
 
 [Back to Main Menu](https://github.com/pry/pry/wiki)
 
@@ -347,6 +348,57 @@ Example:
 ```
 pry(Pry::CommandProcessor):2> !!!
 crow:pry john$
+```
+
+<a href="#Back_to_top">Back to the top</a>
+
+<a name="Control_d_handling"></a>
+### `^D` handling
+
+Pressing `^D` in a REPL loop gives you different behaviour in different cases. In an expression it behaves like `!` command.
+
+Example ([recorded](http://showterm.io/8a792f9a17696d74a0534)):
+
+```
+[1] pry(main)> def you_are_beautiful
+[1] pry(main)*   :yes
+[1] pry(main)*   
+[1] pry(main)>
+```
+
+At top-level session it behaves like `exit` command.
+
+Example ([recorded](http://showterm.io/da26a0f71a6ce58bbb0f0)):
+
+```
+~% pry
+[1] pry(main)> 1
+=> 1
+[2] pry(main)> 2
+=> 2
+[3] pry(main)> 3
+=> 3
+[4] pry(main)> 
+~%
+```
+
+In a nested session `^D` is a synonym for `cd ..` call.
+
+Example ([recorded](http://showterm.io/7f468eb96bf8e1a6fd945)):
+
+```
+[1] pry(main)> cd "love"
+[2] pry("love"):1> nesting
+Nesting status:
+--
+0. main (Pry top level)
+1. "love"
+[3] pry("love"):1> 
+[3] pry(main)> nesting
+Nesting status:
+--
+0. main (Pry top level)
+[4] pry(main)> 
 ```
 
 <a href="#Back_to_top">Back to the top</a>
