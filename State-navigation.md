@@ -362,7 +362,7 @@ Example ([recorded](http://showterm.io/8a792f9a17696d74a0534)):
 ```
 [1] pry(main)> def you_are_beautiful
 [1] pry(main)*   :yes
-[1] pry(main)*   
+[1] pry(main)*   ^D
 [1] pry(main)>
 ```
 
@@ -378,7 +378,7 @@ Example ([recorded](http://showterm.io/da26a0f71a6ce58bbb0f0)):
 => 2
 [3] pry(main)> 3
 => 3
-[4] pry(main)> 
+[4] pry(main)> ^D
 ~%
 ```
 
@@ -393,7 +393,7 @@ Nesting status:
 --
 0. main (Pry top level)
 1. "love"
-[3] pry("love"):1> 
+[3] pry("love"):1> ^D
 [3] pry(main)> nesting
 Nesting status:
 --
