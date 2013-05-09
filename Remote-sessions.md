@@ -67,14 +67,14 @@ You can then connect yourself using the ``pry-remote`` executable:
 
 Paging is turned off. Tab completion does not work.
 
-The `edit` and `edit-method` family of commands will not work for terminal editors; and will not work at all when the DRb client/server reside on different computers.
+The `edit` command will not work for terminal editors; and will not work at all when the DRb client/server reside on different computers.
 
 These limitations will be addressed in later releases.
 
 <a name="credits"></a>
 ### Credits
 
-`pry-remote` is a project by [Mon Ouie](https://github.com/mon-ouie). See the actual project page [here](https://github.com/mon-ouie/pry-remote)
+`pry-remote` is a project by [Mon Ouie](https://github.com/mon-ouie). See the actual project page [here](https://github.com/mon-ouie/pry-remote).
 
 
 <a href="#Back_to_top">Back to the top of the page</a>
