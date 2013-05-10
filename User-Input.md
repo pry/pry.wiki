@@ -171,6 +171,9 @@ Select the lines you wish to copy from above, and paste them into Pry to replay 
 <a href="#Back_to_top">Back to the top</a>
 
 <a name="Play">
+
+![play](http://img-fotki.yandex.ru/get/5647/98991937.11/0_92f8f_10dd7a9a_orig)
+
 ### Play files and methods as input
 
 The `play` command enables you to replay code from files and methods as if they were entered directly in the Pry REPL. When `play` is passed the `-m` switch a valid method name must be given (in `ri` method syntax), when the `-m` switch is combined with the `--open` switch then the entire method is replayed except for the final line, effectively leaving it 'open' for modification using `amend-line`. Alternatively, when the `-f` switch is used a valid file name must be provided. The optional `--lines A..B` option can be supplied which selects the line (or range of lines) to play from the given source.
