@@ -177,18 +177,15 @@ Select the lines you wish to copy from above, and paste them into Pry to replay 
 
 ### Play files and methods as input
 
-The `play` command enables you to replay code from files and methods as if they were entered directly in the Pry REPL. When `play` is passed the `-m` switch a valid method name must be given (in `ri` method syntax), when the `-m` switch is combined with the `--open` switch then the entire method is replayed except for the final line, effectively leaving it 'open' for modification using `amend-line`. Alternatively, when the `-f` switch is used a valid file name must be provided. The optional `--lines A..B` option can be supplied which selects the line (or range of lines) to play from the given source.
+The `play` command enables you to replay code from files and methods as if they were entered directly in the Pry REPL. When `play` is not passed any switches a valid method name must be given (in `ri` method syntax). However, you can combine this with the `--open` switch: then the entire method is replayed except for the final line, effectively leaving it “open” for modification using `amend-line`. Alternatively, you can pass a file name instead of a method name. Pry will handle it automatically. The optional `--lines A..B` option can be supplied, which selects the line (or range of lines) to play from the given source.
 
 The following options are supported:
 
-*    `-m`        Play a method's source.
-*    `-d`        Play a method's documentation.
-*    `-c`        Play a command's source.
-*    `-f`        Play a file.
-*    `-l`        Only play a subset of lines.
-*    `-i`        Play entries from Pry's input expression history. Takes an index or range. Note this can only replay pure Ruby code, not Pry commands.
-*    `-o`        When used with the -m switch, it plays the entire method except the last line, leaving the method definition "open". `amend-line` can then be used to modify the method.
-*    `-h`, `--help`         Show this message.
+* Use the `-l` option to restrict a subset of lines to be played
+* Use the `-o` option to play Pry's output history
+* Use the `-i` option to play Pry's input history. This can only replay pure Ruby code, not Pry commands.
+* Use the `-d` option to play documentation for methods
+* Use the `--open` option to play the selected content except the last line (which is usually `end`). `amend-line` can then be used to modify the method
 
 This command is quite powerful and there are many use-cases. Some include:
 
