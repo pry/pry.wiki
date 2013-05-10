@@ -187,61 +187,184 @@ The following options are supported:
 * Use the `-d` option to play documentation for methods
 * Use the `--open` option to play the selected content except the last line (which is usually `end`). `amend-line` can then be used to modify the method
 
-This command is quite powerful and there are many use-cases. Some include:
-
-Stitching together new methods from bits and pieces of other methods:
+Example ([recorded](http://showterm.io/ccdcb0813e82c922a8881)): playing lines in the current context (given a single line) (with help of `-l` or `--lines` flag)
 
 ```
-pry(main)> def get_input
-pry(main)*   puts "enter something:"
-pry(main)*   var = $stdin.gets
-pry(main)* end;
-pry(main)> def greeting
-pry(main)*   puts "how are you today?"
-pry(main)* end;
-pry(main)> def stitched_method
-pry(main)* play -m greeting --lines 2
-pry(main)* play -m get_input --lines 3
-pry(main)* show-input
-1: def stitched_method
-2:   puts "how are you today?"
-3:   var = $stdin.gets
-pry(main)*   puts "that's great you're feeling #{var.chomp}!"
-pry(main)* end;
-pry(main)> show-method stitched_method
+[1] pry(main)> load 'play.rb'
 
-From: (pry) @ line 25:
+Frame number: 0/17
+
+From: /home/curacao/play.rb @ line 2 Object#hi_there_handsome:
+
+    1: def hi_there_handsome
+ => 2:   binding.pry
+    3:   puts '1', '2'
+    4:   puts '3', '4'
+    5: end
+
+[1] pry(main)> play -l 3
+1
+2
+=> nil
+[2] pry(main)>
+```
+
+Example ([recorded](http://showterm.io/08dae786b1d6b61301ebb)): playing lines in the current context (given a range) (with help of `-l` or `--lines` flag)
+
+```
+[1] pry(main)> load 'play.rb'
+
+Frame number: 0/17
+
+From: /home/curacao/play.rb @ line 2 Object#hi_there_handsome:
+
+    1: def hi_there_handsome
+ => 2:   binding.pry
+    3:   puts '1', '2'
+    4:   puts '3', '4'
+    5: end
+
+[1] pry(main)> play -l 3..4
+1
+2
+3
+4
+=> nil
+[2] pry(main)>
+```
+
+Example ([recorded](http://showterm.io/6fd34ddfcf1a222f43743)): playing documentation for methods (with help of `-d` or `--doc` flag)
+
+```
+[1] pry(main)> cat play.rb
+# a = 'h'
+# a << 'a'
+# a << 't'
+# a << 'e'
+def love
+end
+[2] pry(main)> load 'play.rb'
+=> true
+[3] pry(main)> play -d love
+=> "hate"
+[4] pry(main)>
+```
+
+Example ([recorded](http://showterm.io/870b23c0af8233c706438)): playing documentation for methods (with a subset of lines) (with help of `-d` or `--doc` flag)
+
+```
+[1] pry(main)> cat play.rb
+# a = 'h'
+# a << 'a'
+# a << 't'
+# a << 'e'
+def love
+end
+[2] pry(main)> load 'play.rb'
+=> true
+[3] pry(main)> play -d love -l 1..2
+=> "ha"
+[4] pry(main)>
+```
+
+Example ([recorded](http://showterm.io/8f4f1a85465d644c1879d)): selecting lines from output history (with help of `-o` or `--out` flag)
+
+```
+[1] pry(main)> str = "world"
+=> "world"
+[2] pry(main)> "Hello, #{str}"
+=> "Hello, world"
+[3] pry(main)> play -o 2
+=> "Hello, world"
+[4] pry(main)>
+```
+
+Example ([recorded](http://showterm.io/e90f1df534c9816ed3b5f)): selecting lines from input history (with help of `-i` or `--in` flag)
+
+```
+[1] pry(main)> a = b = c = d = 0
+=> 0
+[2] pry(main)> a += 1
+=> 1
+[3] pry(main)> b += 1
+=> 1
+[4] pry(main)> c += 1
+=> 1
+[5] pry(main)> d += 1
+=> 1
+[6] pry(main)> play -i 2..4
+=> 2
+[7] pry(main)> a
+=> 2
+[8] pry(main)> b
+=> 2
+[9] pry(main)> c
+=> 2
+[10] pry(main)> d
+=> 1
+[11] pry(main)>
+```
+
+The `play` command is quite powerful and there are many use cases. Some include:
+
+Example ([recorded](http://showterm.io/afdb157c63058a433f7e4)): stitching together new methods from bits and pieces of other methods
+
+```
+[1] pry(main)> def get_input
+[1] pry(main)*   puts "Enter something:"
+[1] pry(main)*   var = $stdin.gets
+[1] pry(main)* end  
+=> nil
+[2] pry(main)> def greeting
+[2] pry(main)*   puts "How are you today?"
+[2] pry(main)* end  
+=> nil
+[3] pry(main)> def stitched_method
+[3] pry(main)*   play greeting -l 2
+1: def stitched_method
+2:   puts "How are you today?"
+[3] pry(main)*   play get_input -l 3
+1: def stitched_method
+2:   puts "How are you today?"
+3:   var = $stdin.gets
+[3] pry(main)*   puts "That's great you're feeling #{var.chomp}!"
+[3] pry(main)* end  
+=> nil
+[4] pry(main)> show-method stitched_method
+
+From: (pry) @ line 8:
+Owner: Object
+Visibility: private
 Number of lines: 5
 
 def stitched_method
-  puts "how are you today?"
+  puts "How are you today?"
   var = $stdin.gets
-  puts "that's great you're feeling #{var.chomp}!"
+  puts "That's great you're feeling #{var.chomp}!"
 end
+[5] pry(main)>
 ```
 
-Extract lines of code out of a file you're browsing:
+Example ([recorded](http://showterm.io/67e398e1a7a0c08702f50)): extract lines of code out of a file you're browsing:
 
 ```
-pry(main)> cat FAQ.md -l -s 18 -e 25
+[1] pry(main)> cat FAQ.md -l -s 18 -e 25
 18: ```ruby
 19: begin
-20:   require 'awesome_print' 
+20:   require 'awesome_print'
 21:   Pry.config.print = proc { |output, value| output.puts value.ai }
 22: rescue LoadError => err
 23:   puts "no awesome_print :("
 24: end
 25: ```
-pry(main)> play -f #{_file_} --lines 19..24
+[2] pry(main)> play #{_file_} -l 19..24
 no awesome_print :(
 => nil
-pry(main)> 
+[3] pry(main)>
 ```
 
 Note that in the above we are interpolating the [special local](https://github.com/pry/pry/wiki/Special-Locals#wiki-Last_file_and_dir) `_file_`
 into the `play` command: see more on interpolation [here](https://github.com/pry/pry/wiki/Command-system#wiki-Command_interpolation).
-
-Instead of `play -f #{_file_} --lines 19..24` you can use a handy shortcut: `play 19..24`, which will perform exactly the same action. Or, if you want to play only a single line, use `play 19`.
 
 We have just scratched the surface of what's possible with
 the `play` command - the combination of `play`, `amend-line` and
