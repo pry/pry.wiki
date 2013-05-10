@@ -257,7 +257,7 @@ directly in Pry.
 <a href="#Back_to_top">![Back][top] Back</a>
 
 <a name="Inp_out_cache">
-### The `\_in\_` and `\_out\_` cache
+### The `_in_` and `_out_` cache
 
 Input expressions and output results are automatically stored in array-like data structures
 accessible from the `_in_` and `_out_` locals respectively. 
