@@ -12,7 +12,8 @@
 * <a href="#Play">Play files and methods as input</a>
 * <a href="#Inp_out_cache">The `_in_` and `_out_` cache</a>
 
-[Back to Main Menu](https://github.com/pry/pry/wiki)
+<a href="https://github.com/pry/pry/wiki"><img src="http://img-fotki.yandex.ru/get/4131/98991937.10/0_8ed1e_b36c4722_orig" /></a>
+[Home page](https://github.com/pry/pry/wiki)
 
 ### Overview
 
