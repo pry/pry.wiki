@@ -34,7 +34,7 @@ Input buffer cleared!
 pry(main)>
 ```
 
-<a href="#Back_to_top">Back to the top</a>
+<a href="#Back_to_top">![Back][top] Back</a>
 
 <a name="Suppress_output">
 ### Suppress evaluation output
@@ -48,7 +48,7 @@ pry(main)> "test" * 1000000;
 pry(main)>
 ```
 
-<a href="#Back_to_top">Back to the top</a>
+<a href="#Back_to_top">![Back][top] Back</a>
 
 <a name="Show_input_buffer">
 ### Show the contents of the input buffer
@@ -68,7 +68,7 @@ pry(main)* show-input
 pry(main)*
 ```
 
-<a href="#Back_to_top">Back to the top</a>
+<a href="#Back_to_top">![Back][top] Back</a>
 
 <a name="Amend_line">
 ### Amend lines of input
@@ -101,7 +101,7 @@ pry(main)*
 As a further time saving feature, if the line number is neglected then
 it is the preceding line that is amended.
 
-<a href="#Back_to_top">Back to the top</a>
+<a href="#Back_to_top">![Back][top] Back</a>
 
 <a name="Edit_input_buffer">
 ### Editing the contents of the input buffer with an editor
@@ -130,7 +130,7 @@ pry(main)* show-input
 pry(main)* 
 ```
 
-<a href="#Back_to_top">Back to the top</a>
+<a href="#Back_to_top">![Back][top] Back</a>
 
 <a name="Replay_history">
 ### Replay history
@@ -169,7 +169,7 @@ hist -n --tail 5
 
 Select the lines you wish to copy from above, and paste them into Pry to replay them.
 
-<a href="#Back_to_top">Back to the top</a>
+<a href="#Back_to_top">![Back][top] Back</a>
 
 <a name="Play">
 
@@ -254,7 +254,7 @@ transplanting methods from one context to another, and re-opening
 methods (using `play -m meth --open`) for easy monkey-patching
 directly in Pry.
 
-<a href="#Back_to_top">Back to the top</a>
+<a href="#Back_to_top">![Back][top] Back</a>
 
 <a name="Inp_out_cache">
 ### The \_in\_ and \_out\_ cache
@@ -264,4 +264,6 @@ accessible from the `_in_` and `_out_` locals respectively.
 
 For more information see the [Special locals](https://github.com/pry/pry/wiki/Special-Locals#wiki-In_and_out) section.
 
-<a href="#Back_to_top">Back to the top</a>
+<a href="#Back_to_top">![Back][top] Back</a>
+
+[top]: http://img-fotki.yandex.ru/get/5638/98991937.10/0_8ed2c_2c7b9e70_orig
