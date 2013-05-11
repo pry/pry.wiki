@@ -184,6 +184,7 @@ The following options are supported:
 * Use the `-l` option to restrict a subset of lines to be played
 * Use the `-o` option to play Pry's output history
 * Use the `-i` option to play Pry's input history. This can only replay pure Ruby code, not Pry commands.
+* Use the `-s` option to select the super method. Can be repeated to traverse the ancestors
 * Use the `-d` option to play documentation for methods
 * Use the `--open` option to play the selected content except the last line (which is usually `end`). `amend-line` can then be used to modify the method
 
@@ -231,6 +232,50 @@ From: /home/curacao/play.rb @ line 2 Object#hi_there_handsome:
 4
 => nil
 [2] pry(main)>
+```
+
+Example ([recorded](http://showterm.io/6e75130038730d760f91f)): playing lines of a class (with help of `-l` or `--lines` flag)
+
+```
+[1] pry(main)> show-source Pry -b
+
+From: /home/curacao/.gem/ruby/1.9.3/gems/pry-0.9.12.1/lib/pry/pry_instance.rb @ line 1:
+Class name: Pry
+Number of monkeypatches: 8. Use the `-a` option to display all available monkeypatches
+Number of lines: 740
+
+  1: class Pry
+  2: 
+  3:   attr_accessor :input
+...
+
+[2] pry(main)> play Pry -l 63
+=> []
+[3] pry(main)> @binding_stack
+=> []
+[4] pry(main)>
+```
+
+Example ([recorded](http://showterm.io/d695ff17ee81dd6a9faa9)): playing lines of a Pry command (with help of `-l` or `--lines` flag)
+
+```
+[1] pry(main)> respond_to?(:default_file, true)
+=> false
+[2] pry(main)> show-source play -b
+
+From: /home/curacao/.gem/ruby/1.9.3/gems/pry-0.9.12.1/lib/pry/commands/play.rb 
+Number of lines: 65
+
+ 1: class Command::Play < Pry::ClassCommand
+ 2:   match 'play'
+ 3:   group 'Editing'
+...
+
+[3] pry(main)> play play -l 54..56
+=> nil
+[4] pry(main)> respond_to?(:default_file, true)
+=> true
+[5] pry(main)> 
 ```
 
 Example ([recorded](http://showterm.io/6fd34ddfcf1a222f43743)): playing documentation for methods (with help of `-d` or `--doc` flag)
@@ -303,6 +348,29 @@ Example ([recorded](http://showterm.io/e90f1df534c9816ed3b5f)): selecting lines 
 [10] pry(main)> d
 => 1
 [11] pry(main)>
+```
+
+
+Example ([recorded](http://showterm.io/a228821eacfa48faf2482)): playing a superclass method (with help of `-s` or `--super` flag)
+
+```
+[1] pry(main)> cat play.rb
+class A
+  def hi
+    123
+  end
+end
+
+class B < A
+  def hi
+    345
+  end
+end
+[2] pry(main)> load 'play.rb'
+=> true
+[3] pry(main)> play B#hi -s -l 2
+=> 123
+[4] pry(main)>
 ```
 
 The `play` command is quite powerful and there are many use cases. Some include:
