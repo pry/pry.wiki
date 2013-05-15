@@ -1,7 +1,5 @@
 # Shell Integration
 
-test
-
 <a name="Back_to_top">
 ### Quick Menu:
 
@@ -17,12 +15,18 @@ test
 
 It can be convenient sometimes to access a system shell from within a REPL session. Pry allows arbitrary shell commands to be executed inside the REPL as well as providing a few custom shell commands of its own.
 
+※ REPLからshellを使えると便利だよね。Pryはできるよ。
+
 <a name="Execute_shell_commands">
 ### Execute arbitrary shell commands
 
 In Pry a line of input that begins with a '.' will be forwarded to the command shell. This enables us to navigate the file system, spawn editors, and run git and rake directly from within Pry. 
 
+※ Pryでは"."（ピリオド）から始めてシェルコマンドを入力するとコマンドを実行できる。
+
 Note that Ruby code can also be [interpolated](https://github.com/pry/pry/wiki/Command-system#wiki-Command_interpolation) into the shell command using the `#{}` interpolation syntax - see the [command system](https://github.com/pry/pry/wiki/Command-system#wiki-Command_interpolation) section and the example given below, for more information.
+
+※ #{}の中にRubyコードをいれるとシェルにRubyコードの実行結果を渡すことができる。
 
 Example:
 
@@ -66,6 +70,10 @@ pry(main)>
 ### Shell mode
 
 As a further convenience Pry features a `shell-mode` command to incorporate the present working directory into the Pry prompt and bring in (limited at this stage, sorry) file name completion. `shell-mode` makes it easier to make effective use of shell commands. Entering `shell-mode` a second time returns you to the ordinary Pry prompt.
+
+※ めっちゃ便利なPryの機能に'shell-mode'があるよ。これはカレントディレクトリを表示できる。
+これでちょっとシェルコマンドが使いやすい（かも）。もう一回,'shell-mode'と入力すると戻ります。
+（プロンプトの表示がかわるだけで、pryのセッションの中にいる。シェルコマンドを実行するには.ls, pryコマンドはls）
 
 Example:
 
