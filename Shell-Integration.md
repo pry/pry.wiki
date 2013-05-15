@@ -15,18 +15,12 @@
 
 It can be convenient sometimes to access a system shell from within a REPL session. Pry allows arbitrary shell commands to be executed inside the REPL as well as providing a few custom shell commands of its own.
 
-※ REPLからshellを使えると便利だよね。Pryはできるよ。
-
 <a name="Execute_shell_commands">
 ### Execute arbitrary shell commands
 
 In Pry a line of input that begins with a '.' will be forwarded to the command shell. This enables us to navigate the file system, spawn editors, and run git and rake directly from within Pry. 
 
-※ Pryでは"."（ピリオド）から始めてシェルコマンドを入力するとコマンドを実行できる。
-
 Note that Ruby code can also be [interpolated](https://github.com/pry/pry/wiki/Command-system#wiki-Command_interpolation) into the shell command using the `#{}` interpolation syntax - see the [command system](https://github.com/pry/pry/wiki/Command-system#wiki-Command_interpolation) section and the example given below, for more information.
-
-※ #{}の中にRubyコードをいれるとシェルにRubyコードの実行結果を渡すことができる。
 
 Example:
 
@@ -71,10 +65,6 @@ pry(main)>
 
 As a further convenience Pry features a `shell-mode` command to incorporate the present working directory into the Pry prompt and bring in (limited at this stage, sorry) file name completion. `shell-mode` makes it easier to make effective use of shell commands. Entering `shell-mode` a second time returns you to the ordinary Pry prompt.
 
-※ めっちゃ便利なPryの機能に'shell-mode'があるよ。これはカレントディレクトリを表示できる。
-これでちょっとシェルコマンドが使いやすい（かも）。もう一回,'shell-mode'と入力すると戻ります。
-（プロンプトの表示がかわるだけで、pryのセッションの中にいる。シェルコマンドを実行するには.ls, pryコマンドはls）
-
 Example:
 
 ```
@@ -93,15 +83,13 @@ pry(main)>
 ### The cat command
 
 The standard system `cat` command is accessible via `.cat` (note the preceding '.' indicating a shell command) however Pry also features its own `cat` command invoked simply by `cat` (no `.` prefix).
-※ システムコマンドのcatコマンドは別に先頭に"."無しでも使える。
 
 Pry's built-in `cat` command features automatic syntax highlighting for a number of file types, including: `.rb, .py, .cpp, .java, .json, .php, .xml` and more. Further, a pager is automatically used when the output spans more than one page.
-※ Pryのcatコマンドはシンタックスハイライトをするのと、lessみたくページを切り替える機能がある。（lessと同じように使える）
 
 Pry's `cat` command supports a number of options:
 
-* The `-l` option causes line numbers to be displayed along side each line.（※ 行番号を表示しながらcat）
-* The `-t [FILE_TYPE]` forces the file to be syntax highlighted as the specified file type. Accepted types include: `ruby`, `cpp`, `python`, `c`, `html`, `javascript`, `diff`, among others.(※ -tをつけてファイルタイプ指定すると無理矢理指定されたタイプのシンタックスをあてる)
+* The `-l` option causes line numbers to be displayed along side each line.
+* The `-t [FILE_TYPE]` forces the file to be syntax highlighted as the specified file type. Accepted types include: `ruby`, `cpp`, `python`, `c`, `html`, `javascript`, `diff`, among others.
 * The `-s [START_LINE]` specifies the line of the file with which to begin the `cat`. Likewise the `-e [END_LINE]` specifies the line of the file to end the `cat`. Note that negative numbers are accepted (as in most Pry commands); and follow the typical Ruby Array approach where `-1` indicates the last line, and `-2` indicates the second-to-last.
 * The `--ex`  option displays a window of lines either side of the line that generated the last exception.
 * The `-i` option displays one or more entries from Pry's input expression history. Defaults to showing last 5 input expressions, but can show a range of expressions. To see all expressions use `cat -i 0..-1`. Note that the input expression history only includes pure Ruby code, commands are excluded (they appear as empty strings).
