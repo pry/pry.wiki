@@ -93,13 +93,15 @@ pry(main)>
 ### The cat command
 
 The standard system `cat` command is accessible via `.cat` (note the preceding '.' indicating a shell command) however Pry also features its own `cat` command invoked simply by `cat` (no `.` prefix).
+※ システムコマンドのcatコマンドは別に先頭に"."無しでも使える。
 
 Pry's built-in `cat` command features automatic syntax highlighting for a number of file types, including: `.rb, .py, .cpp, .java, .json, .php, .xml` and more. Further, a pager is automatically used when the output spans more than one page.
+※ Pryのcatコマンドはシンタックスハイライトをするのと、lessみたくページを切り替える機能がある。（lessと同じように使える）
 
 Pry's `cat` command supports a number of options:
 
-* The `-l` option causes line numbers to be displayed along side each line.
-* The `-t [FILE_TYPE]` forces the file to be syntax highlighted as the specified file type. Accepted types include: `ruby`, `cpp`, `python`, `c`, `html`, `javascript`, `diff`, among others.
+* The `-l` option causes line numbers to be displayed along side each line.（※ 行番号を表示しながらcat）
+* The `-t [FILE_TYPE]` forces the file to be syntax highlighted as the specified file type. Accepted types include: `ruby`, `cpp`, `python`, `c`, `html`, `javascript`, `diff`, among others.(※ -tをつけてファイルタイプ指定すると無理矢理指定されたタイプのシンタックスをあてる)
 * The `-s [START_LINE]` specifies the line of the file with which to begin the `cat`. Likewise the `-e [END_LINE]` specifies the line of the file to end the `cat`. Note that negative numbers are accepted (as in most Pry commands); and follow the typical Ruby Array approach where `-1` indicates the last line, and `-2` indicates the second-to-last.
 * The `--ex`  option displays a window of lines either side of the line that generated the last exception.
 * The `-i` option displays one or more entries from Pry's input expression history. Defaults to showing last 5 input expressions, but can show a range of expressions. To see all expressions use `cat -i 0..-1`. Note that the input expression history only includes pure Ruby code, commands are excluded (they appear as empty strings).
