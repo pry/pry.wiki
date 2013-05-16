@@ -266,13 +266,13 @@ pry(Grit):1>
 Unlike the `jump-to` command (discussed above) which exits out of
 nested contexts, the `switch-to` command does not exit contexts but starts a new `Pry` instance to
 manage the session on the selected binding. Using `switch-to` you can
-temporaily switch to a Binding further up the stack, work on it, then
+temporaily switch to a Binding further up the context stack, work on it, then
 exit out, returning you to your exact position on the original binding
 (even if you were mid-expression).
 
 This functionality can be useful when you are writing a method in one
 context, but need to quickly look up some information on another
-context further up the stack (and you do not wish to lose your current
+context further up the context stack (and you do not wish to lose your current
 work on the method as you would if you had used `jump-to`).
 
 Example:
