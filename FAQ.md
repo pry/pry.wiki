@@ -372,6 +372,6 @@ end
 
 Now, just execute the freshly added command and try to run `magic_loop` again.
 
-There is a faster but blunt way to exit a loop containing pry calls; exit the process by running `Process.exit`. Note that your ruby instance will be closed and you will lose any unsaved data.
+There is a faster but blunt way to exit a loop containing pry calls; exit the process by running `Process.exit`. Note that your ruby instance will be terminated and you will lose any unsaved data.
 
 <a href="#Back_to_top">Back to top</a>
