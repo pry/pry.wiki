@@ -1,4 +1,3 @@
-Pry enters arena to compete with SLIME!
 
 ## [Mon-Ouie/ruby-dev.el](https://github.com/Mon-Ouie/ruby-dev.el)!
 
