@@ -2,19 +2,21 @@
 ### Quick Menu:
 
 1. <a href="https://github.com/nixme/pry-debugger"><span class="mini-icon mini-icon-public-repo"></span></a> / <a href="#pry-debugger">pry-debugger</a>
-2. <a href="https://github.com/pry/pry-coolline"><span class="mini-icon mini-icon-public-repo"></span></a> / <a href="#pry-coolline">pry-coolline</a>
-3. <a href="https://github.com/mon-ouie/pry-remote"><span class="mini-icon mini-icon-public-repo"></span></a> / <a href="#pry-remote">pry-remote</a>
-4. <a href="https://github.com/simulacre/pry-remote-em"><span class="mini-icon mini-icon-public-repo"></span></a> / <a href="#pry-remote-em">pry-remote-em</a>
-5. <a href="https://github.com/pry/pry-stack_explorer"><span class="mini-icon mini-icon-public-repo"></span></a> / <a href="#pry-stack_explorer">pry-stack_explorer</a>
-6. <a href="https://github.com/pry/pry-exception_explorer"><span class="mini-icon mini-icon-public-repo"></span></a> / <a href="#pry-exception_explorer">pry-exception_explorer</a>
-7. <a href="https://github.com/envygeeks/pry-vterm_aliases"><span class="mini-icon mini-icon-public-repo"></span></a> / <a href="#pry-vterm_aliases">pry-vterm_aliases</a>
-8. <a href="https://github.com/ConradIrwin/pry-syntax-hacks"><span class="mini-icon mini-icon-public-repo"></span></a> / <a href="#pry-syntax-hacks">pry-syntax-hacks</a>
-9. <a href="https://github.com/ConradIrwin/pry-em"><span class="mini-icon mini-icon-public-repo"></span></a> / <a href="#pry-em">pry-em</a>
-10. <a href="https://github.com/kyrylo/pry-theme/"><span class="mini-icon mini-icon-public-repo"></span></a> / <a href="#pry-theme">pry-theme</a>
+2. <a href="https://github.com/deivid-rodriguez/pry-byebug"><span class="mini-icon mini-icon-public-repo"></span></a> / <a href="#pry-byebug">pry-byebug</a>
+3. <a href="https://github.com/pry/pry-coolline"><span class="mini-icon mini-icon-public-repo"></span></a> / <a href="#pry-coolline">pry-coolline</a>
+4. <a href="https://github.com/mon-ouie/pry-remote"><span class="mini-icon mini-icon-public-repo"></span></a> / <a href="#pry-remote">pry-remote</a>
+5. <a href="https://github.com/simulacre/pry-remote-em"><span class="mini-icon mini-icon-public-repo"></span></a> / <a href="#pry-remote-em">pry-remote-em</a>
+6. <a href="https://github.com/pry/pry-stack_explorer"><span class="mini-icon mini-icon-public-repo"></span></a> / <a href="#pry-stack_explorer">pry-stack_explorer</a>
+7. <a href="https://github.com/pry/pry-exception_explorer"><span class="mini-icon mini-icon-public-repo"></span></a> / <a href="#pry-exception_explorer">pry-exception_explorer</a>
+8. <a href="https://github.com/envygeeks/pry-vterm_aliases"><span class="mini-icon mini-icon-public-repo"></span></a> / <a href="#pry-vterm_aliases">pry-vterm_aliases</a>
+9. <a href="https://github.com/ConradIrwin/pry-syntax-hacks"><span class="mini-icon mini-icon-public-repo"></span></a> / <a href="#pry-syntax-hacks">pry-syntax-hacks</a>
+10. <a href="https://github.com/ConradIrwin/pry-em"><span class="mini-icon mini-icon-public-repo"></span></a> / <a href="#pry-em">pry-em</a>
+11. <a href="https://github.com/kyrylo/pry-theme/"><span class="mini-icon mini-icon-public-repo"></span></a> / <a href="#pry-theme">pry-theme</a>
 
 <a name="pry-debugger">
 <h2>pry-debugger</h2>
 Author: <a href="https://github.com/nixme/">Nixme</a>
+Ruby versions: 1.9 MRI
 
 <a href="https://github.com/nixme/pry-debugger">Pry-debugger</a> is a great third-party plugin that provides the long-awaited `next` ,`step` and `continue`
 commands to Pry. Once this gem is installed, you invoke Pry as normal, however entering `next` will advance execution along one line:
@@ -36,6 +38,15 @@ From: ./y.rb @ line 5 in Object#hello:
 
 <strong>The project is still under development and has some work to go (namely thread-safety)</strong> but this gem, together with pry-stack_explorer
 provides a very capable alternative to ruby-debug, and should satisfy many user's needs for basic debugging primitives.
+
+<a href="#Back_to_top">Back to top</a>
+
+<a name="pry-byebug">
+<h2>pry-byebug</h2>
+Author: <a href="https://github.com/deivid-rodriguez/">deivid-rodriguez</a>
+Ruby versions: 2.0+ MRI 
+
+<a href="https://github.com/deivid-rodriguez">Pry-byebug</a> is a fork of pry-debugger. It works just like 'pry-debugger' but overcomes its problems with Ruby 2.0.
 
 <a href="#Back_to_top">Back to top</a>
 
