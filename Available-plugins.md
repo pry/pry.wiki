@@ -46,7 +46,7 @@ provides a very capable alternative to ruby-debug, and should satisfy many user'
 Author: <a href="https://github.com/deivid-rodriguez/">deivid-rodriguez</a>
 Ruby versions: 2.0+ MRI 
 
-<a href="https://github.com/deivid-rodriguez">Pry-byebug</a> is a fork of pry-debugger. It works just like 'pry-debugger' but overcomes its problems with Ruby 2.0.
+<a href="https://github.com/deivid-rodriguez/pry-byebug">Pry-byebug</a> is a fork of pry-debugger. It works just like 'pry-debugger' but overcomes its problems with Ruby 2.0.
 
 <a href="#Back_to_top">Back to top</a>
 
