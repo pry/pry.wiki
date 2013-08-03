@@ -39,6 +39,8 @@ The `edit` command, as well as changing Pry's [recent input](User-Input#wiki-Edi
 
 For additional information on the `edit --ex` functionality, see the [Exception handling](https://github.com/pry/pry/wiki/Exceptions#wiki-edit___ex) section.
 
+Being run without any arguments, the `edit` command modifies the last input expression.
+
 Example: Jump to line 10 in the file, Pry will reload the file after you have finished
 
 ```
