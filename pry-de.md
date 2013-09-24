@@ -31,7 +31,7 @@ Integration from editor toward REPL:
 
 - emacs through Mon Ouïe's [ruby-dev.el](ruby-dev.el)
 - vim:
-  * [pry-de's vim file](https://github.com/rking/pry-de/blob/master/vim/ftplugin/ruby_pry-de.vim)
+  * [pry-de's vim file](https://github.com/rking/pry-de/blob/master/vim/ftplugin/ruby_pry.vim)
     - `<leader>bp` to add `require'pry';binding.pry`
     - `bpry` from Insert Mode (to do the same thing) 
 
@@ -47,7 +47,7 @@ Integration from the REPL straight to the filesystem:
 Integration from the REPL toward the editor:
 
 - vim:
-  * [pry-de's vim file](https://github.com/rking/pry-de/blob/master/vim/ftplugin/ruby_pry-de.vim)
+  * [pry-de's vim file](https://github.com/rking/pry-de/blob/master/vim/ftplugin/ruby_pry.vim)
     - `<leader>pry` to read N lines from the tail of the `~/.pry_history`
   * [tslime.vim (for tmux)](https://github.com/kikijump/tslime.vim) (See the ancestry here: [slime.vim (for screen)](http://technotales.wordpress.com/2007/10/03/like-slime-for-vim/).)
       * Note: pry-de should include a vim file to be a better version of this.
