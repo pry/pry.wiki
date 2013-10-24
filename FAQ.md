@@ -16,6 +16,7 @@
 * <a href="#clipit">Does Pry have an easy way to copy to clipboard instead of to Gist?</a>
 * <a href="#ruby191">Why doesn't Pry work with Ruby 1.9.1?</a>
 * <a href="#disable_pry">How do I stop executing a `binding.pry` call in a loop?</a>
+* <a href="#pager">How do I use other pager than `less`?</a>
 
 [Back to Main Menu](/pry/pry/wiki)
 
@@ -373,5 +374,17 @@ end
 Now, just execute the freshly added command and try to run `magic_loop` again.
 
 There is a faster but blunt way to exit a loop containing pry calls; exit the process by running `Process.exit`. Note that your ruby instance will be terminated and you will lose any unsaved data.
+
+<a href="#Back_to_top">Back to top</a>
+
+<a name="ruby191"></a>
+### How do I use other pager than `less`?
+
+Just set the PAGER environment variable. For example:
+
+```
+% PAGER="my-pager" pry
+[1] pry(main)>
+```
 
 <a href="#Back_to_top">Back to top</a>
