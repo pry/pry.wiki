@@ -377,7 +377,7 @@ There is a faster but blunt way to exit a loop containing pry calls; exit the pr
 
 <a href="#Back_to_top">Back to top</a>
 
-<a name="ruby191"></a>
+<a name="pager"></a>
 ### How do I use other pager than `less`?
 
 Just set the PAGER environment variable. For example:
