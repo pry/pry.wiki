@@ -380,7 +380,7 @@ There is a faster but blunt way to exit a loop containing pry calls; exit the pr
 <a name="pager"></a>
 ### How do I use other pager than `less`?
 
-Just set the PAGER environment variable. For example:
+Just set the `PAGER` environment variable. For example:
 
 ```
 % PAGER="my-pager" pry
