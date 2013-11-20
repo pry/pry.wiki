@@ -373,6 +373,8 @@ end
 
 Now, just execute the freshly added command and try to run `magic_loop` again.
 
+Web developers may find it useful to simply call `ENV['DISABLE_PRY'] = nil` before every request, in a `before_filer` or whatever their framework of choice provides.
+
 There is a faster but blunt way to exit a loop containing pry calls; exit the process by running `Process.exit`. Note that your ruby instance will be terminated and you will lose any unsaved data.
 
 <a href="#Back_to_top">Back to top</a>
