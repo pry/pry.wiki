@@ -17,6 +17,7 @@
 * <a href="#ruby191">Why doesn't Pry work with Ruby 1.9.1?</a>
 * <a href="#disable_pry">How do I stop executing a `binding.pry` call in a loop?</a>
 * <a href="#pager">How do I use other pager than `less`?</a>
+* <a href="bindingpry">`binding.pry` is a function of the `pry-rails` gem, yeah?</a>
 
 [Back to Main Menu](/pry/pry/wiki)
 
@@ -388,5 +389,12 @@ Just set the `PAGER` environment variable. For example:
 % PAGER="my-pager" pry
 [1] pry(main)>
 ```
+
+<a href="#Back_to_top">Back to top</a>
+
+<a name="bindingpry"></a>
+### `binding.pry` is a function of the `pry-rails` gem, yeah?
+
+Nope. It's a part of Pry. If you want to learn more about it, read the article called [So what is “binding.pry”](http://kyrylo.hatenablog.com/entry/2013/05/29/so-what-is-binding-pry-exactly) exactly?
 
 <a href="#Back_to_top">Back to top</a>
