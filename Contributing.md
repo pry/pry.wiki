@@ -46,7 +46,7 @@ export NO_PRY_COLORED_BACON=true
 
 If you're writing code that does something complicated, please try to run the tests under all supported versions of Ruby. This is most easily done using rvm to install each necessary version of Ruby, and then using `rvm rake test`. You will have to install the necessary gems for each version of Ruby.
 
-At the moment, the supported versions of Ruby are `1.8.7`, `1.9.2`, `1.9.3`, `jruby` and `rbx-2.0`.
+At the moment, the supported versions of Ruby are `1.8.7`, `1.9.2`, `1.9.3`, `2.0.0`, `jruby` and `rbx-2.0`.
 
 <a name="Writing_tests"></a>
 ### Writing tests
