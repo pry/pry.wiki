@@ -26,7 +26,7 @@ One of Pry's killer features is its ability to display source code for methods a
 
 The `show-source` command is capable of showing source code for classes/modules and methods. Simply typing `show-source method_name` will pull the source for the method and display it with syntax highlighting. As a convenience, Pry looks up both instance methods and class methods using this syntax, with priority given to instance methods. 
 
-Alternatively, if you pass in a class (or module), Pry will show the source for that class, e.g `show-source MyClass`. 
+Alternatively, if you pass in a class (or module), Pry will show the source for that class, e.g. `show-source MyClass`. 
 
 The `ri` method syntax is also supported. This enables you to specify both a context and a method. In `ri` syntax `C#m` specifies the instance method `m` on the class `C`. And `obj.m` selects the method (or class method) `m` on the object `obj`.
 
