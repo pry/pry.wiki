@@ -41,7 +41,7 @@ The following options are supported:
 * Use the `-b` option to include line numbers, but start numbering at 1 (useful when used with `play`)
 * Use the `-a` option to show source for all definitions and monkey-patches of the module/class
 
-Aliases: `$`
+Aliases: `$`, `show-method`
 
 Example ([recorded](http://showterm.io/6ccbb158e568f989e9a52)) :
 
