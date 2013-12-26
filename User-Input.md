@@ -44,6 +44,8 @@ Put a `;` at the end of a line to suppress the printing of output. This is usefu
 Example:
 
 ```
+pry(main)> "test" * 1000000
+=> "testtesttesttesttest...test"
 pry(main)> "test" * 1000000;
 pry(main)>
 ```
