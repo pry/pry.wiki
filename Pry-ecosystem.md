@@ -248,7 +248,7 @@ With your help, I hope this next year will be even better.
 [ruby-debug]: https://github.com/mark-moseley/ruby-debug
 [ruby-debug-pry]: https://github.com/AndrewO/ruby-debug-pry
 [pow]: http://pow.cx/
-[drb]: http://www.ruby-doc.org/stdlib-1.9.3/libdoc/drb/rdoc/index.html
+[drb]: http://www.ruby-doc.org/stdlib-2.1.0/libdoc/drb/rdoc/DRb.html
 [pry-remote-em]: https://github.com/simulacre/pry-remote-em
 [core-war]: http://en.wikipedia.org/wiki/Core_War
 [hammer time]: http://avdi.org/devblog/2010/01/18/hammertime/
