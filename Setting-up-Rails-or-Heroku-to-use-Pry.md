@@ -56,9 +56,9 @@ end
 <a name="without_gemfile"></a>
 ### Without Pry in your Gemfile.
 
-to use pry with a Rails application without adding a 'pry' dependency to your Gemfile you can copy&paste
+to use pry with a rails application without adding a 'pry' dependency to your Gemfile you can copy&paste
 this code to `$RAILS_APP/.pryrc`. the helper methods rails provides to IRB(like `reload!`) are also made
-available inside pry. this works as a replacement to `rails console` or `./script/console` but does not allow you to invoke pry at runtime inside a Rails application. when you call pry as usual(`$ pry`) inside the working directory of a rails application pry will also load rails.
+available inside pry. this works as a replacement to `rails console` or `./script/console` but does not allow you to invoke pry at runtime inside a Rails application. when pry is invoked through a shell(`$ pry`) inside the working directory of a rails application pry also boots rails (through this code snippet).
 
 ```ruby
 rails = File.join Dir.getwd, 'config', 'environment.rb'
