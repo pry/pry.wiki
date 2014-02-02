@@ -14,7 +14,7 @@
 This page will show you how to configure your Rails application to use Pry instead of IRB.
 
 <a name="pry_rails"></a>
-### With the pry-rails plugin (Rails >= 3 only)
+### With the pry-rails plugin (Rails3,4+ only)
 
 This is a gem which causes `rails console` to open `pry`
 
