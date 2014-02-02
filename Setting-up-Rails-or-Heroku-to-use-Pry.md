@@ -3,7 +3,7 @@
 
 ### Quick Menu:
 
-* <a href="#pry_rails">With the pry-rails plugin (Rails3,4+ only)</a>
+* <a href="#pry_rails">With the pry-rails plugin (Rails3, 4+ only)</a>
 * <a href="#with_gemfile">With Pry in your Gemfile</a>
 * <a href="#without_gemfile">Without Pry in your Gemfile</a>
 * <a href="#rails32up">Rails 3.2+ fix</a>
@@ -14,9 +14,12 @@
 This page will show you how to configure your Rails application to use Pry instead of IRB.
 
 <a name="pry_rails"></a>
-### With the pry-rails plugin (Rails3,4+ only)
+### With the pry-rails plugin (Rails3, 4+ only)
 
-This is a gem which causes `rails console` to open `pry`
+This is a gem which causes `rails console` to open `pry` as well as 
+integrating with the Rails framework to provide additional features to
+enhance your experience, such as commands like `show-models`, `show-routes`, 
+and more!
 
 Add this line to your gemfile:
 
