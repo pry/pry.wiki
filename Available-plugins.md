@@ -159,6 +159,8 @@ EE.intercept do |frame, ex|
 end
 ```
 
+However, this plugin has been deprecated in favor of
+<a href="https://github.com/ConradIrwin/pry-rescue">pre-rescue</a>.
 <a href="#Back_to_top">Back to top</a>
 
 <a name="pry-vterm_aliases">
