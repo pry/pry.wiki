@@ -180,6 +180,9 @@ Pry-exception_explorer has proven itself to be very useful, often obviating the
 need for a real debugger. For a quick demo of it in action, check out the
 following [mini screencast][mini screencast].
 
+However, this plugin has been deprecated in favor of
+<a href="https://github.com/ConradIrwin/pry-rescue">pre-rescue</a>.
+
 ### [Plymouth][plymouth]
 
 Plymouth is a specialized error console designed to help debug failing tests.
