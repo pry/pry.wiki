@@ -181,7 +181,7 @@ need for a real debugger. For a quick demo of it in action, check out the
 following [mini screencast][mini screencast].
 
 However, this plugin has been deprecated in favor of
-<a href="https://github.com/ConradIrwin/pry-rescue">pre-rescue</a>.
+<a href="https://github.com/ConradIrwin/pry-rescue">pry-rescue</a>.
 
 ### [Plymouth][plymouth]
 
