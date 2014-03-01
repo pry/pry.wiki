@@ -12,6 +12,7 @@
 9. <a href="https://github.com/ConradIrwin/pry-syntax-hacks"><span class="octicon octicon-code"></span></a> / <a href="#pry-syntax-hacks">pry-syntax-hacks</a>
 10. <a href="https://github.com/ConradIrwin/pry-em"><span class="octicon octicon-code"></span></a> / <a href="#pry-em">pry-em</a>
 11. <a href="https://github.com/kyrylo/pry-theme/"><span class="octicon octicon-code"></span></a> / <a href="#pry-theme">pry-theme</a>
+12. <a href="https://github.com/ariabov/pry-toys/"><span class="octicon octicon-code"></span></a> / <a href="#pry-toys">pry-toys</a>
 
 <a name="pry-debugger">
 <h2>pry-debugger</h2>
@@ -204,5 +205,32 @@ Put your Pry theme in `~/.pry/themes` directory and set it up in your config:
 # ~/.pryrc
 Pry.config.theme = "theme-name"
 ```
+
+<a href="#Back_to_top">Back to top</a>
+
+<a name="pry-toys">
+<h2>pry-toys</h2>
+Author:  <a href="https://github.com/ariabov/">Alex Riabov</a><br />
+Ruby versions: all
+
+<a href="https://github.com/ariabov/pry-toys/">Pry Toys</a> adds easy ways to create complex throwaway Ruby object in __pry__. Now you can quickly create __Array__ of Floats:
+
+```ruby
+Array.toy(3, Float) # => [1.0, 2.0, 3.0]
+```
+
+or __Hash__ with 300 keys:    
+
+```ruby    
+Hash.toy(300) # => { a: 1, b: 2, ..., kn: 300 }
+```
+
+or __String__ with 2 words:
+
+```ruby
+String.toy(2) # => "ttttttt oooo"
+```
+
+After gem is installed, these toy / throwaway Ruby objects are going to be available for creation when __pry__ is started. To learn more about other arguments you can use to customize toy objects, click <a href="https://github.com/ariabov/pry-toys/">here</a>
 
 <a href="#Back_to_top">Back to top</a>
