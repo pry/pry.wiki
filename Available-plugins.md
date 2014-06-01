@@ -269,6 +269,5 @@ Like it? You can save it and have it automatically append to your PryRC:
 ```ruby
 [10] pry(main)> save_macro testing
 ```
-```
 
 <a href="#Back_to_top">Back to top</a>
