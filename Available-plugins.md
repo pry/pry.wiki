@@ -13,6 +13,7 @@
 10. <a href="https://github.com/ConradIrwin/pry-em"><span class="octicon octicon-code"></span></a> / <a href="#pry-em">pry-em</a>
 11. <a href="https://github.com/kyrylo/pry-theme/"><span class="octicon octicon-code"></span></a> / <a href="#pry-theme">pry-theme</a>
 12. <a href="https://github.com/ariabov/pry-toys/"><span class="octicon octicon-code"></span></a> / <a href="#pry-toys">pry-toys</a>
+13. <a href="https://github.com/baweaver/pry-macro"><span class="octicon octicon-code"></span></a> / <a href="#pry-macro">pry-macro</a>
 
 <a name="pry-debugger">
 <h2>pry-debugger</h2>
@@ -232,5 +233,42 @@ String.toy(2) # => "ttttttt oooo"
 ```
 
 After gem is installed, these toy / throwaway Ruby objects are going to be available for creation when __pry__ is started. To learn more about other arguments you can use to customize toy objects, click <a href="https://github.com/ariabov/pry-toys/">here</a>
+
+<a href="#Back_to_top">Back to top</a>
+
+<a name="pry-macro">
+<h2>pry-macro</h2>
+Author:  <a href="https://github.com/baweaver/">Brandon Weaver</a><br />
+Ruby versions: all
+
+<a href="https://github.com/baweaver/pry-macro">Pry Macro</a> allows you to record a workflow, define a command, and save macros to your .pryrc. This works with both plain ruby and pry commands.
+
+```ruby
+[1] pry(main)> record
+[2] pry(main)> 1
+=> 1
+[4] pry(main)> ls
+self.methods: inspect  to_s
+locals: _  __  _dir_  _ex_  _file_  _in_  _out_  _pry_
+
+[5] pry(main)> stop
+Macro Name: testing
+```
+
+Run it like any other command:
+
+```ruby
+[6] pry(main)> testing
+=> 1
+self.methods: inspect  to_s
+locals: _  __  _dir_  _ex_  _file_  _in_  _out_  _pry_
+```
+
+Like it? You can save it and have it automatically append to your PryRC:
+
+```ruby
+[10] pry(main)> save_macro testing
+```
+```
 
 <a href="#Back_to_top">Back to top</a>
