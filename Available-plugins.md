@@ -251,8 +251,7 @@ Ruby versions: all
 self.methods: inspect  to_s
 locals: _  __  _dir_  _ex_  _file_  _in_  _out_  _pry_
 
-[5] pry(main)> stop
-Macro Name: testing
+[5] pry(main)> stop -n testing -d 'A test command!'
 ```
 
 Run it like any other command:
@@ -267,7 +266,7 @@ locals: _  __  _dir_  _ex_  _file_  _in_  _out_  _pry_
 Like it? You can save it and have it automatically append to your PryRC:
 
 ```ruby
-[10] pry(main)> save_macro testing
+[10] pry(main)> save-macro testing
 ```
 
 <a href="#Back_to_top">Back to top</a>
