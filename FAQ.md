@@ -67,7 +67,7 @@ You can now use ctrl+r to do a reverse history search.
 
 Ref: http://hints.macworld.com/article.php?story=20080313113705760
 
-Alternatively, install GNU Readline and get Ruby to use it: https://github.com/guard/guard/wiki/Add-proper-Readline-support-to-Ruby-on-Mac-OS-X
+Alternatively, install GNU Readline and get Ruby to use it: https://github.com/guard/guard/wiki/Add-Readline-support-to-Ruby-on-Mac-OS-X
 
 Finally, Pry does work with rb-readline, a pure Ruby implementation of Readline which shouldn't suffer from the platform and install dependencies of the standard Readline.
 Ref: https://github.com/luislavena/rb-readline
