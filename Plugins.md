@@ -118,13 +118,13 @@ Pry.plugins["doc"].activate!
 <a name="Plugin_listing">
 ### List installed plugins
 
-Simply invoke the Pry executable with the `--installed-plugins`
+Simply invoke the Pry executable with the `--plugins`
 switch.
 
 Example:
 
 ```
-crow:~ john$ pry --installed-plugins
+crow:~ john$ pry --plugins
 Installed Plugins:
 --
 doc               Provides YARD and extended documentation support for Pry
