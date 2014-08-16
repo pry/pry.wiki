@@ -174,7 +174,7 @@ This should fix `show-method` and `show-doc` for methods defined in the REPL, an
 
 * Go to iTerm > Preferences... > Keys
 * Add a Global Shortcut Key
-* Type the `delete` key as Shortcut
+* Type the `delete` key as Shortcut (NOTE: this requires typing fn+delete on mac keyboards).
 * Select Send Hex Codes as Action and type 0x004
 * Click on `OK` and you're good to go
 
