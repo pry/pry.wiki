@@ -180,6 +180,12 @@ Example: Change the history file to `~/.irb_history`
 Pry.config.history.file = "~/.irb_history"
 ```
 
+Example: Put the history file in the current directory, for a separate history per-project:
+
+```ruby
+Pry.config.history.file = ".pry_history"
+```
+
 <a href="#Back_to_top">Back to top</a>
 
 <a name="Config_editor">
@@ -506,5 +512,4 @@ _pry_.input = StringIO.new("ls")
 ```
 
 <a href="#Back_to_top">Back to top</a>
-
 
