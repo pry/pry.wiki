@@ -84,7 +84,7 @@ Thanks!
 * [“Pry: A new generation of debug tool”](http://blog.xdite.net/posts/2012/08/12/pry-the-new-debugger/) (in Chinese, by xdite)
 * [“So what is "binding.pry" exactly?”](http://kyrylo.hatenablog.com/entry/2013/05/29/so-what-is-binding-pry-exactly) (by Kyrylo Silin)
 * [“binding.pry”って実際のところは何なのだろう](http://qiita.com/yui-knk/items/63a511d243323bec6fb8) (by yui-knk) (Japanese translated of “So what is "binding.pry" exactly?”)
-
+* ["My Top 5 Pry Features"](http://www.bignerdranch.com/blog/my-top-5-pry-features/)(by Gregg Rothmeier)
 **![Further](http://img-fotki.yandex.ru/get/6420/98991937.f/0_88d88_e95b3d0f_orig) Further Resources**
 
 * [[FAQ]]
