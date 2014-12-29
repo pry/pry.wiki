@@ -11,7 +11,7 @@
 
 **Overview:**
 
-**The latest version is `0.10.0`. See the [CHANGELOG](https://github.com/pry/pry/blob/master/CHANGELOG.md) for more information on what's changed**
+**The latest version is `0.10.1`. See the [CHANGELOG](https://github.com/pry/pry/blob/master/CHANGELOG.md) for more information on what's changed**
 
 Welcome to the official wiki for the Pry REPL: a powerful IRB alternative and
 runtime developer console for Ruby. Note that not every  aspect of Pry is
