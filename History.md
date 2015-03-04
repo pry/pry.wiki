@@ -4,7 +4,7 @@
 ### Quick Menu:
 
 * <a href="#History_file">The history file</a>
-* <a href="#Load_history">Loading history</a>
+* <a href="#Loading_history">Loading history</a>
 * <a href="#Saving_history">Saving history</a>
 * <a href="#Hist_overview">The hist command (overview)</a>
 * <a href="#Hist_grep">The `grep` option</a>
