@@ -1,19 +1,19 @@
 <a name="Back_to_top">
 ### Quick Menu:
 
-1. <a href="https://github.com/nixme/pry-debugger"><span class="octicon octicon-code"></span></a> / <a href="#pry-debugger">pry-debugger</a>
-2. <a href="https://github.com/deivid-rodriguez/pry-byebug"><span class="octicon octicon-code"></span></a> / <a href="#pry-byebug">pry-byebug</a>
-3. <a href="https://github.com/pry/pry-coolline"><span class="octicon octicon-code"></span></a> / <a href="#pry-coolline">pry-coolline</a>
-4. <a href="https://github.com/mon-ouie/pry-remote"><span class="octicon octicon-code"></span></a> / <a href="#pry-remote">pry-remote</a>
-5. <a href="https://github.com/simulacre/pry-remote-em"><span class="octicon octicon-code"></span></a> / <a href="#pry-remote-em">pry-remote-em</a>
-6. <a href="https://github.com/pry/pry-stack_explorer"><span class="octicon octicon-code"></span></a> / <a href="#pry-stack_explorer">pry-stack_explorer</a>
-7. <a href="https://github.com/pry/pry-exception_explorer"><span class="octicon octicon-code"></span></a> / <a href="#pry-exception_explorer">pry-exception_explorer</a>
-8. <a href="https://github.com/envygeeks/pry-vterm_aliases"><span class="octicon octicon-code"></span></a> / <a href="#pry-vterm_aliases">pry-vterm_aliases</a>
-9. <a href="https://github.com/ConradIrwin/pry-syntax-hacks"><span class="octicon octicon-code"></span></a> / <a href="#pry-syntax-hacks">pry-syntax-hacks</a>
-10. <a href="https://github.com/ConradIrwin/pry-em"><span class="octicon octicon-code"></span></a> / <a href="#pry-em">pry-em</a>
-11. <a href="https://github.com/kyrylo/pry-theme/"><span class="octicon octicon-code"></span></a> / <a href="#pry-theme">pry-theme</a>
-12. <a href="https://github.com/ariabov/pry-toys/"><span class="octicon octicon-code"></span></a> / <a href="#pry-toys">pry-toys</a>
-13. <a href="https://github.com/baweaver/pry-macro"><span class="octicon octicon-code"></span></a> / <a href="#pry-macro">pry-macro</a>
+1. <a href="#pry-debugger">pry-debugger</a> / [code](https://github.com/nixme/pry-debugger)
+2. <a href="#pry-byebug">pry-byebug</a> / [code](https://github.com/deivid-rodriguez/pry-byebug)
+3. <a href="#pry-coolline">pry-coolline</a> / [code](https://github.com/pry/pry-coolline)
+4. <a href="#pry-remote">pry-remote</a> / [code](https://github.com/mon-ouie/pry-remote)
+5. <a href="#pry-remote-em">pry-remote-em</a> / [code](https://github.com/simulacre/pry-remote-em)
+6. <a href="#pry-stack_explorer">pry-stack_explorer</a> / [code](https://github.com/pry/pry-stack_explorer)
+7. <a href="#pry-exception_explorer">pry-exception_explorer</a> / [code](https://github.com/pry/pry-exception_explorer)
+8. <a href="#pry-vterm_aliases">pry-vterm_aliases</a> / [code](https://github.com/envygeeks/pry-vterm_aliases)
+9. <a href="#pry-syntax-hacks">pry-syntax-hacks</a> / [code](https://github.com/ConradIrwin/pry-syntax-hacks)
+10. <a href="#pry-em">pry-em</a> / [code](https://github.com/ConradIrwin/pry-em)
+11. <a href="#pry-theme">pry-theme</a> / [code](https://github.com/kyrylo/pry-theme)
+12. <a href="#pry-toys">pry-toys</a> / [code](https://github.com/ariabov/pry-toys)
+13. <a href="#pry-macro">pry-macro</a> / [code](https://github.com/baweaver/pry-macro)
 
 <a name="pry-debugger">
 <h2>pry-debugger</h2>
