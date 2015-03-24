@@ -1,54 +1,45 @@
 <a name="Back_to_top">
 ### Quick Menu:
 
-1. <a href="#pry-debugger">pry-debugger</a> / [code](https://github.com/nixme/pry-debugger)
-2. <a href="#pry-byebug">pry-byebug</a> / [code](https://github.com/deivid-rodriguez/pry-byebug)
-3. <a href="#pry-coolline">pry-coolline</a> / [code](https://github.com/pry/pry-coolline)
-4. <a href="#pry-remote">pry-remote</a> / [code](https://github.com/mon-ouie/pry-remote)
-5. <a href="#pry-remote-em">pry-remote-em</a> / [code](https://github.com/simulacre/pry-remote-em)
-6. <a href="#pry-stack_explorer">pry-stack_explorer</a> / [code](https://github.com/pry/pry-stack_explorer)
-7. <a href="#pry-exception_explorer">pry-exception_explorer</a> / [code](https://github.com/pry/pry-exception_explorer)
-8. <a href="#pry-vterm_aliases">pry-vterm_aliases</a> / [code](https://github.com/envygeeks/pry-vterm_aliases)
-9. <a href="#pry-syntax-hacks">pry-syntax-hacks</a> / [code](https://github.com/ConradIrwin/pry-syntax-hacks)
-10. <a href="#pry-em">pry-em</a> / [code](https://github.com/ConradIrwin/pry-em)
-11. <a href="#pry-theme">pry-theme</a> / [code](https://github.com/kyrylo/pry-theme)
-12. <a href="#pry-toys">pry-toys</a> / [code](https://github.com/ariabov/pry-toys)
-13. <a href="#pry-macro">pry-macro</a> / [code](https://github.com/baweaver/pry-macro)
-
-<a name="pry-debugger">
-<h2>pry-debugger</h2>
-Author: <a href="https://github.com/nixme/">Nixme</a>
-Ruby versions: 1.9 MRI
-
-<a href="https://github.com/nixme/pry-debugger">Pry-debugger</a> is a great third-party plugin that provides the long-awaited `next` ,`step` and `continue`
-commands to Pry. Once this gem is installed, you invoke Pry as normal, however entering `next` will advance execution along one line:
-
-```ruby
-[1] (pry) main: 0> next
-
-From: ./y.rb @ line 5 in Object#hello:
-
-    1: require 'pry-debugger'
-    2:
-    3: def hello
-    4:   binding.pry
- => 5:   x = 20
-    6: end
-    7:
-    8: hello
-```
-
-<strong>The project is still under development and has some work to go (namely thread-safety)</strong> but this gem, together with pry-stack_explorer
-provides a very capable alternative to ruby-debug, and should satisfy many user's needs for basic debugging primitives.
-
-<a href="#Back_to_top">Back to top</a>
+1. <a href="#pry-byebug">pry-byebug</a> / [code](https://github.com/deivid-rodriguez/pry-byebug)
+2. <a href="#pry-coolline">pry-coolline</a> / [code](https://github.com/pry/pry-coolline)
+3. <a href="#pry-remote">pry-remote</a> / [code](https://github.com/mon-ouie/pry-remote)
+4. <a href="#pry-remote-em">pry-remote-em</a> / [code](https://github.com/simulacre/pry-remote-em)
+5. <a href="#pry-stack_explorer">pry-stack_explorer</a> / [code](https://github.com/pry/pry-stack_explorer)
+6. <a href="#pry-exception_explorer">pry-exception_explorer</a> / [code](https://github.com/pry/pry-exception_explorer)
+7. <a href="#pry-vterm_aliases">pry-vterm_aliases</a> / [code](https://github.com/envygeeks/pry-vterm_aliases)
+8. <a href="#pry-syntax-hacks">pry-syntax-hacks</a> / [code](https://github.com/ConradIrwin/pry-syntax-hacks)
+9. <a href="#pry-em">pry-em</a> / [code](https://github.com/ConradIrwin/pry-em)
+10. <a href="#pry-theme">pry-theme</a> / [code](https://github.com/kyrylo/pry-theme)
+11. <a href="#pry-toys">pry-toys</a> / [code](https://github.com/ariabov/pry-toys)
+12. <a href="#pry-macro">pry-macro</a> / [code](https://github.com/baweaver/pry-macro)
+13. <a href="#pry-debugger">pry-debugger</a> / [code](https://github.com/nixme/pry-debugger)
 
 <a name="pry-byebug">
 <h2>pry-byebug</h2>
 Author: <a href="https://github.com/deivid-rodriguez/">deivid-rodriguez</a>
 Ruby versions: 2.0+ MRI 
 
-<a href="https://github.com/deivid-rodriguez/pry-byebug">Pry-byebug</a> is a fork of pry-debugger. It works just like 'pry-debugger' but overcomes its problems with Ruby 2.0.
+Adds `next` ,`step`, `finish` and `continue` commands to Pry for stepping
+through your program's code and `up`, `down` and `frame` commands for callstack
+navigation.
+
+```ruby
+[1] (pry) main: 0> step
+
+From: ./y.rb @ line 4 in Object#hello:
+
+    1: require 'pry-byebug'
+    2:
+    3: def hello
+ => 4:   puts 'Hello'
+    5: end
+    6:
+    7: binding.pry
+    8: hello
+```
+For Ruby 1.9 alternatives, checkout [pry-debugger](#pry-debugger) and
+[pry-stack_explorer](#pry-stack_explorer)
 
 <a href="#Back_to_top">Back to top</a>
 
@@ -268,5 +259,15 @@ Like it? You can save it and have it automatically append to your PryRC:
 ```ruby
 [10] pry(main)> save-macro testing
 ```
+
+<a href="#Back_to_top">Back to top</a>
+
+<a name="pry-debugger">
+<h2>pry-debugger</h2>
+Author: <a href="https://github.com/nixme/">Nixme</a>
+Ruby versions: 1.9 MRI
+
+This is the old debugging plugin for Ruby 1.9. Still useful to aid upgrading or
+for legacy code.
 
 <a href="#Back_to_top">Back to top</a>
