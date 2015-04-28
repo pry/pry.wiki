@@ -76,7 +76,7 @@ Thanks!
 * [“Give it a Pry”](http://www.jonathan-jackson.net/give-it-a-pry) (by Jonathan Jackson)
 * [“Pry 102: Advanced Features”](http://jonathan-jackson.net/2012/05/03/pry-session-102) (by Jonathan Jackson)
 * [“Tossing out IRB for Pry”](http://www.philaquilina.com/2012/05/17/tossing-out-irb-for-pry/) (by Phil Aquilina)
-* [“Pry Everywhere”](http://lucapette.com/pry/pry-everywhere/) (by Luca Pette)
+* [“Pry Everywhere”](http://lucapette.me/pry-everywhere/) (by Luca Pette)
 * [“Pry Ruby Open”](http://cubiclemuses.com/cm/articles/2011/12/19/pry-ruby-open/) (by William Taysom)
 * [“Interactive debugging with Pry”](http://www.alanmacdougall.com/blog/2012/06/08/interactive-debugging-with-pry/) (by Alan Macdougall)
 * [“Pry - A Rubyists best friend”](http://demiazz.github.com/blog/2012/06/10/pry-luchshii-drugh-rubista/) (in Russian, by Alexey Plutalov)
