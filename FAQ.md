@@ -395,6 +395,6 @@ Just set the `PAGER` environment variable. For example:
 <a name="bindingpry"></a>
 ### `binding.pry` is a function of the `pry-rails` gem, yeah?
 
-Nope. It's a part of Pry. If you want to learn more about it, read the article called [So what is “binding.pry” exactly](http://kyrylo.hatenablog.com/entry/2013/05/29/so-what-is-binding-pry-exactly).
+Nope. It's a part of Pry. If you want to learn more about it, read the article called [So what is “binding.pry” exactly](http://kyrylo.org/posts/so-what-is-binding-pry-exactly).
 
 <a href="#user-content-quick-menu">Back to top</a>
