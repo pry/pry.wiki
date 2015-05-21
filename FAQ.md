@@ -1,4 +1,3 @@
-<a name="Back_to_top">
 ### Quick Menu:
 
 * <a href="#awesome_print">How can I use awesome_print with Pry?</a>
@@ -29,7 +28,7 @@ Append this code to `.pryrc`.
 
 ```ruby
 begin
-  require 'awesome_print' 
+  require 'awesome_print'
   Pry.config.print = proc { |output, value| output.puts value.ai }
 rescue LoadError => err
   puts "no awesome_print :("
@@ -40,7 +39,7 @@ If you would like to use Pry's pager with awesome_print a slight modification to
 
 ```ruby
 begin
-  require 'awesome_print' 
+  require 'awesome_print'
   Pry.config.print = proc { |output, value| Pry::Helpers::BaseHelpers.stagger_output("=> #{value.ai}", output) }
 rescue LoadError => err
   puts "no awesome_print :("
@@ -138,11 +137,11 @@ end
 <a name="pow"></a>
 ### How can I use Pry with pow?
 
-Pry now supports remote sessions with the [pry-remote](https://github.com/mon-ouie/pry-remote) gem. 
+Pry now supports remote sessions with the [pry-remote](https://github.com/mon-ouie/pry-remote) gem.
 
 After installing `pry-remote` and requiring it in your code simply use `binding.remote_pry` (instead of the usual `binding.pry`) and connect to the session from another terminal using `pry-remote`. See the [pry-remote](https://github.com/mon-ouie/pry-remote) project page for more information.
 
-<a href="#Back_to_top">Back to top</a>
+<a href="#user-content-quick-menu">Back to top</a>
 
 <a name="source_location"></a>
 ### How can I use show-method with ruby 1.8.7?
@@ -157,7 +156,7 @@ require 'ruby18_source_location'
 
 This should fix `show-method` and `show-doc` for methods defined in the REPL, and a few other circumstances. It won't show you the method source for methods defined in C, for that you need to do `gem install pry-doc`.
 
-<a href="#Back_to_top">Back to top</a>
+<a href="#user-content-quick-menu">Back to top</a>
 
 <a name="delete_key"></a>
 ### Why is `~` printed when I type the `delete` key?
@@ -185,10 +184,10 @@ Take a look at [this article](http://www.21croissants.com/howto/fix-forward-dele
 
 #### Build ruby with readline
 
-(can somebody confirm this for iTerm too?)   
+(can somebody confirm this for iTerm too?)
 The solution proposed for the regular OS X Terminal might have the side effect that your `delete` key will issue `CTRL + d` (same as when you type `exit`) when there is nothing on the current line.
 
-Ruby on OS X will use libedit instead of libreadline by default. Building Ruby with readline usually solves the problem. The obvious downside of this solution is that you might have to reinstall your gems. For rbenv/ruby-build you can use something like this: 
+Ruby on OS X will use libedit instead of libreadline by default. Building Ruby with readline usually solves the problem. The obvious downside of this solution is that you might have to reinstall your gems. For rbenv/ruby-build you can use something like this:
 ```
 brew install readline && CONFIGURE_OPTS="--with-readline-dir=$(brew --prefix readline)" rbenv install <your version, e.g: 1.9.3-p194>
 ```
@@ -200,8 +199,8 @@ If you run pry within Emacs' `M-x shell` and see output similar to this
 
 ```shell
 $ pry
-input> 
-[1A[0Ginput> [1B[0Ginput> 
+input>
+[1A[0Ginput> [1B[0Ginput>
 ```
 
 There are ansi codes embedded in the `auto_indent` that emacs' shell does not render properly. To clean this up add the following to your `.pryrc`
@@ -210,14 +209,14 @@ There are ansi codes embedded in the `auto_indent` that emacs' shell does not re
 Pry.config.auto_indent = false
 ```
 
-<a href="#Back_to_top">Back to top</a>
+<a href="#user-content-quick-menu">Back to top</a>
 
 <a name="etoomuch"></a>
 ### What if the output of a line is going to dump a huge object?
 
 Make a `;` the last char on the line, and that line will output nothing.
 
-<a href="#Back_to_top">Back to top</a>
+<a href="#user-content-quick-menu">Back to top</a>
 
 <a name="commands_mix"></a>
 ### How can I ignore commands on incompleted lines?
@@ -237,7 +236,7 @@ In this example, the *Pry* command `exit` is being called, not the Ruby one. Suc
 0. Use a Pry.config.command_prefix
 0. Turn on command collision warnings (`Pry.config.collision_warnings = true`)
 
-<a href="#Back_to_top">Back to top</a>
+<a href="#user-content-quick-menu">Back to top</a>
 
 <a name="clipit"></a>
 ### Does Pry have an easy way to copy to clipboard instead of to Gist?
@@ -259,14 +258,14 @@ Another example: copying a class.
 pry(main)> class Foo
 pry(main)*   def bar
 pry(main)*     :bar
-pry(main)*   end  
-pry(main)* end  
+pry(main)*   end
+pry(main)* end
 => nil
 pry(main)> gist -c Foo --clip
 Copied content to clipboard!
 ```
 
-<a href="#Back_to_top">Back to top</a>
+<a href="#user-content-quick-menu">Back to top</a>
 
 <a name="ruby191"></a>
 ### Why doesn't Pry work with Ruby 1.9.1?
@@ -275,7 +274,7 @@ Ruby 1.9.1 is not supported. The way that `class_eval` and `instance_eval` works
 
 Link for curious people: [Ruby 1.9.1: uninitialized constant Pry::CommandSet::Ls (NameError)](https://github.com/pry/pry/issues/209)
 
-<a href="#Back_to_top">Back to top</a>
+<a href="#user-content-quick-menu">Back to top</a>
 
 <a name="disable_pry"></a>
 ### How do I stop executing a `binding.pry` call in a loop?
@@ -288,7 +287,7 @@ def magic_loop
     puts "Iteration #{ i + 1 }"
     binding.pry
   end
-  
+
   puts "Sorry, no more magic left for today!"
 end
 ```
@@ -306,7 +305,7 @@ From: (pry) @ line 4 Object#magic_loop:
     3:     puts "Iteration #{ i + 1 }"
  => 4:     binding.pry
     5:   end
-    6: 
+    6:
     7:   puts "Sorry, no more magic left for today!"
     8: end
 
@@ -320,7 +319,7 @@ From: (pry) @ line 4 Object#magic_loop:
     3:     puts "Iteration #{ i + 1 }"
  => 4:     binding.pry
     5:   end
-    6: 
+    6:
     7:   puts "Sorry, no more magic left for today!"
     8: end
 
@@ -334,7 +333,7 @@ From: (pry) @ line 4 Object#magic_loop:
     3:     puts "Iteration #{ i + 1 }"
  => 4:     binding.pry
     5:   end
-    6: 
+    6:
     7:   puts "Sorry, no more magic left for today!"
     8: end
 ```
@@ -342,12 +341,12 @@ From: (pry) @ line 4 Object#magic_loop:
 Meh, I cannot exit the loop quickly. I have to type `exit` (or press `^D`) 5 times! Keep calm, because there is a simple solution. Use `disable-pry` command.
 
 ```
-[1] pry(main)> disable-pry 
+[1] pry(main)> disable-pry
 Iteration 4
 Iteration 5
 Sorry, no more magic left for today!
 => nil
-[3] pry(main)> 
+[3] pry(main)>
 ```
 
 Great! Check the description of the command with `help disable-pry`. Now, let's try to run the method one more time.
@@ -361,7 +360,7 @@ Iteration 4
 Iteration 5
 Sorry, no more magic left for today!
 => nil
-[4] pry(main)> 
+[4] pry(main)>
 ```
 
 Wait, what? How do I re-enable Pry? Although there is no `enable-pry` command in Pry, there is an easy way to add it: you can roll up your own command. Add this to your `~/.pryrc`.
@@ -379,7 +378,7 @@ Web developers may find it useful to simply call `ENV['DISABLE_PRY'] = nil` befo
 
 There is a faster but blunt way to exit a loop containing pry calls; exit the process by running `Process.exit`. Note that your ruby instance will be terminated and you will lose any unsaved data.
 
-<a href="#Back_to_top">Back to top</a>
+<a href="#user-content-quick-menu">Back to top</a>
 
 <a name="pager"></a>
 ### How do I use other pager than `less`?
@@ -391,11 +390,11 @@ Just set the `PAGER` environment variable. For example:
 [1] pry(main)>
 ```
 
-<a href="#Back_to_top">Back to top</a>
+<a href="#user-content-quick-menu">Back to top</a>
 
 <a name="bindingpry"></a>
 ### `binding.pry` is a function of the `pry-rails` gem, yeah?
 
 Nope. It's a part of Pry. If you want to learn more about it, read the article called [So what is “binding.pry” exactly](http://kyrylo.hatenablog.com/entry/2013/05/29/so-what-is-binding-pry-exactly).
 
-<a href="#Back_to_top">Back to top</a>
+<a href="#user-content-quick-menu">Back to top</a>
