@@ -26,8 +26,9 @@ A valid Pry plugin is a gem that has the `pry-` prefix (such as the
 [`pry-doc`](https://rubygems.org/gems/pry-doc) gem). There must also
 be a `.rb` file of the same name in the `lib/` folder of the gem. The
 functionality provided by a plugin is typically implemented by way of the
-[customization](https://github.com/pry/pry/wiki/Customization-and-configuration)
-and [command system](https://github.com/pry/pry/wiki/Command-system) APIs.
+[customization](https://github.com/pry/pry/wiki/Customization-and-configuration),
+[hooks](https://github.com/pry/pry/wiki/Hooks), and
+[command system](https://github.com/pry/pry/wiki/Command-system) APIs.
 
 In the following example, assume we have created a gem called
 `pry-sample` that has the file `pry-sample.rb` in the
