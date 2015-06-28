@@ -3,46 +3,48 @@
 <a name="Back_to_top"></a>
 ### Quick Menu:
 
-* <a href="#Hooks_built_in_hooks">Built-in Hooks</a>
-  * <a href="#Hooks_life_cycle_hooks">Life-cycle Hooks</a>
-    * <a href="#Hooks_when_started_hook">:when_started Hook</a>
-  * <a href="#Hooks_repl_hooks">REPL Hooks</a>
-    * <a href="#Hooks_before_session_hook">:before_session Hook</a>
-    * <a href="#Hooks_after_read_hook">:after_read Hook</a>
-    * <a href="#Hooks_before_eval_hook">:before_eval Hook</a>
-    * <a href="#Hooks_after_eval_hook">:after_eval Hook</a>
-    * <a href="#Hooks_after_session_hook">:after_session Hook</a>
-  * <a href="#Hooks_index_of_built_in_hooks">Index of Built-in Hooks</a>
+* <a href="#Hooks_built_in_events">Built-in Events</a>
+  * <a href="#Hooks_life_cycle_events">Life-cycle Events</a>
+    * <a href="#Hooks_when_started_event">:when_started Event</a>
+  * <a href="#Hooks_repl_events">REPL Events</a>
+    * <a href="#Hooks_before_session_event">:before_session Event</a>
+    * <a href="#Hooks_after_read_event">:after_read Event</a>
+    * <a href="#Hooks_before_eval_event">:before_eval Event</a>
+    * <a href="#Hooks_after_eval_event">:after_eval Event</a>
+    * <a href="#Hooks_after_session_event">:after_session Event</a>
+  * <a href="#Hooks_index_of_built_in_events">Index of Built-in Events</a>
+* <a href="#Hooks_registering_hooks">Registering Hooks</a>
 
 [Back to Main Menu](https://github.com/pry/pry/wiki)
 
 ### Overview
 
-As another means of integrating with Pry, Pry offers a number of built-in event
-hooks that can be used to register behavior after each Pry instance is
-initialized or at various points in the Pry read-eval-print loop (REPL).
+As another means of integrating with Pry, Pry offers a number of built-in events
+that can be used to hook into Pry and register behavior after each Pry instance
+is initialized or at various points in the Pry read-eval-print loop (REPL).
 
-<a name="Hooks_built_in_hooks"></a>
-### Built-in Hooks
+<a name="Hooks_built_in_events"></a>
+### Built-in Events
 
-The built-in hooks that make up Pry's hooks API fall into two categories,
-[life-cycle hooks](#Hooks_life_cycle_hooks) and [REPL hooks](#Hooks_repl_hooks).
+The built-in events that make up Pry's hooks API fall into two categories,
+[life-cycle events](#Hooks_life_cycle_events) and [REPL
+events](#Hooks_repl_events).
 
-<a name="Hooks_life_cycle_hooks"></a>
-#### Life-cycle hooks
+<a name="Hooks_life_cycle_events"></a>
+#### Life-cycle Events
 
-There is presently only one life-cycle hook:
-[`:when_started`](#Hooks_when_started_hook).
+There is presently only one life-cycle event:
+[`:when_started`](#Hooks_when_started_event).
 
-<a name="Hooks_when_started_hook"></a>
-##### The `:when_started` Hook
+<a name="Hooks_when_started_event"></a>
+##### The `:when_started` Event
 
-The `:when_started` hook allows arbitrary code to be executed whenever a new Pry
-instance is initialized. In a sense, the `:when_started` hook can be thought of
+The `:when_started` event allows arbitrary code to be executed whenever a new Pry
+instance is initialized. In a sense, the `:when_started` event can be thought of
 as a post-initialization hook allowing plugins to extend the `Pry#initialize`
 method with additional logic and behavior.
 
-The arguments given to `:when_started` callbacks are: the target of the new Pry
+The arguments given to `:when_started` hooks are: the target of the new Pry
 instance (E.g. the `binding` in `binding.pry`); the Hash of options given to the
 Pry instance at initialization; and finally, the new Pry instance.
 
@@ -53,69 +55,105 @@ after initialization.
 
 <a href="#Back_to_top">Back to top</a>
 
-<a name="Hooks_repl_hooks"></a>
-#### REPL hooks
+<a name="Hooks_repl_events"></a>
+#### REPL Events
 
-As one might expect of a REPL, the majority of Pry's hooks hook into Pry's
-read-eval-print loop. Pry has five REPL hooks. In order of when they tend to
-occur they are: [`:before_session`](#Hooks_before_session_hook),
-[`:after_read`](#Hooks_after_read_hook),
-[`:before_eval`](#Hooks_before_eval_hook),
-[`:after_eval`](#Hooks_after_eval_hook), and
-[`:after_session`](#Hooks_after_session_hook).
+As one might expect of a REPL, the majority of Pry's events hook into Pry's
+read-eval-print loop. Pry has five REPL events. In order of when they tend to
+occur they are: [`:before_session`](#Hooks_before_session_event),
+[`:after_read`](#Hooks_after_read_event),
+[`:before_eval`](#Hooks_before_eval_event),
+[`:after_eval`](#Hooks_after_eval_event), and
+[`:after_session`](#Hooks_after_session_event).
 
-<a name="Hooks_before_session_hook"></a>
-##### The `:before_session` Hook
+<a name="Hooks_before_session_event"></a>
+##### The `:before_session` Event
 
-The `:before_session` hook fires after each REPL session starts.
+The `:before_session` event fires after each REPL session starts.
 
-The arguments given to `:before_session` handlers are: The output object, the
+The arguments given to `:before_session` hooks are: The output object, the
 current binding, and the Pry instance.
 
-<a name="Hooks_after_read_hook"></a>
-##### The `:after_read` Hook
+<a name="Hooks_after_read_event"></a>
+##### The `:after_read` Event
 
-The `:after_read` hook fires after each line of input is read.
+The `:after_read` event fires after each line of input is read.
 
-The arguments given to `:after_read` handlers are: The input string and the Pry
+The arguments given to `:after_read` hooks are: The input string and the Pry
 instance.
 
-<a name="Hooks_before_eval_hook"></a>
-##### The `:before_eval` Hook
+<a name="Hooks_before_eval_event"></a>
+##### The `:before_eval` Event
 
-The `:before_eval` hook fires before each input statement is evaluated.
+The `:before_eval` event fires before each input statement is evaluated.
 
-The arguments given to `:before_eval` handlers are: The code to be evaluated and
+The arguments given to `:before_eval` hooks are: The code to be evaluated and
 the Pry instance.
 
-<a name="Hooks_after_eval_hook"></a>
-##### The `:after_eval` Hook
+<a name="Hooks_after_eval_event"></a>
+##### The `:after_eval` Event
 
-The `:after_eval` hook fires after each input statement is evaluated.
+The `:after_eval` event fires after each input statement is evaluated.
 
-The arguments given to `:after_eval` handlers are: The result of the evaluation
+The arguments given to `:after_eval` hooks are: The result of the evaluation
 and the Pry instance.
 
-<a name="Hooks_after_session_hook"></a>
-##### The `:after_session` Hook
+<a name="Hooks_after_session_event"></a>
+##### The `:after_session` Event
 
-The `:after_session` hook fires after each REPL session.
+The `:after_session` event fires after each REPL session.
 
-The arguments given to `:after_session` handlers are: The output object, the
+The arguments given to `:after_session` hooks are: The output object, the
 current binding, and the Pry instance.
 
 <a href="#Back_to_top">Back to top</a>
 
-<a name="Hooks_index_of_built_in_hooks"></a>
-#### Index of Built-in Hooks
+<a name="Hooks_index_of_built_in_events"></a>
+#### Index of Built-in Events
 
-Hook                                            | Family     | When invoked                             | Arguments
+Event                                           | Family     | When invoked                             | Arguments
 ----------------------------------------------- | ---------- | ---------------------------------------- | -----------
-[`:when_started`](#Hooks_when_started_hook)     | life-cycle | After `Pry#initialize`                   | The target object, the options Hash, and the new Pry instance
-[`:before_session`](#Hooks_before_session_hook) | REPL       | Before each REPL session starts          | The output object, the current binding, and the Pry instance
-[`:after_read`](#Hooks_after_read_hook)         | REPL       | After each line of input is read         | The input String and the Pry instance
-[`:before_eval`](#Hooks_before_eval_hook)       | REPL       | Before each input statement is evaluated | The code to be evaluated and the Pry instance
-[`:after_eval`](#Hooks_after_eval_hook)         | REPL       | After each input statement is evaluated  | The result of the evaluation and the Pry instance
-[`:after_session`](#Hooks_after_session_hook)   | REPL       | After each REPL session                  | The output object, the current binding, and the Pry instance
+[`:when_started`](#Hooks_when_started_event)     | life-cycle | After `Pry#initialize`                   | The target object, the options Hash, and the new Pry instance
+[`:before_session`](#Hooks_before_session_event) | REPL       | Before each REPL session starts          | The output object, the current binding, and the Pry instance
+[`:after_read`](#Hooks_after_read_event)         | REPL       | After each line of input is read         | The input String and the Pry instance
+[`:before_eval`](#Hooks_before_eval_event)       | REPL       | Before each input statement is evaluated | The code to be evaluated and the Pry instance
+[`:after_eval`](#Hooks_after_eval_event)         | REPL       | After each input statement is evaluated  | The result of the evaluation and the Pry instance
+[`:after_session`](#Hooks_after_session_event)   | REPL       | After each REPL session                  | The output object, the current binding, and the Pry instance
+
+<a href="#Back_to_top">Back to top</a>
+
+<a name="Hooks_registering_hooks"></a>
+### Registering Hooks
+
+New hooks can be registered for any of Pry's events using the
+`add_hook` method of the `Pry.config.hooks` object (an instance of
+`Pry::Hooks`). The `add_hook` method takes two arguments and a block. The first
+argument is the name of the event to add a hook for and the second argument
+is a name for the hook so that it may be referenced later. For example, a
+`:before_session` hook could be registered like so:
+
+```ruby
+Pry.config.hooks.add_hook(:before_session, "my_hook") do |output, binding, pry|
+  output.puts("Hello, World!")
+end
+```
+
+Here are a few examples of when the above `:before_session` hook would fire
+when run in a vanilla Pry session:
+
+```
+$ pry
+Hello, World!
+[1] pry(main)> Pry.start
+Hello, World!
+[1] pry(main)> exit
+[2] pry(main)> binding.pry
+
+# ... Skip output of `whereami` command ...
+
+Hello, World!
+[1] pry(#<Pry>)> exit
+[3] pry(main)>
+```
 
 <a href="#Back_to_top">Back to top</a>
