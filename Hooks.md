@@ -14,6 +14,8 @@
     * <a href="#Hooks_after_session_event">:after_session Event</a>
   * <a href="#Hooks_index_of_built_in_events">Index of Built-in Events</a>
 * <a href="#Hooks_registering_hooks">Registering Hooks</a>
+* <a href="#Hooks_adding_custom_events">Adding Custom Events</a>
+
 
 [Back to Main Menu](https://github.com/pry/pry/wiki)
 
@@ -22,6 +24,9 @@
 As another means of integrating with Pry, Pry offers a number of built-in events
 that can be used to hook into Pry and register behavior after each Pry instance
 is initialized or at various points in the Pry read-eval-print loop (REPL).
+
+Going beyond Pry's built-in event hooks, the hooks API also allows plugins to
+register and execute their own events that other plugins can integrate with.
 
 <a name="Hooks_built_in_events"></a>
 ### Built-in Events
@@ -126,14 +131,14 @@ Event                                           | Family     | When invoked     
 ### Registering Hooks
 
 New hooks can be registered for any of Pry's events using the
-`add_hook` method of the `Pry.config.hooks` object (an instance of
+`add_hook` method of the `Pry.hooks` object (an instance of
 `Pry::Hooks`). The `add_hook` method takes two arguments and a block. The first
 argument is the name of the event to add a hook for and the second argument
 is a name for the hook so that it may be referenced later. For example, a
 `:before_session` hook could be registered like so:
 
 ```ruby
-Pry.config.hooks.add_hook(:before_session, "my_hook") do |output, binding, pry|
+Pry.hooks.add_hook(:before_session, "my_hook") do |output, binding, pry|
   output.puts("Hello, World!")
 end
 ```
@@ -154,6 +159,42 @@ Hello, World!
 Hello, World!
 [1] pry(#<Pry>)> exit
 [3] pry(main)>
+```
+
+<a href="#Back_to_top">Back to top</a>
+
+<a name="Hooks_adding_custom_events"></a>
+### Adding Custom Events
+
+Adding custom events that other Pry plugins can add hooks for is surprisingly
+simple. Though one might expect to have to register a new event, as it works
+out, Pry always assumes an event exists when adding hooks because it can't
+always be expected that an event will be defined before hooks are added for that
+event. This assumed existence means that there's no need to register a new event
+or anything like that, all that you must do is execute the event with whatever
+arguments you deem appropriate.
+
+Custom events can be executed using the `Pry.hooks.exec_hook` method. For
+example, consider the following snippet which adds a `:before_sleep` event that
+is fired when `SIGTSTP` is received and adds a hook to puts "Good
+night!" whenever that event is fired:
+
+```ruby
+# Add a Pry event before the TSTP signal backgrounds the process
+handler, old_handler = nil
+handler = proc do |sig_value|
+  Pry.hooks.exec_hook(:before_sleep)
+  # There's probably a better way to invoke the default signal handler.
+  trap("TSTP", old_handler)
+  Process.kill("TSTP", 0)
+  old_handler = trap("TSTP", &handler)
+end
+old_handler = trap("TSTP", &handler)
+
+# Now register a hook
+Pry.hooks.add_hook(:before_sleep, :say_good_night_before_sleep) do
+  puts "\nGood night!"
+end
 ```
 
 <a href="#Back_to_top">Back to top</a>
