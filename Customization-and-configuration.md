@@ -24,6 +24,7 @@
 * <a href="#Config_exception_window_size">The exception window size</a>
 * <a href="#Config_commands">The command set object</a>
 * <a href="#Config_runtime">Runtime customization</a>
+* <a href="#Config_index_of_config_options">Index of Config Options</a>
 
 [Back to Main Menu](https://github.com/pry/pry/wiki)
 
@@ -513,3 +514,49 @@ _pry_.input = StringIO.new("ls")
 
 <a href="#Back_to_top">Back to top</a>
 
+<a name="Config_index_of_config_options">
+### Index of Config Options
+
+Feature                  | `Pry.config` Accessor     | Description
+-----------------------  | ------------------------- | -----------
+Auto Indent              | `auto_indent`             | Boolean determining whether automatic indenting of input will occur. Defaults to `true`.
+Collision Warning        | `collision_warning`       | Boolean determining whether a warning is shown if a command collides with a local/method in the current scope. Defaults to `false`.
+Color                    | `color`                   | Boolean determining whether color will be used. Defaults to `true`.
+Command Completions      | `command_completions`     | Object used to generate possible command completions. Defaults to `proc { commands.keys }`.
+Command Prefix           | `command_prefix`          | When present, commands will not be acknowledged unless they are prefixed with the given string. Defaults to `""`.
+CommandSet Object        | `commands`                | The `Pry::CommandSet` responsible for providing commands to the session. Defaults to `Pry::Commands`.
+Completer Object         | `completer`               | The object class that is used to generate possible completions. Defaults to `Pry::InputCompleter`.
+Control-d handler        | `control_d_handler`       | Proc used to handle when `CTRL-d` is pressed. Defaults to `Pry::DEFAULT_CONTROL_D_HANDLER`.
+Disable Auto Reload      | `disable_auto_reload`     | Boolean for turning off auto reloading performed by `edit-method` and related commands. Defaults to `false`.
+Editor                   | `editor`                  | String or Proc determining what editor should be used. Defaults to `ENV["EDITOR"]`.
+Exception Handler        | `exception_handler`       | Proc responsible for handling exceptions raised by user input to the REPL. Defaults to `Pry::DEFAULT_EXCEPTION_HANDLER`.
+Exception White-list     | `exception_whitelist`     | A list of exceptions that Pry should not catch. Defaults to `[SystemExit, SignalException]`.
+Exception Window Size    | `default_window_size`     | How many lines of context should be shown around the line that raised an exception. Defaults to `5`.
+Exec String              | `exec_string`             | A line of code to execute in context before the session. Defaults to `""`.
+Extra Sticky Locals      | `extra_sticky_locals`     | Hash of objects that persist between all bindings in a session. Defaults to `{}`.
+File Completions         | `file_completions`        | Object used to generate possible file name completions. Defaults to `proc { Dir["."] }`.
+Gist Command Config      | `gist`                    | Config for the `gist` command. Defaults to `{ :inspecter => proc(&:pretty_inspect) }`.
+History                  | `history`                 | Configuration object of [history-related configurations][Pry Wiki - Customization and configuration - History].
+Hooks Object             | `hooks`                   | Object tracking the callbacks registered for each hook event. Defaults to `Pry::DEFAULT_HOOKS`.
+Indent Correction        | `correct_indent`          | Boolean determining whether correcting of indenting will occur. Defaults to `true`.
+Input Object             | `input`                   | The object from which Pry retrieves lines of input. Defaults to `Readline`.
+Input Stack              | `input_stack`             | The object from which Pry retrieves lines of input. Defaults to `Readline`.
+Local RC loading         | `should_load_local_rc`    | Boolean determining whether to load any `.pryrc` file that may exist in the current directory (`./.pryrc`). Defaults to `true`.
+Ls Command Config        | `ls`                      | Config for the `ls` command. Defaults to `Pry::Command::Ls::DEFAULT_OPTIONS`.
+Memory Size              | `memory_size`             | Determines the size of the `_in_` and `_out_` cache. Defaults to `100`.
+Output Object            | `output`                  | The object to which Pry writes its output. Defaults to `$stdout`.
+Pager                    | `pager`                   | Boolean determining whether a pager will be used for long output. Defaults to `true`.
+Plugin Loading           | `should_load_plugins`     | Boolean determining whether plugins should be loaded. Defaults to `true`.
+Print Object             | `print`                   | The object responsible for displaying expression evaluation output. Defaults to `Pry::DEFAULT_PRINT`.
+Prompt                   | `prompt`                  | A Proc or an Array of two Procs that will be used to determine the prompt. [Read more][Pry Wiki - Customization and configuration - The Prompt].
+Prompt Name              | `prompt_name`             | String that prefixes the prompt. Defaults to `pry`.
+Prompt Safe Objects      | `prompt_safe_objects`     | Collection of objects that are safe to display with `#inspect`. Defaults to `[String, Numeric, Symbol, nil, true, false]`.
+Pry Doc Presence         | `has_pry_doc`             | Boolean indicating whether `pry-doc` plugin has been loaded. Defaults to `nil`.
+RC-file Loading          | `should_load_rc`          | Boolean determining whether `.pryrc` files should be load. Defaults to `true`.
+Required Libraries       | `requires`                | Collection of libraries that should be required by Pry. Defaults to `[]`.
+Required Library Loading | `should_load_requires`    | Boolean determining whether required libraries should be loaded. Defaults to `true`.
+System Command           | `system`                  | Proc that defines how Pry should execute system commands. Defaults to `Pry::DEFAULT_SYSTEM`.
+Trap Interrupts          | `should_trap_interrupts`  | Boolean determining whether Pry should take extra effort to trap interrupts. Defaults to `true` on JRuby and `false` on other platforms.
+Windows Console Warning  | `windows_console_warning` | Boolean determining whether Windows users should be warned to use `ansicon`. Defaults to `true`.
+
+<a href="#Back_to_top">Back to top</a>
