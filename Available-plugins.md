@@ -14,6 +14,7 @@
 11. <a href="#pry-toys">pry-toys</a> / [code](https://github.com/ariabov/pry-toys)
 12. <a href="#pry-macro">pry-macro</a> / [code](https://github.com/baweaver/pry-macro)
 13. <a href="#pry-debugger">pry-debugger</a> / [code](https://github.com/nixme/pry-debugger)
+14. <a href="#pry-state">pry-state</a> / [code](https://github.com/SudhagarS/pry-state)
 
 <a name="pry-byebug">
 <h2>pry-byebug</h2>
@@ -269,5 +270,38 @@ Ruby versions: 1.9 MRI
 
 This is the old debugging plugin for Ruby 1.9. Still useful to aid upgrading or
 for legacy code.
+
+<a href="#Back_to_top">Back to top</a>
+
+<a name="pry-state">
+<h2>pry-state</h2>
+Author: <a href="https://github.com/SudhagarS/">Sudhagar</a>
+Ruby versions: 2.0+ MRI 
+
+<a href="https://github.com/SudhagarS/pry-state">Pry State</a> lets you can see the values of the instance and local variables in a pry session.
+
+```ruby
+[1] pry(#<UsersFetcherService>)> n
+
+From: /Users/sudhagars/Projects/authentication-service/app/services/users_fetcher_service.rb @ line 17 UsersFetcherService#fetch:
+
+    11: def fetch
+    12:   a = 'dummy string'
+    13:   b = ['dummy', 'array']
+    14:   binding.pry
+    15:   apply_access_type_filter
+    16:   apply_third_party_filter
+ => 17:   reject_protected_auth
+    18:   sort_auths
+    19:   auths
+    20: end
+
+@user                    #<User:0x007fd7da194790>
+@access_type_filter      "owner"
+@third_party_filter      len:0 []
+@auths                   len:3 [#<Auth:0x007fd7d6fb55a8 @new_record=false, @attrib...
+a                        "dummy string"
+b                        len:2 ["dummy", "array"]
+```
 
 <a href="#Back_to_top">Back to top</a>
