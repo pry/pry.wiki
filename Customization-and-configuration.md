@@ -42,28 +42,14 @@ specific Pry instances can override. See <a href="#Config_per_instance">Per-inst
 <a name="Config_per_instance">
 ### Per-instance customization
 
-`Pry.config` settings apply to all Pry instances, but some can be
-overridden for a specific instance. The settings that can be
-overridden are:
+`Pry.config` provides a default for all Pry instances. It is typically used in a 
+`.pryrc` file to change the default behaviour of Pry. After a Pry repl session has
+started it will inherit its defaults from `Pry.config` but use its own local
+configuration object that you can access through `_pry_.config` in a repl session.
 
-* `Pry.config.input`
-* `Pry.config.output`
-* `Pry.config.print`
-* `Pry.config.exception_handler`
-* `Pry.config.prompt`
-* `Pry.config.prompt_name`
-
-To override a given value, pass a new value as an option to the `Pry.start` method.
-
-Example: Overriding a  default at instantiation
-
-```ruby
-Pry.config.input = File.open("test.rb")
-
-# Note that above `Pry.config.input` default is not used as we
-# provide our own `input` default below:
-Pry.start binding, :input => StringIO.new("ls\nexit")
-```
+To change configuration settings within a repl session you must use `_pry_.config` 
+instead of `Pry.config`, as the latter provides only the defaults for a repl session
+before it begins.
 
 <a href="#Back_to_top">Back to top</a>
 
@@ -81,8 +67,15 @@ on and off while in a session.
 
 Example: Disabling color
 
+Permanently (in a .pryrc file)
+
 ```ruby
 Pry.config.color = false
+```
+
+Temporarily (in a repl session)
+```ruby
+_pry_.config.color = false
 ```
 
 <a href="#Back_to_top">Back to top</a>
@@ -104,8 +97,14 @@ an emacs shell or similar.
 
 Example: Disabling paging
 
+Permanently (in a .pryrc file)
 ```ruby
 Pry.config.pager = false
+```
+
+Temporarily (in a repl session)
+```ruby
+_pry_.config.pager = false
 ```
 
 <a href="#Back_to_top">Back to top</a>
@@ -119,8 +118,14 @@ Pry.config.pager = false
 
 Example: Disabling auto indenting
 
+Permanently (in a .pryrc file)
 ```ruby
 Pry.config.auto_indent = false
+```
+
+Temporarily (in a repl session)
+```ruby
+_pry_.config.auto_indent = false
 ```
 
 <a href="#Back_to_top">Back to top</a>
@@ -138,10 +143,15 @@ Indentation correction makes use of [ansi codes](http://en.wikipedia.org/wiki/AN
 
 Example: Disabling correcting of indentation
 
+Permanently (in a .pryrc file)
 ```ruby
 Pry.config.correct_indent = false
 ```
 
+Temporarily (in a repl session)
+```ruby
+_pry_.config.correct_indent = false
+```
 <a href="#Back_to_top">Back to top</a>
 
 <a name="Config_prefix">
@@ -157,8 +167,14 @@ More detailed information on the command prefix can be found in the
 
 Example: Change the command prefix to `%`
 
+Permanently (in a .pryrc file)
 ```ruby
 Pry.config.command_prefix = "%"
+```
+
+Temporarily (in a repl session)
+```ruby
+_pry_.config.command_prefix = "%"
 ```
 
 <a href="#Back_to_top">Back to top</a>
@@ -177,16 +193,24 @@ More detailed information on Pry history can be found in the [history section](h
 
 Example: Change the history file to `~/.irb_history`
 
+Permanently (in a .pryrc file)
 ```ruby
 Pry.config.history.file = "~/.irb_history"
 ```
 
+Temporarily (in a repl session)
+```ruby
+_pry_.config.history.file = "~/.irb_history"
+```
+
 Example: Put the history file in the current directory, for a separate history per-project:
 
+Permanently (in a .pryrc file)
 ```ruby
 Pry.config.history.file = ".pry_history"
 ```
 
+Temporarily (in a .pryrc file)
 <a href="#Back_to_top">Back to top</a>
 
 <a name="Config_editor">
