@@ -36,7 +36,7 @@ API. Such customizations may be inserted in a user's
 [distributed as a plugin](https://github.com/pry/pry/wiki/Plugins). We list below a number of config options and demonstrate how they can be used to
 customize Pry.
 
-Note that some config options only define a default value which
+Note that config options set through `Pry.config` only define a default value which
 specific Pry instances can override. See <a href="#Config_per_instance">Per-instance customization</a> for more information.
 
 <a name="Config_per_instance">
@@ -47,7 +47,7 @@ specific Pry instances can override. See <a href="#Config_per_instance">Per-inst
 started it will inherit its defaults from `Pry.config` but use its own local
 configuration object that you can access through `_pry_.config` in a repl session.
 
-To change configuration settings within a repl session you must use `_pry_.config` 
+To change configuration settings in a repl session you must use `_pry_.config` 
 instead of `Pry.config`, as the latter provides only the defaults for a repl session
 before it begins.
 
@@ -68,7 +68,6 @@ on and off while in a session.
 Example: Disabling color
 
 Permanently (in a .pryrc file)
-
 ```ruby
 Pry.config.color = false
 ```
@@ -101,7 +100,6 @@ Permanently (in a .pryrc file)
 ```ruby
 Pry.config.pager = false
 ```
-
 Temporarily (in a repl session)
 ```ruby
 _pry_.config.pager = false
@@ -122,7 +120,6 @@ Permanently (in a .pryrc file)
 ```ruby
 Pry.config.auto_indent = false
 ```
-
 Temporarily (in a repl session)
 ```ruby
 _pry_.config.auto_indent = false
@@ -147,7 +144,6 @@ Permanently (in a .pryrc file)
 ```ruby
 Pry.config.correct_indent = false
 ```
-
 Temporarily (in a repl session)
 ```ruby
 _pry_.config.correct_indent = false
@@ -171,7 +167,6 @@ Permanently (in a .pryrc file)
 ```ruby
 Pry.config.command_prefix = "%"
 ```
-
 Temporarily (in a repl session)
 ```ruby
 _pry_.config.command_prefix = "%"
@@ -197,7 +192,6 @@ Permanently (in a .pryrc file)
 ```ruby
 Pry.config.history.file = "~/.irb_history"
 ```
-
 Temporarily (in a repl session)
 ```ruby
 _pry_.config.history.file = "~/.irb_history"
@@ -209,8 +203,11 @@ Permanently (in a .pryrc file)
 ```ruby
 Pry.config.history.file = ".pry_history"
 ```
+Temporarily (in a repl session)
+```ruby
+_pry_.config.history.file = ".pry_history"
+```
 
-Temporarily (in a .pryrc file)
 <a href="#Back_to_top">Back to top</a>
 
 <a name="Config_editor">
@@ -227,14 +224,24 @@ Integration](https://github.com/pry/pry/wiki/Editor-integration) section.
 
 Example: Setting a String
 
+Permanently (in a .pryrc file)
 ```ruby
 Pry.config.editor = "emacsclient"
+```
+Temporarily (in a repl session)
+```ruby
+_pry_.config.editor = "emacsclient"
 ```
 
 Example: Setting a proc
 
+Permanently (in a .pryrc file)
 ```ruby
 Pry.config.editor = proc { |file, line| "emacsclient +#{line} #{file}" }
+```
+Temporarily (in a repl session)
+```ruby
+_pry_.config.editor = proc { |file, line| "emacsclient +#{line} #{file}" }
 ```
 
 <a href="#Back_to_top">Back to top</a>
@@ -293,14 +300,22 @@ found in the [Entering Input](https://github.com/pry/pry/wiki/User-Input) sectio
 
 Example: Increasing the size of the cache
 
+Permanently (in a .pryrc file)
 ```ruby
 Pry.config.memory_size = 300
+```
+Temporarily (in a repl session)
+```ruby
+_pry_.config.memory_size = 300
 ```
 
 <a href="#Back_to_top">Back to top</a>
 
 <a name="Config_prompt">
 ### The prompt
+
+**Note: The list-prompt and change-prompt commands can be used as an alternative to directly
+changing the configuration object while in a repl session**
 
 `Pry.config.prompt` is an option determining the prompt displayed to
 the user when awaiting input.
@@ -317,14 +332,24 @@ level, and a reference to the associated Pry instance. These objects can be used
 
 Example: Using one proc for both main and wait prompts
 
+Permanently (in a .pryrc file)
 ```ruby
 Pry.config.prompt = proc { |obj, nest_level, _| "#{obj}:#{nest_level}> " }
+```
+Temporarily (in a repl session)
+```ruby
+_pry_.config.prompt = proc { |obj, nest_level, _| "#{obj}:#{nest_level}> " }
 ```
 
 Example: Alternatively, provide two procs; one for main and one for wait
 
+Permanently (in a .pryrc file)
 ```
 Pry.config.prompt = [ proc { "ENTER INPUT> " }, proc { "MORE INPUT REQUIRED!*" }]
+```
+Temporarily (in a repl session)
+```ruby
+_pry_.config.prompt = proc { |obj, nest_level, _| "#{obj}:#{nest_level}> " }
 ```
 
 Example: Overriding the default at instantiation
@@ -343,14 +368,24 @@ Pry.start binding, :prompt => [proc { "ENTER INPUT> " }, proc { "MORE INPUT REQU
 
 Example: Setting the prompt name to match the folder name of your current Rails project.  Put this in `#{ Rails.root }/.pryrc`
 
+Permanently (in a .pryrc file)
 ```ruby
 Pry.config.prompt_name = File.basename(Dir.pwd)
+```
+Temporarily (in a repl session)
+```ruby
+_pry_.config.prompt_name = File.basename(Dir.pwd)
 ```
 
 Example: Setting the prompt name to whatever you want.
 
+Permanently (in a .pryrc file)
 ```ruby
 Pry.config.prompt_name = 'my_project_name'
+```
+Temporarily (in a repl session)
+```ruby
+_pry_.config.prompt_name = 'my_project_name'
 ```
 
 <a name="Config_input">
@@ -421,8 +456,14 @@ stdout so that all Pry output can be redirected if necessary.
 
 Example: IRB-style evaluation output
 
+Permanently (in a .pryrc file)
 ```ruby
 Pry.config.print = proc { |output, value| output.puts "=> #{value.inspect}" }
+```
+
+Temporarily (in a repl session)
+```ruby
+_pry_.config.print = proc { |output,value| output.puts "=> #{value.inspect}" }
 ```
 
 Example: Overriding the default at instantiation
@@ -511,18 +552,10 @@ Pry.start binding, :commands => Pry::ExtendedCommands::Experimental
 <a name="Config_runtime">
 ### Runtime customization
 
-As discussed in <a href="#Config_per_instance">Per-instance
-customization</a> some config options can be customized for a specific Pry
-instance. However, Pry also allows these config
-options to be changed at runtime.
-
 Inside a Pry session there is a [special \_pry\_ local variable](https://github.com/pry/pry/wiki/Special-Locals#wiki-Pry_local) which
 represents the Pry instance managing the current session. We can
-simply assign to the relevant accessor on the `_pry_` object to
+simply assign to the relevant accessor on the `_pry_.config` object to
 change the option we want.
-
-Note that for every config option that can be configured on instantiation there is a
-corresponding accessor:
 
 Example: Change the prompt at runtime
 
