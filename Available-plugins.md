@@ -15,6 +15,7 @@
 12. <a href="#pry-macro">pry-macro</a> / [code](https://github.com/baweaver/pry-macro)
 13. <a href="#pry-debugger">pry-debugger</a> / [code](https://github.com/nixme/pry-debugger)
 14. <a href="#pry-state">pry-state</a> / [code](https://github.com/SudhagarS/pry-state)
+15. <a href="#pry-inline">pry-inline</a> / [code](https://github.com/seikichi/pry-inline)
 
 <a name="pry-byebug">
 <h2>pry-byebug</h2>
@@ -302,6 +303,27 @@ From: /Users/sudhagars/Projects/authentication-service/app/services/users_fetche
 @auths                   len:3 [#<Auth:0x007fd7d6fb55a8 @new_record=false, @attrib...
 a                        "dummy string"
 b                        len:2 ["dummy", "array"]
+```
+
+<a name="pry-inline">
+<h2>pry-inline</h2>
+Author: <a href="https://github.com/seikichi/">seikichi</a>
+Ruby versions: 2.0+ MRI
+
+<a href="https://github.com/seikichi/pry-inline">Pry Inline</a>
+enables the inline variables view like <a href="https://www.jetbrains.com/ruby/help/inline-debugging.html">RubyMine</a>.
+
+```ruby
+From: /Users/seikichi/src/book/ror-tutorial/sample_app/app/controllers/users_controller.rb @ line 54 UsersController#following:
+   49: def following
+   50:   @title = "Following" # @title: "Following"
+   51:   @user = User.find(params[:id]) # @user: #<User id: 1751, name: "Person 68", email: "person_68@example.com", created_at: "2015-09-20 05:58:40", updat
+   52:   @users = @user.followed_users.paginate(page: params[:page]) # @users: #<ActiveRecord::AssociationRelation [#<User id: 1752, name: "Person 69", email
+   53:   binding.pry
+=> 54:   render 'show_follow'
+   55: end
+
+[1] pry(#<UsersController>)>
 ```
 
 <a href="#Back_to_top">Back to top</a>
