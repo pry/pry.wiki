@@ -392,7 +392,10 @@ _pry_.config.prompt_name = 'my_project_name'
 ### The input object
 
 `Pry.config.input` is an option determining the input object - the
-object from which Pry retrieves its lines of input. Pry accepts any object that implements the `readline` method. This includes `IO` objects, `StringIO`, `Readline`, `File` and custom objects.
+object from which Pry retrieves its lines of input. Pry accepts any object that
+implements the `readline` method. This includes `IO` objects, `StringIO`,
+`Readline`, `File` and custom objects. When creating a custom object, you may
+also want to implement the `completion_proc=` and `completion_proc` methods.
 
 Note it is important to ensure that the last line of input is `exit`
 if you are running non-interactively as the input object will be reset
@@ -411,7 +414,6 @@ milo = Dog.new
 milo.pry
 
 milo.instance_variable_get(:@x) #=> 10
-
 ```
 
 Example: Overriding the default at instantiation
