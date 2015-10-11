@@ -405,9 +405,12 @@ Example: Setting the input object to a `StringIO`
 
 ```ruby
 Pry.config.input = StringIO.new("@x = 10\nexit")
-5.pry
+class Dog
+end
+milo = Dog.new
+milo.pry
 
-5.instance_variable_get(:@x) #=> 10
+milo.instance_variable_get(:@x) #=> 10
 
 ```
 
