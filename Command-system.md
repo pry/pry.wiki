@@ -46,13 +46,13 @@ pry(main)>
 ```
 
 In the rare case that the name of a command conflicts with some ruby
-that you would like to execute, you can prefix the ruby code with a space
+that you would like to execute, you can prefix the ruby code with a semicolon
 to prevent commands from being run: 
 
 ```ruby
-pry(main)>  ls = "hello"
+pry(main)> ;ls = "hello"
 => "hello"
-pry(main)>  ls
+pry(main)> ;ls
 => "hello"
 ```
 
