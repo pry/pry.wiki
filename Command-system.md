@@ -85,7 +85,7 @@ As stated above, command evaluation takes precedence over normal Ruby
 code execution. This precedence order should not normally be an issue, but if turns out
 to be, there are a couple good options.
 
-For a quick fix, you can prefix any line with a semicolon (or any other valid Ruby syntax) to make that line bypass interpretation as a command. (A space also works for this, but it will be stored in history without the space, so recalling that line will cause it to be a command the second time around).
+For a quick fix, you can prefix any line with a semicolon (or any other valid Ruby syntax) to make that line bypass interpretation as a command.
 
 Example:
 
