@@ -48,8 +48,8 @@ started it will inherit its defaults from `Pry.config` but use its own local
 configuration object that you can access through `_pry_.config` in a repl session.
 
 To change configuration settings in a repl session you should use `_pry_.config` 
-instead of `Pry.config` or your changes might not be seen by Pry commands because
-they will read directly from `_pry_.config` instead.
+instead of `Pry.config` or your changes might not be seen by Pry commands as
+they read values from `_pry_.config` instead.
 
 <a href="#Back_to_top">Back to top</a>
 
