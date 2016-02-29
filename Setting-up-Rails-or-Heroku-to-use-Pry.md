@@ -93,7 +93,7 @@ end
 This approach simply piggy-backs on IRB.
 If you're using a Gemfile, you should add `gem 'pry', :group => :development` to it.
 
-This technique is discussed in more depth [here](http://lucapette.com/pry/pry-everywhere/).
+This technique is discussed in more depth [here](http://lucapette.me/pry-everywhere/).
 
 * Just add the lines below into your ~/.irbrc file.
 
