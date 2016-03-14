@@ -101,7 +101,7 @@ allow options to stack; that is `hist --tail 10 --grep hello` does not
 perform as expected. This feature will be added in a future version.
 
 The `hist` command when invoked by itself with no options will simply
-display all Pry history. If there is more than a screenfull of history
+display all Pry history. If there is more than a screenful of history
 the output will be sent through a pager.
 
 Example: Display all Pry history
