@@ -16,6 +16,7 @@
 13. <a href="#pry-debugger">pry-debugger</a> / [code](https://github.com/nixme/pry-debugger)
 14. <a href="#pry-state">pry-state</a> / [code](https://github.com/SudhagarS/pry-state)
 15. <a href="#pry-inline">pry-inline</a> / [code](https://github.com/seikichi/pry-inline)
+16. <a href="#pry-loudmouth">pry-loudmouth</a> / [code](https://github.com/sagotsky/pry-loudmouth)
 
 <a name="pry-byebug">
 <h2>pry-byebug</h2>
@@ -325,5 +326,18 @@ From: /Users/seikichi/src/book/ror-tutorial/sample_app/app/controllers/users_con
 
 [1] pry(#<UsersController>)>
 ```
+
+<a href="#Back_to_top">Back to top</a>
+
+<a name='pry-loudmouth'>
+  <h2>pry-loudmouth</h2>
+</a>
+
+Author: <a href="https://github.com/sagotsky/">sagotsky</a>
+Ruby versions: 2.0+ MRI
+
+<a href="https://github.com/sagotsky/pry-loudmouth">Pry Loudmouth</a> makes pry
+sessions more visible.  It changes the process title and emits an alarm
+character whenever the session begins.   
 
 <a href="#Back_to_top">Back to top</a>
