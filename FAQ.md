@@ -7,9 +7,8 @@
 * <a href="#hirb">How can I use the Hirb gem with Pry?</a>
 * <a href="#pow">How can I use Pry with pow?</a>
 * <a href="https://github.com/pry/pry/wiki/Setting-up-Rails-or-Heroku-to-use-Pry">Using Pry with Rails</a>
-* <a href="#source_location">How can I use show-method with Ruby 1.8.7?</a>
 * <a href="#delete_key">Why is ~ printed when I type the delete key?</a>
-* <a href="#emacsshell">Why is my emacs shell output showing odd characters?</a>
+* <a href="#emacsshell">Why is my emacs shell output showing ofdd characters?</a>
 * <a href="#etoomuch">What if the output of a line is going to dump a huge object?</a>
 * <a href="#commands_mix">How can I ignore commands on incompleted lines?</a>
 * <a href="#clipit">Does Pry have an easy way to copy to clipboard instead of to Gist?</a>
@@ -140,21 +139,6 @@ end
 Pry now supports remote sessions with the [pry-remote](https://github.com/mon-ouie/pry-remote) gem.
 
 After installing `pry-remote` and requiring it in your code simply use `binding.remote_pry` (instead of the usual `binding.pry`) and connect to the session from another terminal using `pry-remote`. See the [pry-remote](https://github.com/mon-ouie/pry-remote) project page for more information.
-
-<a href="#user-content-quick-menu">Back to top</a>
-
-<a name="source_location"></a>
-### How can I use show-method with ruby 1.8.7?
-
-Unfortunately MRI 1.8.7 doesn't support the API that pry needs to find the source code of all methods in Ruby 1.8.7. You can get round this by either using [Ruby Enterprise Edition](http://www.rubyenterpriseedition.com/), or by installing the [ruby18_source_location](http://github.com/ConradIrwin/ruby18_source_location) gem.
-
-If you install the ruby18_source_location gem, you must add the following line at the start of your [~/.pryrc](https://github.com/pry/pry/wiki/Pry-rc) file:
-
-```ruby
-require 'ruby18_source_location'
-```
-
-This should fix `show-method` and `show-doc` for methods defined in the REPL, and a few other circumstances. It won't show you the method source for methods defined in C, for that you need to do `gem install pry-doc`.
 
 <a href="#user-content-quick-menu">Back to top</a>
 
