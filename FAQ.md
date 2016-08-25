@@ -8,7 +8,7 @@
 * <a href="#pow">How can I use Pry with pow?</a>
 * <a href="https://github.com/pry/pry/wiki/Setting-up-Rails-or-Heroku-to-use-Pry">Using Pry with Rails</a>
 * <a href="#delete_key">Why is ~ printed when I type the delete key?</a>
-* <a href="#emacsshell">Why is my emacs shell output showing ofdd characters?</a>
+* <a href="#emacsshell">Why is my emacs shell output showing odd characters?</a>
 * <a href="#etoomuch">What if the output of a line is going to dump a huge object?</a>
 * <a href="#commands_mix">How can I ignore commands on incompleted lines?</a>
 * <a href="#clipit">Does Pry have an easy way to copy to clipboard instead of to Gist?</a>
