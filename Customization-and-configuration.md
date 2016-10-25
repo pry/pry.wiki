@@ -349,7 +349,7 @@ Pry.config.prompt = [ proc { "ENTER INPUT> " }, proc { "MORE INPUT REQUIRED!*" }
 ```
 Temporarily (in a repl session)
 ```ruby
-_pry_.config.prompt = proc { |obj, nest_level, _| "#{obj}:#{nest_level}> " }
+_pry_.config.prompt = [ proc { "ENTER INPUT> " }, proc { "MORE INPUT REQUIRED!*" }]
 ```
 
 Example: Overriding the default at instantiation
