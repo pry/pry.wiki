@@ -42,12 +42,12 @@ specific Pry instances can override. See <a href="#Config_per_instance">Per-inst
 <a name="Config_per_instance">
 ### Per-instance customization
 
-`Pry.config` provides a default for all Pry instances. It is typically used in a 
+`Pry.config` provides a default for all Pry instances. It is typically used in a
 `.pryrc` file to change the default behaviour of Pry. After a Pry repl session has
 started it will inherit its defaults from `Pry.config` but use its own local
 configuration object that you can access through `_pry_.config` in a repl session.
 
-To change configuration settings in a repl session you should use `_pry_.config` 
+To change configuration settings in a repl session you should use `_pry_.config`
 instead of `Pry.config` or your changes might not be seen by Pry commands as
 they read values from `_pry_.config` instead of going directly through `Pry.config`.
 
@@ -344,7 +344,7 @@ _pry_.config.prompt = proc { |obj, nest_level, _| "#{obj}:#{nest_level}> " }
 Example: Alternatively, provide two procs; one for main and one for wait
 
 Permanently (in a .pryrc file)
-```
+```ruby
 Pry.config.prompt = [ proc { "ENTER INPUT> " }, proc { "MORE INPUT REQUIRED!*" }]
 ```
 Temporarily (in a repl session)
@@ -354,7 +354,7 @@ _pry_.config.prompt = [ proc { "ENTER INPUT> " }, proc { "MORE INPUT REQUIRED!*"
 
 Example: Overriding the default at instantiation
 
-```
+```ruby
 Pry.start binding, :prompt => [proc { "ENTER INPUT> " }, proc { "MORE INPUT REQUIRED!*" }]
 ```
 
@@ -362,7 +362,7 @@ Pry.start binding, :prompt => [proc { "ENTER INPUT> " }, proc { "MORE INPUT REQU
 
 <a name="Config_prompt_name">
 ### The prompt name
-`Pry.config.prompt_name` is an option determining the string that prefixes the pry prompt.  It accepts any string value. You would typically customize this on a per project basis so that the pry prompt reflects the name of the project you are in.  
+`Pry.config.prompt_name` is an option determining the string that prefixes the pry prompt.  It accepts any string value. You would typically customize this on a per project basis so that the pry prompt reflects the name of the project you are in.
 
 **Default value:** pry
 
@@ -418,7 +418,7 @@ milo.instance_variable_get(:@x) #=> 10
 
 Example: Overriding the default at instantiation
 
-```
+```ruby
 Pry.start binding, :input => StringIO.new("ls\nexit")
 ```
 
@@ -440,7 +440,7 @@ Pry.config.output = StringIO.new
 
 Example: Overriding the default at instantiation
 
-```
+```ruby
 Pry.start binding, :output => StringIO.new
 ```
 
@@ -473,7 +473,7 @@ _pry_.config.print = proc { |output,value| output.puts "=> #{value.inspect}" }
 
 Example: Overriding the default at instantiation
 
-```
+```ruby
 Pry.start binding, :print => proc { |output, value| output.puts "=> #{value.inspect}" }
 ```
 
@@ -548,7 +548,7 @@ end
 
 Example: Overriding the default at instantiation
 
-```
+```ruby
 Pry.start binding, :commands => Pry::ExtendedCommands::Experimental
 ```
 
