@@ -276,7 +276,7 @@ def magic_loop
 end
 ```
 
-Pay attetion to the line with `binding.pry` invocation. Let's run the code.
+Pay attention to the line with `binding.pry` invocation. Let's run the code.
 
 ```
 [2] pry(main)> magic_loop
@@ -322,7 +322,11 @@ From: (pry) @ line 4 Object#magic_loop:
     8: end
 ```
 
-Meh, I cannot exit the loop quickly. I have to type `exit` (or press `^D`) 5 times! Keep calm, because there is a simple solution. Use `disable-pry` command.
+Meh, I cannot exit the loop quickly. I have to type `exit` (or press `^D`) 5 times! Keep calm, because there is a simple solution. 
+
+The `raise-up` command will raise an exception to the containing pry instance (RuntimeError if you give it no arguments.)  Simply type `raise-up` and find yourself out of the loop.  It also works if you want to raise an exception that will not be caught without terminating the entire REPL (as in RSpec.)
+
+Alternatively, you can use the `disable-pry` command.
 
 ```
 [1] pry(main)> disable-pry
