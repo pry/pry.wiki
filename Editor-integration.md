@@ -126,15 +126,14 @@ pry(main)> edit -n Grit::Git#apply_patch
 As an alternative to invoking an editor through the shell you can also
 set a default editor for Pry.
 
-The `Pry.config.editor` variable defaults to the environment variable `$EDITOR` (or `nano` if
-`$EDITOR` is not defined). If you set it to a `String` then that string is used as the shell
+The `Pry.config.editor` variable defaults to the environment variable `$VISUAL` or `$EDITOR` (in that order). If neither of them is defined, it will try to use the default editor of your platform (usually `nano`). If you set it to a `String` then that string is used as the shell
 command to invoke the editor. If you set it to a callable (e.g a `Proc`) then file and line are passed in as parameters and the
 return value of that callable invocation is used as the exact shell command to invoke the editor.
 
 The value of `Pry.config.editor` is then used by commands such as `edit`.
 
 Note that it maybe be convenient to set your desired editor in the `.pryrc` file or else
-in the `$EDITOR` environment variable.
+in the `$VISUAL` or `$EDITOR` environment variable.
 
 Example: Setting a String
 
