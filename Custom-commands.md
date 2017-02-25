@@ -88,7 +88,7 @@ Pry::Commands.create_command "echo" do
 end
 ```
 
-Every time the command is invoked by the user, a new instance of the command class is created, it is setup as described in the <a href="#CompleteExample">Complete example</a>, and then the process method is called.
+Every time the command is invoked by the user, a new instance of the command class is created, it is setup as described in the <a href="#Complete_example">Complete example</a>, and then the process method is called.
 
 Class commands were designed to help commands introspectable, they provide a declarative syntax for setting up the `description`, and in addition to setting up `help` like a <a href="#BlockCommand">Block command</a>, class commands also respond to `--help`:
 
