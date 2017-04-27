@@ -360,7 +360,7 @@ Pry debugging gem with JRuby support. Similarly <a href="#pry-byebug">pry-byebug
 
 [1] pry(main)> step
 
-From: /home/knuckles/talkdesk/contacts-intake-worker/y.rb @ line 4 Object#hello:
+From: y.rb @ line 4 Object#hello:
 
     3: def hello
  => 4:   puts 'Hello'
