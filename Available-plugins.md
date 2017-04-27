@@ -17,6 +17,7 @@
 14. <a href="#pry-state">pry-state</a> / [code](https://github.com/SudhagarS/pry-state)
 15. <a href="#pry-inline">pry-inline</a> / [code](https://github.com/seikichi/pry-inline)
 16. <a href="#pry-loudmouth">pry-loudmouth</a> / [code](https://github.com/sagotsky/pry-loudmouth)
+17. <a href="#pry-debugger-jruby">pry-debugger-jruby</a> / [code](https://github.com/ivoanjo/pry-debugger-jruby)
 
 <a name="pry-byebug">
 <h2>pry-byebug</h2>
@@ -339,5 +340,31 @@ Ruby versions: 2.0+ MRI
 <a href="https://github.com/sagotsky/pry-loudmouth">Pry Loudmouth</a> makes pry
 sessions more visible.  It changes the process title and emits an alarm
 character whenever the session begins.   
+
+<a href="#Back_to_top">Back to top</a>
+
+<a name="pry-debugger-jruby">
+<h2>pry-debugger-jruby</h2>
+Author: <a href="https://github.com/ivoanjo/">ivoanjo</a>
+Ruby versions: JRuby 9.1.3.0+ 
+
+Pry debugging gem with JRuby support. Similarly <a href="#pry-byebug">pry-byebug</a> above, it adds the `next` ,`step`, `finish` and `continue` commands to Pry for stepping through your program's code and the `break` command to set breakpoints.
+
+```ruby
+    3: def hello
+    4:   puts 'Hello'
+    5: end
+    6: 
+    7: binding.pry
+ => 8: hello
+
+[1] pry(main)> step
+
+From: /home/knuckles/talkdesk/contacts-intake-worker/y.rb @ line 4 Object#hello:
+
+    3: def hello
+ => 4:   puts 'Hello'
+    5: end
+```
 
 <a href="#Back_to_top">Back to top</a>
