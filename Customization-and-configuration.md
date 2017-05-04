@@ -1,6 +1,7 @@
 # Customizing Pry
 
 <a name="Back_to_top">
+
 ### Quick Menu:
 
 * <a href="#Config_per_instance">Per-instance customization</a>
@@ -40,6 +41,7 @@ Note that config options set through `Pry.config` only define a default value wh
 specific Pry instances can override. See <a href="#Config_per_instance">Per-instance customization</a> for more information.
 
 <a name="Config_per_instance">
+
 ### Per-instance customization
 
 `Pry.config` provides a default for all Pry instances. It is typically used in a
@@ -54,6 +56,7 @@ they read values from `_pry_.config` instead of going directly through `Pry.conf
 <a href="#Back_to_top">Back to top</a>
 
 <a name="Config_color">
+
 ### Color
 
 `Pry.config.color` is a boolean option determining whether color
@@ -128,6 +131,7 @@ _pry_.config.auto_indent = false
 <a href="#Back_to_top">Back to top</a>
 
 <a name="Config_correct_indent">
+
 ### Correct indent
 
 `Pry.config.correct_indent` is a boolean option determining whether correction of indenting will occur (requires [auto\_indent](https://github.com/pry/pry/wiki/_preview#wiki-Config_auto_indent) to be set to `true`). Setting it to `false` disables correction.
@@ -151,6 +155,7 @@ _pry_.config.correct_indent = false
 <a href="#Back_to_top">Back to top</a>
 
 <a name="Config_prefix">
+
 ### The command prefix
 
 `Pry.config.command_prefix` is an option determining which command
@@ -175,6 +180,7 @@ _pry_.config.command_prefix = "%"
 <a href="#Back_to_top">Back to top</a>
 
 <a name="Config_history">
+
 ### History
 
 `Pry.config.history` is an option determining various properties of
@@ -211,6 +217,7 @@ _pry_.config.history.file = ".pry_history"
 <a href="#Back_to_top">Back to top</a>
 
 <a name="Config_editor">
+
 ### Editor
 
 `Pry.config.editor` is an option determining which editor will be used
@@ -247,6 +254,7 @@ _pry_.config.editor = proc { |file, line| "emacsclient +#{line} #{file}" }
 <a href="#Back_to_top">Back to top</a>
 
 <a name="Config_plugin_loading">
+
 ### Plugin loading
 
 `Pry.config.should_load_plugins` is a boolean option determining
@@ -268,6 +276,7 @@ Pry.config.should_load_plugins = false
 <a href="#Back_to_top">Back to top</a>
 
 <a name="Config_rc_loading">
+
 ### RC-file loading
 
 `Pry.config.should_load_rc` is a boolean option determining
@@ -290,6 +299,7 @@ Pry.config.should_load_rc = false
 <a href="#Back_to_top">Back to top</a>
 
 <a name="Config_inp_out_cache_size">
+
 ### The \_in\_ and \_out\_ cache size
 
 `Pry.config.memory_size` is an option determining the size of the
@@ -312,6 +322,7 @@ _pry_.config.memory_size = 300
 <a href="#Back_to_top">Back to top</a>
 
 <a name="Config_prompt">
+
 ### The prompt
 
 **Note: The list-prompt and change-prompt commands can be used as an alternative to directly
@@ -361,7 +372,9 @@ Pry.start binding, :prompt => [proc { "ENTER INPUT> " }, proc { "MORE INPUT REQU
 <a href="#Back_to_top">Back to top</a>
 
 <a name="Config_prompt_name">
+
 ### The prompt name
+
 `Pry.config.prompt_name` is an option determining the string that prefixes the pry prompt.  It accepts any string value. You would typically customize this on a per project basis so that the pry prompt reflects the name of the project you are in.
 
 **Default value:** pry
@@ -389,6 +402,7 @@ _pry_.config.prompt_name = 'my_project_name'
 ```
 
 <a name="Config_input">
+
 ### The input object
 
 `Pry.config.input` is an option determining the input object - the
@@ -425,6 +439,7 @@ Pry.start binding, :input => StringIO.new("ls\nexit")
 <a href="#Back_to_top">Back to top</a>
 
 <a name="Config_output">
+
 ### The output object
 
 `Pry.config.output` is an option determining the output object - the
@@ -447,6 +462,7 @@ Pry.start binding, :output => StringIO.new
 <a href="#Back_to_top">Back to top</a>
 
 <a name="Config_print">
+
 ### The print object
 
 `Pry.config.print` is an option determining the print object - the
@@ -480,6 +496,7 @@ Pry.start binding, :print => proc { |output, value| output.puts "=> #{value.insp
 <a href="#Back_to_top">Back to top</a>
 
 <a name="Config_exception">
+
 ### The exception handler
 
 `Pry.config.exception_handler` is an option determining the exception handler object - the `Proc` responsible for dealing with exceptions raised by user input to the REPL.
@@ -503,6 +520,7 @@ not just stdout.
 <a href="#Back_to_top">Back to top</a>
 
 <a name="Config_exception_whitelist">
+
 ### The exception whitelist
 
 `Pry.config.exception_whitelist` is an option determining which exceptions Pry should not catch.
@@ -514,6 +532,7 @@ not just stdout.
 <a href="#Back_to_top">Back to top</a>
 
 <a name="Config_exception_window_size">
+
 ### The exception window size
 
 `Pry.config.default_window_size` tells Pry how many lines `cat --ex` should show before and after the line that raised an Exception.
@@ -525,6 +544,7 @@ not just stdout.
 <a href="#Back_to_top">Back to top</a>
 
 <a name="Config_commands">
+
 ### The command set object
 
 `Pry.config.commands` is an option determining the commands object - the
@@ -555,6 +575,7 @@ Pry.start binding, :commands => Pry::ExtendedCommands::Experimental
 <a href="#Back_to_top">Back to top</a>
 
 <a name="Config_runtime">
+
 ### Runtime customization
 
 Inside a Pry session there is a [special \_pry\_ local variable](https://github.com/pry/pry/wiki/Special-Locals#wiki-Pry_local) which
@@ -577,6 +598,7 @@ _pry_.input = StringIO.new("ls")
 <a href="#Back_to_top">Back to top</a>
 
 <a name="Config_index_of_config_options">
+
 ### Index of Config Options
 
 Feature                  | `Pry.config` Accessor     | Description
