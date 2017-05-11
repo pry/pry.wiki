@@ -1,6 +1,7 @@
 # The .pryrc file
 
 <a name="Back_to_top">
+
 ### Quick Menu:
 
 * <a href="#Load_suppress">Loading and suppression</a>
@@ -15,6 +16,7 @@ The `.pryrc` file is analogous to the `.irbrc` file for IRB.  You can use the `.
 When pry starts, it checks for a `.pryrc` file in your home directory(`~/.pryrc`) and also for a **per-project** `.pryrc` in the current directory(`./.pryrc`). Both files are used if they exist, with the file from your home directory being loaded first.
 
 <a name="Load_suppress">
+
 ### Loading and suppression
 
 The `.pryrc` files are the first files loaded after Pry is initialized but before a session starts.  Notably, the `.pryrc` files are loaded *before* plugins and Readline history are loaded, giving you an opportunity to control these two features.
@@ -41,6 +43,7 @@ binding.pry
 <a href="#Back_to_top">Back to top</a>
 
 <a name="Customize">
+
 ### Customize Pry in your .pryrc
 
 Nearly every aspect of Pry can be customized in the `.pryrc` file; we can change the prompt, add command aliases, add or delete commands, disable certain plugins, configure Readline history loading, turn off colors and paging, and so on.
