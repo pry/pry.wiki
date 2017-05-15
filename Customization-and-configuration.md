@@ -83,6 +83,7 @@ _pry_.config.color = false
 <a href="#Back_to_top">Back to top</a>
 
 <a name="Config_pager">
+
 ### Pager
 
 `Pry.config.pager` is a boolean option determining whether a pager
@@ -111,6 +112,7 @@ _pry_.config.pager = false
 <a href="#Back_to_top">Back to top</a>
 
 <a name="Config_auto_indent">
+
 ### Auto indent
 
 `Pry.config.auto_indent` is a boolean option determining whether automatic indenting of input will occur. Setting it to `false` disables automatic indenting.
