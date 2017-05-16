@@ -20,6 +20,7 @@ Pry ships with a large number of builtin commands to cover common use-cases. Unf
 For further explanation of the concepts behind commands, and how to use them, see the page on the [[command system]].
 
 <a name="Block_commands">
+
 ### Block commands
 
 Block commands are a quick way of definining simple commands, unlike <a href="#Class_commands">Class commands</a> they don't do any options parsing making them only suitable for quick hacks and personal utilities.
@@ -74,6 +75,7 @@ pry(main)> _ + 5
 ```
 
 <a name="Class_commands">
+
 ### Class commands
 
 Creating a simple command is very similar to creating a block command, though a little more verbose:
@@ -139,6 +141,7 @@ As you can see there are two methods defined on commands that make it easy to ha
 Pry currently uses the <a href="https://github.com/injekt/slop">Slop</a> parser library internally, so please look at their <a href="https://github.com/injekt/slop/blob/master/README.md">README</a> for exactly what kind of options you can support.
 
 <a name="Complete_example">
+
 ### Complete example
 
 This section gives a summary of all the things you can do when defining a new <a href="#Class_commands">Class Command</a> using the `echo` command from the previous section as an example.
@@ -219,6 +222,7 @@ end
 ```
 
 <a name="Regexp_commands">
+
 ### Regexp commands
 
 Both Block Commands and Class Commands can be defined as a Regexp instead of a String. This is most useful if you want to provide fun syntax for commands. If you want to do this, then you should also set the **:listing** <a href="#Command_options">command option</a> to a String so that the output of "help" looks correct.
@@ -252,6 +256,7 @@ divided by 0
 ```
 
 <a name="Command_options">
+
 ### Command options
 
 Command options are parameters that tweak the behaviour of commands, they are provided by calling the `command_options` method on <a href="#Class_commands">Class Commands</a>, or as the third parameter when defining <a href="#Block_commands">Block Commands</a>.
@@ -265,6 +270,7 @@ Command options are parameters that tweak the behaviour of commands, they are pr
 * **:takes_block** (Boolean) - Whether the command can take a block. A block is passed to a command by interposing a `|` character before providing the Ruby block syntax. e.g `my-command arg1 | { puts 'a block!' }`. The block is then made available inside the command via the `command_block` method. This method will return `nil` if no block was passed or `:takes_block` was `false`.
 
 <a name="Context_methods">
+
 ### Context methods
 
 All commands can access a few special methods, in addition to those added to the helper module of their command sets.
@@ -299,6 +305,7 @@ All commands can access a few special methods, in addition to those added to the
 * `void` — A value indicating that a command returned no value.
 
 <a name="Conventions">
+
 ### Conventions
 
 When you define your own commands and especially if you distribute
