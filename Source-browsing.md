@@ -3,7 +3,8 @@
 ![show-source](http://img-fotki.yandex.ru/get/5626/98991937.10/0_8ed1c_f19e1df9_orig)
 
 <a name="Back_to_top">
-### Quick Menu:
+
+### Quick Menu
 
 * <a href="#Show_method">View method and class source code</a>
 * <a href="#Show_command">View the source code for Pry commands</a>
@@ -196,6 +197,7 @@ end
 <a href="#Back_to_top">![Back][top] Back</a>
 
 <a name="Show_command">
+
 ### View the source code for Pry commands
 
 In keeping with Pry's philosophy of making all source code accessible, even command source is viewable. Simply use `show-source command_name`.
@@ -243,6 +245,7 @@ end
 <a href="#Back_to_top">![Back][top] Back</a>
 
 <a name="C_source">
+
 ### View source for Ruby Core (MRI C code)
 
 When the <a href="https://github.com/pry/pry-doc">![][external_link] pry-doc</a> plugin is installed (`gem install pry-doc`) the C source for Ruby core methods (MRI) become available. As with pure Ruby methods, the `show-source` command is used to display the code.
@@ -279,6 +282,7 @@ rb_obj_extend(int argc, VALUE *argv, VALUE obj)
 <a href="#Back_to_top">![Back][top] Back</a>
 
 <a name="Rbx_source">
+
 ### View Rubinius core source code
 
 Rubinius is a great platform for Rubyists as nearly everything is implemented in pure Ruby. Pry takes advantage of this and the `show-source` command can display Rubinius core method source almost as easily as the source for standard methods.
@@ -313,6 +317,7 @@ end
 <a href="#Back_to_top">![Back][top] Back</a>
 
 <a name="Current_method_source">
+
 ### View the source of the current method 
 
 When Pry is [invoked at runtime](https://github.com/pry/pry/wiki/Runtime-invocation#wiki-Invoke_on_binding) from inside a method (using `binding.pry`) the source for the method can be viewed by typing simply `show-source`. No method name is required as the information on the current method is contained in the `Binding` object.
@@ -352,6 +357,7 @@ end
 <a href="#Back_to_top">![Back][top] Back</a>
 
 <a name="Lambdas_and_procs_source">
+
 ### View the source of the Lambdas and Procs
 
 Pry can show source code of any Lambda or Proc object.
@@ -400,6 +406,7 @@ end
 <a href="#Back_to_top">![Back][top] Back</a>
 
 <a name="Arbitrary_objects">
+
 ### View the source of classes of arbitrary objects
 
 It is possible to view a class definition of almost every Ruby object. The exception is empty classes. A class must define at least one method (either an instance method or a class method).
@@ -453,6 +460,7 @@ class Tempfile < DelegateClass(File)
 <a href="#Back_to_top">![Back][top] Back</a>
 
 <a name="All_definitions">
+
 ### View the source of all definitions and monkey-patches of classes or modules
 
 Note that Pry assumes a class is only monkey-patched at most _once_ per file, so will not find multiple monkey-patches in the _same_ file.
