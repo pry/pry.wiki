@@ -19,6 +19,12 @@ Pry ships with a large number of builtin commands to cover common use-cases. Unf
 
 For further explanation of the concepts behind commands, and how to use them, see the page on the [[command system]].
 
+<a name="Where_to_put">
+
+### Where to put your commands
+
+You can type your commands directly in to the Pry interpreter, but if you want to persist them globally, put them in your (.pryrc)[https://github.com/pry/pry/wiki/Pry-rc] file.
+
 <a name="Block_commands">
 
 ### Block commands
