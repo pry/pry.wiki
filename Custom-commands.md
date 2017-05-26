@@ -23,7 +23,7 @@ For further explanation of the concepts behind commands, and how to use them, se
 
 ### Where to put your commands
 
-You can type your commands directly in to the Pry interpreter, but if you want to persist them globally, put them in your (.pryrc)[https://github.com/pry/pry/wiki/Pry-rc] file.
+You can type your commands directly in to the Pry interpreter, but if you want to persist them globally, put them in your [.pryrc](https://github.com/pry/pry/wiki/Pry-rc) file.
 
 <a name="Block_commands">
 
