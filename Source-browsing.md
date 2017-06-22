@@ -22,7 +22,7 @@
 
 One of Pry's killer features is its ability to display source code for methods and classes. Pry does this without relying on any external utilities. Source browsing is an invaluable tool when you are coming to grips with a new code base and it comes into its own when the library you are exploring has little or no documentation.
 
-<a name="Show_method">
+<a name="Show_method"></a>
 ### View method and class source code with show-source
 
 The `show-source` command is capable of showing source code for classes/modules and methods. Simply typing `show-source method_name` will pull the source for the method and display it with syntax highlighting. As a convenience, Pry looks up both instance methods and class methods using this syntax, with priority given to instance methods. 
