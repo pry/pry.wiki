@@ -1,6 +1,7 @@
 # Command system
 
 <a name="Back_to_top">
+
 ### Quick Menu:
 
 * <a href="#Invoking_commands">Invoking commands</a>
@@ -34,6 +35,7 @@ simple example is provided by the [pry-highlight](https://github.com/ConradIrwin
 which adds a single "highlight" command to pretty-print JSON and XML.
 
 <a name="Invoking_commands">
+
 ### Invoking commands
 
 Simply enter the name of the command at the prompt, followed by any arguments
@@ -60,6 +62,7 @@ pry(main)> ;ls
 
 <a href="#Back_to_top">Back to top</a>
 <a name="Help_command">
+
 ### The `help` command
 
 The help command outputs a list of all commands currently defined in Pry, 
@@ -79,6 +82,7 @@ as explained on the [[Live help|Live-help#wiki-Pry_command_docs]] page.
 
 <a href="#Back_to_top">Back to top</a>
 <a name="Command_prefix">
+
 ### The command prefix
 
 As stated above, command evaluation takes precedence over normal Ruby
