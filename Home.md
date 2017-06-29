@@ -1,12 +1,16 @@
 <center>
+
 ![Alt text](https://dl.dropbox.com/u/26521875/pry%20stuff/logo/pry_logo_350.png)
 <br><br><br>
 © John Mair (banisterfiend) 2013
+
 </center>
 <br><br>
 
 <center>
+
 **Please [DONATE](http://www.pledgie.com/campaigns/15899) to the Pry project - Pry was a huge amount of work and every donation received is encouraging and supports Pry's continued development!**<br><br>
+
 </center>
 
 **Overview:**
