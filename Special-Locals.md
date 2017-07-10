@@ -19,6 +19,7 @@ Pry injects a number of local variables into a session. Among them is the famili
 The role of a special local is to streamline the user interface by making useful information readily available to the programmer.
 
 <a name="Last_result">
+
 ### Last result 
 
 **local name**: `_`
@@ -37,6 +38,7 @@ pry(main)> _ + 10
 <a href="#Back_to_top">Back to top</a>
 
 <a name="Last_exception">
+
 ### Last exception 
 
 **local name**: `_ex_`
@@ -64,6 +66,7 @@ pry(main)>
 <a href="#Back_to_top">Back to top</a>
 
 <a name="In_and_out">
+
 ### The input and output cache
 
 **local names**: `_in_` and `_out_`
@@ -104,6 +107,7 @@ thin byzantine face
 <a href="#Back_to_top">Back to top</a>
 
 <a name="Last_file_and_dir">
+
 ### Last file, and last directory 
 
 **local names**: `_file_` and `_dir_`
@@ -136,6 +140,7 @@ pry main:/Users/john/ruby/projects/pry/lib/pry $
 <a href="#Back_to_top">Back to top</a>
 
 <a name="Pry_local">
+
 ### Current Pry instance 
 
 **local name**: `_pry_`
