@@ -1,6 +1,7 @@
 # The Special Locals
 
 <a name="Back_to_top">
+
 ### Quick Menu:
 
 * <a href="#Last_result">Last result</a>
