@@ -18,6 +18,7 @@
 Aside from using Pry as an IRB-alternative it also has the ability to function as a developer console and lightweight debugger. To use Pry in this capacity it must be invoked at runtime in the middle of a running program. This is (as you will see) very easy to do and enables all sorts of interesting possibilities.
 
 <a name="Invoke_on_binding">
+
 ### Invoking on a binding
 
 The standard (and recommended) way to invoke Pry at runtime is to use
@@ -79,6 +80,7 @@ program resumes here.
 <a href="#Back_to_top">Back to top</a>
 
 <a name="Invoke_on_object">
+
 ### Invoking on an object
 
 A Pry session does not have to be invoked on a `Binding`; in fact we
@@ -114,6 +116,7 @@ pry(5)> self + 10
 <a href="#Back_to_top">Back to top</a>
 
 <a name="Customize_session">
+
 ### Customizing your runtime session
 
 As discussed in the [Customization and
@@ -168,6 +171,7 @@ hello John
 <a href="#Back_to_top">Back to top</a>
 
 <a name="Whereami">
+
 ### whereami command
 
 When a runtime session is invoked on a `Binding` the `whereami`
@@ -204,6 +208,7 @@ pry(#<Bacon::Context:0x101136508>)>
 <a href="#Back_to_top">Back to top</a>
 
 <a name="Pry_backtrace">
+
 ### The `pry-backtrace` command
 
 Show the backtrace for the position in the code where Pry was started. This can be used to
@@ -238,6 +243,7 @@ gamma.rb:15:in `<main>'
 <a href="#Back_to_top">Back to top</a>
 
 <a name="Runtime_cases">
+
 ### Runtime use cases
 
 There are a variety of use cases for runtime invocation of a Pry
