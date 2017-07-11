@@ -1,6 +1,7 @@
 # User Input
 
 <a name="Back_to_top">
+
 ### Quick Menu:
 
 * <a href="#Clear_input">Clear the input buffer</a>
@@ -20,6 +21,7 @@
 Unlike some REPLs, where a single mistake can force you to reenter the whole expression, or worse still - get stuck in an endless read loop - Pry has a number of features designed to make entering input a less frustrating experience.
 
 <a name="Clear_input">
+
 ### Clear the input buffer
 
 Sometimes the parsing process can go wrong while entering a multi-line expression, and the read loop will never terminate. Entering the `!` character on a line by itself will clear the input buffer and break out of the read loop. Doing this will enable normal input to resume on the next line. The contents of the input buffer will be lost, however.
@@ -37,6 +39,7 @@ pry(main)>
 <a href="#Back_to_top">![Back][top] Back</a>
 
 <a name="Suppress_output">
+
 ### Suppress evaluation output
 
 Put a `;` at the end of a line to suppress the printing of output. This is useful when doing calculations which generate long output you are not interested in seeing. The `_` variable and the `_out_` list do get updated with the contents of the output, even if it is not printed. You can thus still access the generated results this way for further processing.
@@ -53,6 +56,7 @@ pry(main)>
 <a href="#Back_to_top">![Back][top] Back</a>
 
 <a name="Show_input_buffer">
+
 ### Show the contents of the input buffer
 
 When entering long multi-line expressions it can be useful to see the Ruby code you've entered so far. The `show-input` command will display the contents of the input buffer with syntax highlighting and line numbers. This command can be very useful when combined with the `amend-line` and `play` commands.
@@ -73,6 +77,7 @@ pry(main)*
 <a href="#Back_to_top">![Back][top] Back</a>
 
 <a name="Amend_line">
+
 ### Amend lines of input
 
 When entering multi-line expressions sometimes a mistake may be made on an earlier line. Using amend-line you can specify which line in the input buffer you wish to replace with a corrected version. The syntax for replacing a line is `amend-line N replacement code` where `N` is the number of the line (or range of lines using `A..B` syntax) you wish to replace. The `amend-line` command is usually used in concert with `show-input` command (discussed above).
@@ -106,6 +111,7 @@ it is the preceding line that is amended.
 <a href="#Back_to_top">![Back][top] Back</a>
 
 <a name="Edit_input_buffer">
+
 ### Editing the contents of the input buffer with an editor
 
 When the [`edit`](https://github.com/pry/pry/wiki/Editor-Integration#wiki-Edit_command) command is invoked (with no arguments) in a non-empty
@@ -135,6 +141,7 @@ pry(main)*
 <a href="#Back_to_top">![Back][top] Back</a>
 
 <a name="Replay_history">
+
 ### Replay history
 
 A line (or multiple lines) of Readline history can be replayed by
@@ -447,6 +454,7 @@ directly in Pry.
 <a href="#Back_to_top">![Back][top] Back</a>
 
 <a name="Inp_out_cache">
+
 ### The `_in_` and `_out_` cache
 
 Input expressions and output results are automatically stored in array-like data structures
