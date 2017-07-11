@@ -1,6 +1,7 @@
 # State navigation
 
 <a name="Back_to_top">
+
 ### Quick Menu:
 
 * <a href="#Changing_scope">Changing scope with cd</a>
@@ -21,6 +22,7 @@
 Taking inspiration from the unix command shell, Pry provides commands to make navigating around your program's runtime state both familiar and natural.
 
 <a name="Changing_scope">
+
 ### Changing scope with cd
 
 The `cd` command is used to move into a new object (or scope) inside a Pry session. When inside the new scope it becomes the `self` for the session and all commands and methods will operate on this new self.
@@ -111,6 +113,7 @@ Nesting status:
 <a href="#Back_to_top">Back to the top</a>
 
 <a name="Ls">
+
 ### Learning about your context with the ls command
 
 **Note:** This command has been significantly updated since Pry version 0.9.7. Some of the options below may work differently if you are using an earlier version; it is recommended you upgrade.
@@ -163,6 +166,7 @@ Grit::Repo.self methods: init  init_bare  init_bare_or_open
 <a href="#Back_to_top">Back to the top</a>
 
 <a name="Find_method">
+
 ### Rapidly exploring with the find-method command
 
 The `find-method` command allows you to easily find which method does what. It's very similar to `grep`, but instead of finding files and line-numbers, it finds ruby methods and source code. This is most useful when you're trying to get a feel for how a particular gem or application is structured, as it lets you answer questions such as "which method actually sends this to the client?", and "what's responsible for serialization".
@@ -214,6 +218,7 @@ Pry#show_result:   # Being uber-paranoid here, given that this exception arose b
 <a href="#Back_to_top">Back to the top</a>
 
 <a name="Nested_contexts">
+
 ### Seeing the nested contexts
 
 The `nesting` command displays the currently open contexts and their nesting level.
@@ -234,6 +239,7 @@ pry(Grit::Git::CommandFailed):3>
 <a href="#Back_to_top">Back to the top</a>
 
 <a name="Jump_to_context">
+
 ### Jump to another context
 
 Using the `jump-to` command in concert with the `nesting` command we can identify an earlier context to jump back to; all contexts between the current and the target are exited.
@@ -261,6 +267,7 @@ pry(Grit):1>
 <a href="#Back_to_top">Back to the top</a>
 
 <a name="Switch_to_context">
+
 ### Switch to another context
 
 Unlike the `jump-to` command (discussed above) which exits out of
@@ -302,6 +309,7 @@ pry(Pry::CommandSet::Command):3*
 
 
 <a name="Exit_with_value">
+
 ### Exit a context with a value
 
 Sometimes it can be useful to exit a context with a user-provided value. This is especially useful when Pry is invoked at runtime as the exit value of the Pry session can be used to determine program flow.
@@ -321,6 +329,7 @@ pry(main)>
 <a href="#Back_to_top">Back to the top</a>
 
 <a name="Exit_all">
+
 ### Exit all nested contexts and return to the calling process
 
 The `exit-all` command is normally used when Pry is invoked at runtime by a running program. Entering `exit-all` will break out of all nested contexts and return to the calling process, the program that invoked Pry will then continue its execution. Note that `exit-all` also accepts an optional value argument and will return with this value (as in the case of `exit`).
@@ -337,6 +346,7 @@ pry(Pry::CommandProcessor):2> exit-all 5
 <a href="#Back_to_top">Back to the top</a>
 
 <a name="Exit_program">
+
 ### Exit the program completely
 
 The `exit-program` command ends the current program, including the program that invoked the Pry session. This command is equivalent  to running the Ruby `exit` method which raises the `SystemExit` exception; however history is saved before exit.
@@ -353,6 +363,7 @@ crow:pry john$
 <a href="#Back_to_top">Back to the top</a>
 
 <a name="Control_d_handling"></a>
+
 ### `^D` handling
 
 Pressing `^D` in a REPL loop gives you different behaviour in different cases. In an expression it behaves like `!` command.
