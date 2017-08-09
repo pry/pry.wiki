@@ -41,7 +41,7 @@ For example:
 
 <a href="#Back_to_top">Back to top</a>
 
-<a name="wtf">
+<a name="wtf"></a>
 ### Using the `wtf?` command
 
 As an alternative to using `_ex_.backtrace` you can use the `wtf?` command to display a few lines of the backtrace for the most recent exception. If you want to see more lines, **add more question marks or exclamation marks**.
@@ -251,7 +251,7 @@ Pry.config.exception_whitelist = [SignalError, SystemExit, NoMemoryError]
 
 If you find a class of exception that you think Pry should not catch by default, please open a [bug report](/pry/pry/issues) and let us know.
 
-<a name="Exception_explorer">
+<a name="Exception_explorer"></a>
 ### The pry-rescue plugin
 
 For much more powerful exception handling, look into the [pry-rescue](https://github.com/conradirwin/pry-rescue) plugin.
