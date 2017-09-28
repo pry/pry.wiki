@@ -1,6 +1,7 @@
 # Shell Integration
 
 <a name="Back_to_top">
+
 ### Quick Menu:
 
 * <a href="#Execute_shell_commands">Execute arbitrary shell commands</a>
@@ -61,6 +62,7 @@ pry(main)>
 <a href="#Back_to_top">Back to the top</a>
 
 <a name="Shell_mode">
+
 ### Shell mode
 
 As a further convenience Pry features a `shell-mode` command to incorporate the present working directory into the Pry prompt and bring in (limited at this stage, sorry) file name completion. `shell-mode` makes it easier to make effective use of shell commands. Entering `shell-mode` a second time returns you to the ordinary Pry prompt.
@@ -80,6 +82,7 @@ pry(main)>
 <a href="#Back_to_top">Back to the top</a>
 
 <a name="Cat">
+
 ### The cat command
 
 The standard system `cat` command is accessible via `.cat` (note the preceding '.' indicating a shell command) however Pry also features its own `cat` command invoked simply by `cat` (no `.` prefix).
@@ -154,6 +157,7 @@ From: /Users/john/blah.rb @ line 7
 <a href="#Back_to_top">Back to the top</a>
 
 <a name="File_dir_locals">
+
 ### The \_file\_ and \_dir\_ locals
 
 Some commands such as `show-method`, `show-doc`, `show-source`, `stat` and `cat` update the `_file_` and `_dir_` local variables after they run. These locals are especially useful when interpolated into shell commands. 
@@ -161,6 +165,7 @@ Some commands such as `show-method`, `show-doc`, `show-source`, `stat` and `cat`
 For more information see the [Special locals](https://github.com/pry/pry/wiki/Special-Locals#wiki-Last_file_and_dir) section.
 
 <a name="Gem_cd">
+
 ### The `gem-cd` command
 
 Change the current working directory to the directory of a given gem. Useful when used in conjunction with <a href="#Execute_shell_commands">shell commands</a>.
