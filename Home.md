@@ -2,7 +2,7 @@
 
 ![Alt text](https://dl.dropbox.com/u/26521875/pry%20stuff/logo/pry_logo_350.png)
 <br><br><br>
-© John Mair (banisterfiend) 2013
+© John Mair (banisterfiend) 2017
 
 </center>
 <br><br>
