@@ -1,6 +1,7 @@
 # Editor integration
 
 <a name="Back_to_top">
+
 ### Quick Menu:
 
 * <a href="#Edit_command">Using the `edit` command</a>
@@ -15,6 +16,7 @@
 Pry has a shell-like prompt that can do some things an editor can't (like tab-complete actual methods of an object), but sometimes you'll need to use a traditional editor.
 
 <a name="Edit_command">
+
 ### Using the `edit` command
 
 The `edit` command is used to invoke your <a href="#Set_editor">default editor</a>. This command
@@ -121,6 +123,7 @@ pry(main)> edit -n Grit::Git#apply_patch
 <a href="#Back_to_top">Back to top</a>
 
 <a name="Set_editor">
+
 ### Setting the default editor
 
 As an alternative to invoking an editor through the shell you can also
@@ -152,6 +155,7 @@ _**Note: Pry cannot translate a shell alias into a command because of the way Ru
 <a href="#Back_to_top">Back to top</a>
 
 <a name="Shell_editor">
+
 ### Invoking an editor through the shell
 
 This is the simplest way to start an editor from Pry. As stated in the
