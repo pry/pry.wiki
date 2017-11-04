@@ -112,7 +112,6 @@ Thanks!
 
 **![Reserve](http://img-fotki.yandex.ru/get/6522/98991937.f/0_88d82_58bf4fea_orig) Reserve**
 
-* [Rob Gleeson](https://github.com/robgleeson)
 * [Mon_Ouie](https://github.com/mon-ouie)
 * [Ryan King](https://github.com/rking/)
 
