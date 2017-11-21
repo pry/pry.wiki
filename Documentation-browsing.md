@@ -3,6 +3,7 @@
 ![show-doc](http://img-fotki.yandex.ru/get/5624/98991937.10/0_8ed2e_eac95b26_orig)
 
 <a name="Back_to_top">
+
 ### Quick Menu:
 
 * <a href="#Show_doc">View method and class documentation</a>
@@ -18,6 +19,7 @@
 The ability to retrieve method documentation is very important when learning a new library or code base. And the ability to read documentation in a REPL environment, where you can interact with the methods on live code is particularly useful. Pry does this without relying on any external utilities, it simply extracts what it needs at run-time from the source file. This makes Pry's native documentation viewer potentially more useful than tools such as `ri` as Pry does not rely on docs being pre-generated when a gem is installed.
 
 <a name="Show_doc">
+
 ### View method and class documentation
 
 To retrieve a method or class's documentation use the `show-doc` command. `show-doc` accepts the same options as the [`show-source`](https://github.com/pry/pry/wiki/Source-browsing) command and, like `show-source` extracts what it needs at run-time.
@@ -199,6 +201,7 @@ Reopened.
 <a href="#Back_to_top">![Back][top] Back</a>
 
 <a name="Stat">
+
 ### View basic method information
 
 The `stat` command displays basic information about a method, including: its arity, its owner, its signature (if possible), and its type (i.e whether it's bound or unbound).
@@ -223,6 +226,7 @@ Source Location: Not found.
 <a href="#Back_to_top">![Back][top] Back</a>
 
 <a name="Ri">
+
 ### Access ri documentation
 
 The standard `ri` shell command can be accessed from within a Pry session using exactly the same syntax it has on the command line.
@@ -250,6 +254,7 @@ numeric and on the magnitude of the result.
 <a href="#Back_to_top">![Back][top] Back</a>
 
 <a name="C_doc">
+
 ### View documentation for Ruby Core (C code)
 
 When the <a href="https://github.com/pry/pry-doc">![][external_link] pry-doc</a> plugin is installed (`gem install pry-doc`) the C documentation for Ruby core methods (MRI) become available. As with pure Ruby methods, the `show-doc` command is used to display the documentation.
