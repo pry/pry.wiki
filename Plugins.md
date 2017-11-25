@@ -1,6 +1,7 @@
 # Plugins
 
 <a name="Back_to_top">
+
 ### Quick Menu:
 
 * <a href="#Plugin_what_is">What is a plugin?</a>
@@ -20,6 +21,7 @@ For a list of available plugins check out the [Available Plugins](https://github
 
 
 <a name="Plugin_what_is">
+
 ### What is a plugin?
 
 A valid Pry plugin is a gem that has the `pry-` prefix (such as the
@@ -47,6 +49,7 @@ prompt will be set to `Sample Plugin Prompt>`
 <a href="#Back_to_top">Back to top</a>
 
 <a name="Load_suppress">
+
 ### Loading and suppression (all plugins)
 
 If a Pry plugin is installed (i.e a gem with the `pry-` prefix is installed) it will be
@@ -86,6 +89,7 @@ Pry.config.should_load_plugins = false
 <a href="#Back_to_top">Back to top</a>
 
 <a name="Load_suppress_per_plugin">
+
 ### Loading and suppression (per plugin)
 
 For finer grained control over plugins, individual plugin loading can
@@ -117,6 +121,7 @@ Pry.plugins["doc"].activate!
 <a href="#Back_to_top">Back to top</a>
 
 <a name="Plugin_listing">
+
 ### List installed plugins
 
 Simply invoke the Pry executable with the `--plugins`
