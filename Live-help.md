@@ -1,6 +1,7 @@
 # Live help system
 
 <a name="Back_to_top">
+
 ### Quick Menu:
 
 * <a href="#View_pry_docs">Viewing a Pry method's documentation</a>
@@ -46,6 +47,7 @@ pry(main)>
 <a href="#Back_to_top">Back to top</a>
 
 <a name="Pry_config_docs">
+
 ### Learning about Pry's configuration options
 
 Live help may be particularly useful when learning about Pry's
@@ -82,6 +84,7 @@ pry(main)>
 <a href="#Back_to_top">Back to top</a>
 
 <a name="Pry_command_docs">
+
 ### The `help` command (Pry command documentation)
 
 Pry's commands are not methods and so cannot easily be
