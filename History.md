@@ -243,12 +243,12 @@ pry(main)>
 
 <a name="Hist_exclude">
 
-### The `exclude` option
+### The `exclude-pry` option
 
-The `--exclude` option displays all lines of history except those that
+The `--exclude-pry` option, or `-e`, displays all lines of history except those that
 are Pry commands.
 
-Example: Comparision of `hist` with and without `--exclude`
+Example: Comparision of `hist` with and without `--exclude-pry`
 
 ```
 pry(main)> hist
@@ -259,7 +259,7 @@ pry(main)> hist
 4: puts "testing: 1, 2, 3..."
 5: 1 + 3
 6: hist
-pry(main)> hist --exclude
+pry(main)> hist --exclude-pry
 4: puts "testing: 1, 2, 3..."
 5: 1 + 3
 pry(main)>
