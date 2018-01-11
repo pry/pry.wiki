@@ -1,6 +1,6 @@
 <center>
 
-![Alt text](https://dl.dropbox.com/u/26521875/pry%20stuff/logo/pry_logo_350.png)
+![Alt text](https://www.dropbox.com/s/zp8o63kquby2rln/pry_logo_350.png?raw=1)
 <br><br><br>
 © John Mair (banisterfiend) 2017
 
