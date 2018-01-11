@@ -23,7 +23,7 @@ covered in the material below, just a very significant chunk. For
 basic information on getting started it is recommended you watch the
 [introductory screencast](http://vimeo.com/26391171).
 
-At the moment, the supported versions of Ruby are `1.9.2`, `1.9.3`, `2.1.3`, `2.2.2`, `2.2.3`, `2.3.1`, `2.4, `2.5`, `jruby` and `rbx`. Note that Pry 0.9.X supports Ruby `1.8.7` but Pry 0.10.0+ does not support `1.8.7`.
+At the moment, the supported versions of Ruby are `1.9.2`, `1.9.3`, `2.1.3`, `2.2.2`, `2.2.3`, `2.3.1`, `2.4`, `2.5`, `jruby` and `rbx`. Note that Pry 0.9.X supports Ruby `1.8.7` but Pry 0.10.0+ does not support `1.8.7`.
 
 If you have any problems or queries first check the [FAQ](https://github.com/pry/pry/wiki/FAQ) and if you do not find what you need there [file an issue](http://github.com/pry/pry/issues) or [contact me](http://github.com/banister).
 
