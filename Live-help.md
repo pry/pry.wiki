@@ -17,6 +17,7 @@ self-documenting. To that end, Pry provides commands that yield
 documentation on nearly every aspect of Pry from within the REPL itself.
 
 <a name="View_pry_docs">
+
 ### Viewing a Pry method's documentation
 
 Since Pry is simply Ruby code, all documentation on its methods are
