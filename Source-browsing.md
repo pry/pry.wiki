@@ -9,7 +9,6 @@
 * <a href="#Show_method">View method and class source code</a>
 * <a href="#Show_command">View the source code for Pry commands</a>
 * <a href="#C_source">View source for Ruby Core (MRI C code)</a>
-* <a href="#Rbx_source">View Rubinius core source code</a>
 * <a href="#Current_method_source">View the source of the current method</a>
 * <a href="#Lambdas_and_procs_source">View the source of the Lambdas and Procs</a>
 * <a href="#Arbitrary_objects">View the source of classes of arbitrary objects</a>
@@ -277,41 +276,6 @@ rb_obj_extend(int argc, VALUE *argv, VALUE obj)
     return obj;
 }
 [2] pry(main)>
-```
-
-<a href="#Back_to_top">![Back][top] Back</a>
-
-<a name="Rbx_source">
-
-### View Rubinius core source code
-
-Rubinius is a great platform for Rubyists as nearly everything is implemented in pure Ruby. Pry takes advantage of this and the `show-source` command can display Rubinius core method source almost as easily as the source for standard methods.
-
-Example ([recorded](http://showterm.io/e583707de08b6f3288e17)):
-
-```
-[1] pry(main)> show-source Enumerable#group_by 
-
-From: /opt/rubies/rubinius-2.0.0-rc1/kernel/common/enumerable.rb @ line 274:
-Owner: Enumerable
-Visibility: public
-Number of lines: 15
-
-def group_by
-  return to_enum(:group_by) unless block_given?
-
-  h = {}
-  each do
-    o = Rubinius.single_block_arg
-    key = yield(o)
-    if h.key?(key)
-      h[key] << o
-    else
-      h[key] = [o]
-    end
-  end
-  h
-end
 ```
 
 <a href="#Back_to_top">![Back][top] Back</a>
