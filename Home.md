@@ -38,7 +38,7 @@ Thanks!
 * [Viewing documentation](https://github.com/pry/pry/wiki/Documentation-browsing)
 * [The special locals](https://github.com/pry/pry/wiki/Special-Locals)
 * [Managing history](https://github.com/pry/pry/wiki/History)
-* [The .pryrc file](https://github.com/pry/pry/wiki/Pry-rc)
+* [The pryrc file](https://github.com/pry/pry/wiki/Pry-rc)
 * [Runtime invocation](https://github.com/pry/pry/wiki/Runtime-invocation)
 * [The live help system](https://github.com/pry/pry/wiki/Live-help)
 * [Editor integration](https://github.com/pry/pry/wiki/Editor-integration)
