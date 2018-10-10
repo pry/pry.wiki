@@ -1,39 +1,39 @@
-# The .pryrc file
+# The pryrc file
 
 <a name="Back_to_top">
 
 ### Quick Menu:
 
 * <a href="#Load_suppress">Loading and suppression</a>
-* <a href="#Customize">Customize Pry in your .pryrc</a>
+* <a href="#Customize">Customize Pry in your `pryrc`</a>
 
 [Back to Main Menu](https://github.com/pry/pry/wiki)
 
 ### Overview
 
-The `.pryrc` file is analogous to the `.irbrc` file for IRB.  You can use the `.pryrc` file to customize Pry.
+The `pryrc` file is analogous to the `.irbrc` file for IRB.  You can use the `pryrc` file to customize Pry.
 
-When pry starts, it checks for a `.pryrc` file in your home directory(`~/.pryrc`) and also for a **per-project** `.pryrc` in the current directory(`./.pryrc`). Both files are used if they exist, with the file from your home directory being loaded first.
+When pry starts, it checks for a `pryrc` file in `$XDG_CONFIG_HOME/pry/pryrc` or in your home directory (`~/.pryrc`), and also for a **per-project** `.pryrc` in the current directory(`./.pryrc`). Both files are used if they exist, with the file from your home directory being loaded first.
 
 <a name="Load_suppress">
 
 ### Loading and suppression
 
-The `.pryrc` files are the first files loaded after Pry is initialized but before a session starts.  Notably, the `.pryrc` files are loaded *before* plugins and Readline history are loaded, giving you an opportunity to control these two features.
+The `pryrc` files are the first files loaded after Pry is initialized but before a session starts.  Notably, the `pryrc` files are loaded *before* plugins and Readline history are loaded, giving you an opportunity to control these two features.
 
-Suppression of `.pryrc` from loading:
+Suppression of `pryrc` from loading:
 
-* Command line suppression of `.pryrc`:  Invoke the `pry` executable with the the `-f` switch.
-* Runtime invocation and suppression of `.pryrc`:  Ensure that you set `Pry.config.should_load_rc = false` before starting a session.
+* Command line suppression of `pryrc`:  Invoke the `pry` executable with the the `-f` switch.
+* Runtime invocation and suppression of `pryrc`:  Ensure that you set `Pry.config.should_load_rc = false` before starting a session.
 
-Example: Command line invocation and .pryrc suppression
+Example: Command line invocation and pryrc suppression
 
 ```
 crow:~ john$ pry -f
 pry(main)>
 ```
 
-Example: Runtime invocation and .pryrc suppression
+Example: Runtime invocation and pryrc suppression
 
 ```
 Pry.config.should_load_rc = false
@@ -44,9 +44,9 @@ binding.pry
 
 <a name="Customize">
 
-### Customize Pry in your .pryrc
+### Customize Pry in your pryrc
 
-Nearly every aspect of Pry can be customized in the `.pryrc` file; we can change the prompt, add command aliases, add or delete commands, disable certain plugins, configure Readline history loading, turn off colors and paging, and so on.
+Nearly every aspect of Pry can be customized in the `pryrc` file; we can change the prompt, add command aliases, add or delete commands, disable certain plugins, configure Readline history loading, turn off colors and paging, and so on.
 
 In the example below we
 [`import`](https://github.com/pry/pry/wiki/Command-system#Command_import)
