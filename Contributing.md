@@ -31,7 +31,7 @@ We don't take process too seriously, but ideally you should follow this pattern 
 
 Whenever you write new code for Pry, you should run the tests, to check that you haven't accidentally broken something that used to work. Running the tests should be very easy:
 
-1. Run `rake test` inside the `pry` directory.
+1. Run `rake spec` inside the `pry` directory.
 
 If you don't want to see colourful output then set `NO_PRY_COLORED_BACON` environment variable in your `.zshrc`, `.bashrc` or other configuration file for your favourite shell.
 
