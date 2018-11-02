@@ -158,7 +158,7 @@ end
 ```
 
 However, this plugin has been deprecated in favor of
-<a href="https://github.com/ConradIrwin/pry-rescue">pre-rescue</a>.
+<a href="https://github.com/ConradIrwin/pry-rescue">pry-rescue</a>.
 
 <a href="#Back_to_top">Back to top</a>
 
