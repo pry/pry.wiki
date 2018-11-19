@@ -119,7 +119,7 @@ Ruby versions: 1.9.2+ MRI
 the point a Pry session is started, you can move up the stack through parent frames, examine state, and even evaluate code. Unlike some other debuggers,
 pry-stack_explorer incurs no runtime cost and enables navigation right up the call-stack to the birth of the program. Together with the
 <a href="https://github.com/nixme/pry-nav">pry-nav</a> plugin, it should provide the user with a fairly complete and fast debugging experience in
-Ruby 1.9.2+ MRI. Pry-stack_explorer provides the `show-stack` comand as well as `up` and `down`
+Ruby 1.9.2+ MRI. Pry-stack_explorer provides the `show-stack` command as well as `up` and `down`
 
 ```ruby
 [1] (pry) main: 0> show-stack
