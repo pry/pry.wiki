@@ -19,6 +19,7 @@
 15. <a href="#pry-inline">pry-inline</a> / [code](https://github.com/seikichi/pry-inline)
 16. <a href="#pry-loudmouth">pry-loudmouth</a> / [code](https://github.com/sagotsky/pry-loudmouth)
 17. <a href="#pry-debugger-jruby">pry-debugger-jruby</a> / [code](https://github.com/ivoanjo/pry-debugger-jruby)
+18. <a href="#pry-auto_benching.rb">pry-auto_benching.rb</a> / [code](https://github.com/r-obert/pry-auto_benching.rb)
 
 <a name="pry-byebug">
 <h2>pry-byebug</h2>
@@ -366,6 +367,23 @@ From: y.rb @ line 4 Object#hello:
     3: def hello
  => 4:   puts 'Hello'
     5: end
+```
+
+<a name="pry-auto_benching.rb">
+<h2>pry-auto_benching.rb</h2>
+Author: <a href="https://github.com/r-obert/">r-obert</a>
+Ruby versions: 2.1+ MRI
+
+[pry-auto_benching.rb](https://github.com/r-obert/pry-auto_benching.rb) automates benchmarking in Pry.<br>
+
+```
+[7] pry(main)> sleep 0.2
+=> 0
+[8] 0.2s (main)> Net::HTTP.get_response URI.parse('https://github.com')
+=> #<Net::HTTPOK 200 OK readbody=true>
+[9] 1.34s (main)> Net::HTTP.get_response URI.parse('https://www.ruby-lang.org')
+=> #<Net::HTTPOK 200 OK readbody=true>
+[10] 1.53s (main)>
 ```
 
 <a href="#Back_to_top">Back to top</a>
