@@ -1,5 +1,5 @@
 <a name="Back_to_top">
-[Back to Main Menu](/pry/pry/wiki)
+<a href="/pry/pry/wiki">Back to Main Menu</a>
 
 ### Quick Menu:
 
@@ -31,12 +31,17 @@ Add this line to your gemfile:
 See the [pry-rails](https://github.com/rweng/pry-rails) project page for more information.
 
 <a name="with_gemfile"></a>
-### With Pry in your Gemfile.
+### With Pry in your Gemfile
 
-* Rails2   
+* Rails2
+
+  Run the following to setup pry in Rails 2
   `./script/console --irb=pry`
 
-* Rails3  
+* Rails3
+
+  **If you're using Rails3, the best solution is to also use the pry-rails gem above.**
+
   Add the following as a initializer - it provides you with access to the entire Rails stack, 
   and all the useful Rails3 console helpers. After the initializer is in place, you can go ahead and load the console normally using `rails console`.
 
