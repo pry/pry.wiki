@@ -19,8 +19,8 @@
 15. <a href="#pry-inline">pry-inline</a> / [code](https://github.com/seikichi/pry-inline)
 16. <a href="#pry-loudmouth">pry-loudmouth</a> / [code](https://github.com/sagotsky/pry-loudmouth)
 17. <a href="#pry-debugger-jruby">pry-debugger-jruby</a> / [code](https://github.com/ivoanjo/pry-debugger-jruby)
-18. <a href="#pry-auto_benching.rb">pry-auto_benching.rb</a> / [code](https://github.com/r-obert/pry-auto_benching.rb)
-19. <a href='#pry-send_tweet.rb'>pry-send_tweet.rb</a> / [code](https://github.com/r-obert/pry-send_tweet.rb)
+18. <a href="#pry-auto_benching.rb">pry-auto_benching.rb</a> / [code](https://github.com/r-obert/pry-auto_benching.rb#readme)
+19. <a href='#pry-send_tweet.rb'>pry-send_tweet.rb</a> / [code](https://github.com/r-obert/pry-send_tweet.rb#readme)
 
 <a name="pry-byebug">
 <h2>pry-byebug</h2>
@@ -375,7 +375,7 @@ From: y.rb @ line 4 Object#hello:
 Author: <a href="https://github.com/r-obert/">r-obert</a>
 Ruby versions: 2.1+ MRI
 
-[pry-auto_benching.rb](https://github.com/r-obert/pry-auto_benching.rb) automatically benchmarks input 
+[pry-auto_benching.rb](https://github.com/r-obert/pry-auto_benching.rb#readme) automatically benchmarks input 
 given to Pry.<br>
 
 ```
@@ -393,7 +393,7 @@ given to Pry.<br>
 Author: <a href="https://github.com/r-obert/">r-obert</a>
 Ruby versions: 2.1+ MRI
 
-[pry-send_tweet.rb](https://github.com/r-obert/pry-send_tweet.rb) is a Twitter client integrated 
+[pry-send_tweet.rb](https://github.com/r-obert/pry-send_tweet.rb#readme) is a Twitter client integrated 
 into the Pry REPL.<br>
 
 <a href="#Back_to_top">Back to top</a>
