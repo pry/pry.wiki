@@ -341,7 +341,7 @@ Three parameters are passed into the prompt procs,
 the object that is the target of the session, the current nesting
 level, and a reference to the associated Pry instance. These objects can be used in the prompt, if desired.
 
-**Default value:** `Pry::DEFAULT_PROMPT`
+**Default value:** `Pry::Prompt[:default]`
 
 Example: Using one proc for both main and wait prompts
 
