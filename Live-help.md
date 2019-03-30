@@ -162,6 +162,8 @@ Misc
   gist               Playback a string variable or a method or a file as input.
   pry-version        Show Pry version.
   reload-code        Reload the source file that contains the specified code object.
+                     For example, 'reload-code MyClass' reloads the file that defines
+                     the MyClass class.
   simple-prompt      Toggle the simple prompt.
   toggle-color       Toggle syntax highlighting.
 
