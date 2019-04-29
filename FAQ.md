@@ -15,6 +15,7 @@
 * <a href="#ruby191">Why doesn't Pry work with Ruby 1.9.1?</a>
 * <a href="#disable_pry">How do I stop executing a `binding.pry` call in a loop?</a>
 * <a href="#pager">How do I use other pager than `less`?</a>
+* [How do I use `less` on Windows ?](#windows-less)
 * <a href="#bindingpry">`binding.pry` is a function of the `pry-rails` gem, yeah?</a>
 
 [Back to Main Menu](/pry/pry/wiki)
@@ -377,6 +378,21 @@ Just set the `PAGER` environment variable. For example:
 % PAGER="my-pager" pry
 [1] pry(main)>
 ```
+
+<a href="#user-content-quick-menu">Back to top</a>
+
+### <a id="windows-less">How do I use `less` on Windows?</a>
+
+The default native pager on Windows may not be nice to use over the long term, but
+you can install and run `less` natively on Windows without much fuss.
+
+The easiest way is through the [`chocolatey`](https://chocolateyorg/) package manager. 
+After chocolatey is installed, you can install `less` with the following command from an 
+Administrator terminal:
+
+    choco install less
+ 
+Then start Pry and `less`  will be the default pager. Enjoy :)
 
 <a href="#user-content-quick-menu">Back to top</a>
 
