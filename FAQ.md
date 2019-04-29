@@ -386,7 +386,7 @@ Just set the `PAGER` environment variable. For example:
 The default native pager on Windows may not be nice to use over the long term, but
 you can install and run `less` natively on Windows without much fuss.
 
-The easiest way is through the [`chocolatey`](https://chocolateyorg/) package manager. 
+The easiest way is through the [`chocolatey`](https://chocolatey.org/) package manager. 
 After chocolatey is installed, you can install `less` with the following command from an 
 Administrator terminal:
 
