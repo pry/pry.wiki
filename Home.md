@@ -91,17 +91,13 @@ Thanks!
 
 **![The Pry Core team](http://img-fotki.yandex.ru/get/6622/98991937.f/0_88d83_84540a07_orig) The Pry Core team:**
 
-* [banisterfiend](http://github.com/banister)
-* [cirwin](https://github.com/conradirwin)
-* [ryanf](https://github.com/rwfitzge/)
 * [kyrylo](https://github.com/kyrylo/)
 
 **![Reserve](http://img-fotki.yandex.ru/get/6522/98991937.f/0_88d82_58bf4fea_orig) Reserve**
 
-* [Mon_Ouie](https://github.com/mon-ouie)
-* [Ryan King](https://github.com/rking/)
-
-**Former core team**
-* [r-obert](https://github.com/r-obert/) - `r-obert` works on a Pry fork due to disagreements about future direction of Pry. 
+* [banisterfiend](http://github.com/banister)
+* [cirwin](https://github.com/conradirwin)
+* [ryanf](https://github.com/rwfitzge/)
+* [r-obert](https://github.com/r-obert/)
 
 **![Donate](http://img-fotki.yandex.ru/get/6420/98991937.f/0_88d81_c8e00d37_orig) Don't forget** to [DONATE](http://www.pledgie.com/campaigns/15899) to the Pry project - every donation received is encouraging and supports Pry's continued development! :)
