@@ -99,5 +99,3 @@ Thanks!
 * [cirwin](https://github.com/conradirwin)
 * [ryanf](https://github.com/rwfitzge/)
 * [r-obert](https://github.com/r-obert/)
-
-**![Donate](http://img-fotki.yandex.ru/get/6420/98991937.f/0_88d81_c8e00d37_orig) Don't forget** to [DONATE](http://www.pledgie.com/campaigns/15899) to the Pry project - every donation received is encouraging and supports Pry's continued development! :)
