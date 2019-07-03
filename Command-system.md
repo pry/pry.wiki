@@ -106,13 +106,13 @@ locals: _  __  _dir_  _ex_  _file_  _in_  _out_  _pry_  ls
 22
 ```
 
-As a broader solution, you can set a [[`Pry.config.command_prefix`|Customization-and-configuration#wiki-Config_prefix]], which is a short string that must be prepended before a command to further disambiguate it from actual Ruby code.
+As a broader solution, you can set a [`Pry.config.command_prefix`](Customization-and-configuration#wiki-Config_prefix), which is a short string that must be prepended before a command to further disambiguate it from actual Ruby code.
 
-Note that two commands ignore this prefix for convenience: [[shell
-commands|Shell-integration#wiki-Execute_shell_commands]]
-(strings prefixed by a `.`) and the [['clear input
+Note that two commands ignore this prefix for convenience: [shell
+commands](Shell-integration#wiki-Execute_shell_commands)
+(strings prefixed by a `.`) and the ['clear input
 buffer'
-command|User-Input#wiki-Clear_input]] (`!`).
+command](User-Input#wiki-Clear_input) (`!`).
 
 The `Pry.config.command_prefix` option defaults to `""` (no prefix).
 
@@ -174,7 +174,7 @@ class Pry
 <a name="Custom_commands">
 ### Custom commands
 
-It is of course possible to add commands to Pry itself, either at runtime or in your [[~/.pryrc|Pry-rc]],
+It is of course possible to add commands to Pry itself, either at runtime or in your [~/.pryrc](Pry-rc),
 for a full guide to the various possibilities, see the [[custom commands]] page. To whet your appetite,
 here are some simple examples:
 
