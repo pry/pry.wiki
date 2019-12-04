@@ -192,7 +192,7 @@ Pry history. It has three sub-properties:
 * `Pry.config.history.should_load` is a boolean option, it defaults to `true`
 * `Pry.config.history.file` is a string option, it defaults to `~/.pry_history`
 
-More detailed information on Pry history can be found in the [history section](https://github.com/pry/pry/wiki/History)
+More detailed information on Pry history can be found in the [history section](/pry/pry/wiki/History)
 
 Example: Change the history file to `~/.irb_history`
 
@@ -622,7 +622,7 @@ Exec String              | `exec_string`             | A line of code to execute
 Extra Sticky Locals      | `extra_sticky_locals`     | Hash of objects that persist between all bindings in a session. Defaults to `{}`.
 File Completions         | `file_completions`        | Object used to generate possible file name completions. Defaults to `proc { Dir["."] }`.
 Gist Command Config      | `gist`                    | Config for the `gist` command. Defaults to `{ :inspecter => proc(&:pretty_inspect) }`.
-History                  | `history`                 | Configuration object of [history-related configurations][Pry Wiki - Customization and configuration - History].
+History                  | `history`                 | Configuration object of [history-related configurations](/pry/pry/wiki/History).
 Hooks Object             | `hooks`                   | Object tracking the callbacks registered for each hook event. Defaults to `Pry::DEFAULT_HOOKS`.
 Indent Correction        | `correct_indent`          | Boolean determining whether correcting of indenting will occur. Defaults to `true`.
 Input Object             | `input`                   | The object from which Pry retrieves lines of input. Defaults to `Readline`.
