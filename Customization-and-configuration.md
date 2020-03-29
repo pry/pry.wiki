@@ -327,19 +327,20 @@ _pry_.config.memory_size = 300
 
 ### The prompt
 
-**Note: The list-prompt and change-prompt commands can be used as an alternative to directly
+**Note: The change-prompt command can be used as an alternative to directly
 changing the configuration object while in a repl session**
 
 `Pry.config.prompt` is an option determining the prompt displayed to
 the user when awaiting input.
 
-Pry can accept two prompt-types for every prompt; the 'main prompt' and the 'wait prompt'. The main prompt is always used for the first line of input; the wait prompt is used in multi-line input to indicate that the current expression is incomplete and more lines of input are required.
+Pry can accept two prompt-types for every prompt - the 'main prompt' and the 'wait prompt'. The main prompt is always used for the first line of input; the wait prompt is used in multi-line input to indicate that the current expression is incomplete and more lines of input are required.
 
-A valid Pry prompt is either a single Proc object or a two element array of Proc objects. When an array is used the first element is the 'main prompt' and the last element is the 'wait prompt'. When a single Proc object is used it will be used for both the main prompt and the wait prompt.
+A valid Pry prompt is a `Pry::Prompt` object. This object should be instantiated with a name, description, and an array of either a single Proc object or two Proc objects. When two Procs are provided the first is the 'main prompt' and the last is the 'wait prompt'. When a single Proc object is used it will be used for both the main prompt and the wait prompt.
 
-Three parameters are passed into the prompt procs,
-the object that is the target of the session, the current nesting
-level, and a reference to the associated Pry instance. These objects can be used in the prompt, if desired.
+Three parameters are passed into the prompt procs and can be used in the prompt if desired:
+1. the object that is the target of the session
+2. the current nesting level
+3. a reference to the associated Pry instance
 
 **Default value:** `Pry::Prompt[:default]`
 
@@ -347,28 +348,51 @@ Example: Using one proc for both main and wait prompts
 
 Permanently (in a .pryrc file)
 ```ruby
-Pry.config.prompt = proc { |obj, nest_level, _| "#{obj}:#{nest_level}> " }
+Pry.config.prompt = Pry::Prompt.new(
+  "custom",
+  "my custom prompt",
+  [proc { |obj, nest_level, _| "#{obj}:#{nest_level}> " }]
+)
 ```
 Temporarily (in a repl session)
 ```ruby
-_pry_.config.prompt = proc { |obj, nest_level, _| "#{obj}:#{nest_level}> " }
+pry_instance.prompt = Pry::Prompt.new(
+  "custom",
+  "my custom prompt",
+  [proc { |obj, nest_level, _| "#{obj}:#{nest_level}> " }]
+)
 ```
 
 Example: Alternatively, provide two procs; one for main and one for wait
 
 Permanently (in a .pryrc file)
 ```ruby
-Pry.config.prompt = [ proc { "ENTER INPUT> " }, proc { "MORE INPUT REQUIRED!*" }]
+Pry.config.prompt = Pry::Prompt.new(
+  "custom",
+  "my custom prompt",
+  [ proc { "ENTER INPUT> " }, proc { "MORE INPUT REQUIRED!*" }]
+)
 ```
 Temporarily (in a repl session)
 ```ruby
-_pry_.config.prompt = [ proc { "ENTER INPUT> " }, proc { "MORE INPUT REQUIRED!*" }]
+pry_instance.prompt = Pry::Prompt.new(
+  "custom",
+  "my custom prompt",
+  [ proc { "ENTER INPUT> " }, proc { "MORE INPUT REQUIRED!*" }]
+)
 ```
 
 Example: Overriding the default at instantiation
 
 ```ruby
-Pry.start binding, :prompt => [proc { "ENTER INPUT> " }, proc { "MORE INPUT REQUIRED!*" }]
+Pry.start(
+  binding,
+  :prompt => Pry::Prompt.new(
+    "custom",
+    "my custom prompt",
+    [ proc { "ENTER INPUT> " }, proc { "MORE INPUT REQUIRED!*" }]
+  )
+)
 ```
 
 <a href="#Back_to_top">Back to top</a>
