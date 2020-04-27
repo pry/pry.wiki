@@ -32,7 +32,7 @@ view, and replay history, among other things.
 ### The history file
 
 As stated in the <a href="https://github.com/pry/pry/wiki/Customization-and-configuration#Config_history">customization</a> section
-the `Pry.config.history.file` option can be used to set the history
+the `Pry.config.history_file` option can be used to set the history
 file - the file where history is saved to and loaded from.
 
 Note that because both the [.pryrc file](https://github.com/pry/pry/wiki/Pry-rc)
@@ -45,7 +45,7 @@ The default history file is `~/.pry_history`
 Example: Use irb's history file instead
 
 ```ruby
-Pry.config.history.file = "~/.irb_history"
+Pry.config.history_file = "~/.irb_history"
 ```
 
 <a href="#Back_to_top">Back to top</a>
