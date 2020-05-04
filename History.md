@@ -54,7 +54,7 @@ Pry.config.history_file = "~/.irb_history"
 
 ### Loading history
 
-The `Pry.config.history.should_load` option determines whether history
+The `Pry.config.history_load` option determines whether history
 will be loaded from the history file when
 a Pry session starts. This option can be modified in any of the places
 given in the <a href="#History_file">history file</a> section,
@@ -68,7 +68,7 @@ The default value is `true`
 Example: Disable history loading
 
 ```ruby
-Pry.config.history.should_load = false
+Pry.config.history_load = false
 ```
 
 <a href="#Back_to_top">Back to top</a>
@@ -77,7 +77,7 @@ Pry.config.history.should_load = false
 
 ### Saving history
 
-The `Pry.config.history.should_save` option determines whether history
+The `Pry.config.history_save` option determines whether history
 will be saved to the history file when
 a Pry session ends. This option can be modified in any of the places
 given in the <a href="#History_file">history file</a> section,
@@ -88,7 +88,7 @@ The default value is `true`
 Example: Disable history saving
 
 ```ruby
-Pry.config.history.should_save = false
+Pry.config.history_save = false
 ```
 
 <a href="#Back_to_top">Back to top</a>
