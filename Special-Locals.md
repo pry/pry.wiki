@@ -143,18 +143,20 @@ pry main:/Users/john/ruby/projects/pry/lib/pry $
 
 ### Current Pry instance 
 
-**local name**: `_pry_`
+**local name**: `pry_instance`
 
-The `_pry_` local stores a reference to the `Pry` instance managing the current session. By interacting with this instance we can introspect on the machinery behind the REPL itself and further configure/customize our session at runtime. See the [Customization and configuration](https://github.com/pry/pry/wiki/Customization-and-configuration#wiki-Config_runtime) section for more information.
+The `pry_instance ` local stores a reference to the `Pry` instance managing the current session. By interacting with this instance we can introspect on the machinery behind the REPL itself and further configure/customize our session at runtime. See the [Customization and configuration](https://github.com/pry/pry/wiki/Customization-and-configuration#wiki-Config_runtime) section for more information.
 
 Example:
 
 ```
-pry(main)> _pry_.prompt = proc { "> " };
+pry(main)> pry_instance.prompt = proc { "> " };
 > puts "look at my new prompt!"
 look at my new prompt!
 => nil
 > 
 ```
+
+Prior to [v0.13.0](https://github.com/pry/pry/blob/master/CHANGELOG.md#v0130-march-21-2020) this local was named `_pry_`.
 
 <a href="#Back_to_top">Back to top</a>
