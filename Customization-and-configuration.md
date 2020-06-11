@@ -47,11 +47,11 @@ specific Pry instances can override. See <a href="#Config_per_instance">Per-inst
 `Pry.config` provides a default for all Pry instances. It is typically used in a
 `.pryrc` file to change the default behaviour of Pry. After a Pry repl session has
 started it will inherit its defaults from `Pry.config` but use its own local
-configuration object that you can access through `_pry_.config` in a repl session.
+configuration object that you can access through `pry_instance.config` in a repl session.
 
-To change configuration settings in a repl session you should use `_pry_.config`
+To change configuration settings in a repl session you should use `pry_instance.config`
 instead of `Pry.config` or your changes might not be seen by Pry commands as
-they read values from `_pry_.config` instead of going directly through `Pry.config`.
+they read values from `pry_instance.config` instead of going directly through `Pry.config`.
 
 <a href="#Back_to_top">Back to top</a>
 
@@ -77,7 +77,7 @@ Pry.config.color = false
 
 Temporarily (in a repl session)
 ```ruby
-_pry_.config.color = false
+pry_instance.config.color = false
 ```
 
 <a href="#Back_to_top">Back to top</a>
@@ -106,7 +106,7 @@ Pry.config.pager = false
 ```
 Temporarily (in a repl session)
 ```ruby
-_pry_.config.pager = false
+pry_instance.config.pager = false
 ```
 
 <a href="#Back_to_top">Back to top</a>
@@ -127,7 +127,7 @@ Pry.config.auto_indent = false
 ```
 Temporarily (in a repl session)
 ```ruby
-_pry_.config.auto_indent = false
+pry_instance.config.auto_indent = false
 ```
 
 <a href="#Back_to_top">Back to top</a>
@@ -152,7 +152,7 @@ Pry.config.correct_indent = false
 ```
 Temporarily (in a repl session)
 ```ruby
-_pry_.config.correct_indent = false
+pry_instance.config.correct_indent = false
 ```
 <a href="#Back_to_top">Back to top</a>
 
@@ -176,7 +176,7 @@ Pry.config.command_prefix = "%"
 ```
 Temporarily (in a repl session)
 ```ruby
-_pry_.config.command_prefix = "%"
+pry_instance.config.command_prefix = "%"
 ```
 
 <a href="#Back_to_top">Back to top</a>
@@ -202,7 +202,7 @@ Pry.config.history.file = "~/.irb_history"
 ```
 Temporarily (in a repl session)
 ```ruby
-_pry_.config.history.file = "~/.irb_history"
+pry_instance.config.history.file = "~/.irb_history"
 ```
 
 Example: Put the history file in the current directory, for a separate history per-project:
@@ -213,7 +213,7 @@ Pry.config.history.file = ".pry_history"
 ```
 Temporarily (in a repl session)
 ```ruby
-_pry_.config.history.file = ".pry_history"
+pry_instance.config.history.file = ".pry_history"
 ```
 
 <a href="#Back_to_top">Back to top</a>
@@ -239,7 +239,7 @@ Pry.config.editor = "emacsclient"
 ```
 Temporarily (in a repl session)
 ```ruby
-_pry_.config.editor = "emacsclient"
+pry_instance.config.editor = "emacsclient"
 ```
 
 Example: Setting a proc
@@ -250,7 +250,7 @@ Pry.config.editor = proc { |file, line| "emacsclient +#{line} #{file}" }
 ```
 Temporarily (in a repl session)
 ```ruby
-_pry_.config.editor = proc { |file, line| "emacsclient +#{line} #{file}" }
+pry_instance.config.editor = proc { |file, line| "emacsclient +#{line} #{file}" }
 ```
 
 <a href="#Back_to_top">Back to top</a>
@@ -318,7 +318,7 @@ Pry.config.memory_size = 300
 ```
 Temporarily (in a repl session)
 ```ruby
-_pry_.config.memory_size = 300
+pry_instance.config.memory_size = 300
 ```
 
 <a href="#Back_to_top">Back to top</a>
@@ -413,7 +413,7 @@ Pry.config.prompt_name = File.basename(Dir.pwd)
 ```
 Temporarily (in a repl session)
 ```ruby
-_pry_.config.prompt_name = File.basename(Dir.pwd)
+pry_instance.config.prompt_name = File.basename(Dir.pwd)
 ```
 
 Example: Setting the prompt name to whatever you want.
@@ -424,7 +424,7 @@ Pry.config.prompt_name = 'my_project_name'
 ```
 Temporarily (in a repl session)
 ```ruby
-_pry_.config.prompt_name = 'my_project_name'
+pry_instance.config.prompt_name = 'my_project_name'
 ```
 
 <a name="Config_input">
@@ -510,7 +510,7 @@ Pry.config.print = proc { |output, value| output.puts "=> #{value.inspect}" }
 
 Temporarily (in a repl session)
 ```ruby
-_pry_.config.print = proc { |output,value| output.puts "=> #{value.inspect}" }
+pry_instance.config.print = proc { |output,value| output.puts "=> #{value.inspect}" }
 ```
 
 Example: Overriding the default at instantiation
@@ -606,19 +606,19 @@ Pry.start binding, :commands => Pry::ExtendedCommands::Experimental
 
 Inside a Pry session there is a [special \_pry\_ local variable](https://github.com/pry/pry/wiki/Special-Locals#wiki-Pry_local) which
 represents the Pry instance managing the current session. We can
-simply assign to the relevant accessor on the `_pry_.config` object to
+simply assign to the relevant accessor on the `pry_instance.config` object to
 change the option we want.
 
 Example: Change the prompt at runtime
 
 ```ruby
-_pry_.prompt = proc { "> " }
+pry_instance.prompt = proc { "> " }
 ```
 
 Example: Change the input object at runtime
 
 ```ruby
-_pry_.input = StringIO.new("ls")
+pry_instance.input = StringIO.new("ls")
 ```
 
 <a href="#Back_to_top">Back to top</a>
@@ -661,7 +661,7 @@ Print Object             | `print`                   | The object responsible fo
 Prompt                   | `prompt`                  | A Proc or an Array of two Procs that will be used to determine the prompt. [Read more][Pry Wiki - Customization and configuration - The Prompt].
 Prompt Name              | `prompt_name`             | String that prefixes the prompt. Defaults to `pry`.
 Prompt Safe Objects      | `prompt_safe_objects`     | Collection of objects that are safe to display with `#inspect`. Defaults to `[String, Numeric, Symbol, nil, true, false]`.
-Pry Doc Presence         | `has_pry_doc`             | Boolean indicating whether `pry-doc` plugin has been loaded. Defaults to `nil`.
+Pry Doc Presence         | `haspry_instancedoc`             | Boolean indicating whether `pry-doc` plugin has been loaded. Defaults to `nil`.
 RC-file Loading          | `should_load_rc`          | Boolean determining whether `.pryrc` files should be load. Defaults to `true`.
 Required Libraries       | `requires`                | Collection of libraries that should be required by Pry. Defaults to `[]`.
 Required Library Loading | `should_load_requires`    | Boolean determining whether required libraries should be loaded. Defaults to `true`.
