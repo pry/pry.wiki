@@ -145,7 +145,7 @@ pry main:/Users/john/ruby/projects/pry/lib/pry $
 
 **local name**: `pry_instance`
 
-The `pry_instance ` local stores a reference to the `Pry` instance managing the current session. By interacting with this instance we can introspect on the machinery behind the REPL itself and further configure/customize our session at runtime. See the [Customization and configuration](https://github.com/pry/pry/wiki/Customization-and-configuration#wiki-Config_runtime) section for more information.
+The `pry_instance` local stores a reference to the `Pry` instance managing the current session. By interacting with this instance we can introspect on the machinery behind the REPL itself and further configure/customize our session at runtime. See the [Customization and configuration](https://github.com/pry/pry/wiki/Customization-and-configuration#wiki-Config_runtime) section for more information.
 
 Example:
 
