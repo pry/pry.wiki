@@ -242,10 +242,10 @@ Pry::Commands.create_command /wtf([?!]*)/ do
   command_options :listing => "wtf?!"
 
   def process
-    raise Pry::CommandError, "No most-recent exception" unless _pry_.last_exception
+    raise Pry::CommandError, "No most-recent exception" unless pry_instance.last_exception
     number_of_lines = [captures[0].size, 0.5].max * 10
-    output.puts _pry_.last_exception
-    output.puts _pry_.last_exception.backtrace.first(number_of_lines)
+    output.puts pry_instance.last_exception
+    output.puts pry_instance.last_exception.backtrace.first(number_of_lines)
   end
 end
 ```
@@ -291,7 +291,7 @@ All commands can access a few special methods, in addition to those added to the
 
 #### Pry context
 
-* `_pry_` — The current instance of Pry that's running.
+* `pry_instance` — The current instance of Pry that's running.
 * `target` — The binding that is currently being Pry'd. Most useful for `target.eval`, which lets you eval code as though you were the user.
 * `target_self` — A short-cut for `target.eval('self')`
 * `eval_string` — The cumulative lines of input for multi-line input. Modifying this modifies the input buffer (used by commands such as `amend-line`)
