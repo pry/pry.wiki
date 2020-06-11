@@ -661,7 +661,7 @@ Print Object             | `print`                   | The object responsible fo
 Prompt                   | `prompt`                  | A Proc or an Array of two Procs that will be used to determine the prompt. [Read more][Pry Wiki - Customization and configuration - The Prompt].
 Prompt Name              | `prompt_name`             | String that prefixes the prompt. Defaults to `pry`.
 Prompt Safe Objects      | `prompt_safe_objects`     | Collection of objects that are safe to display with `#inspect`. Defaults to `[String, Numeric, Symbol, nil, true, false]`.
-Pry Doc Presence         | `haspry_instancedoc`             | Boolean indicating whether `pry-doc` plugin has been loaded. Defaults to `nil`.
+Pry Doc Presence         | `has_pry_doc`             | Boolean indicating whether `pry-doc` plugin has been loaded. Defaults to `nil`.
 RC-file Loading          | `should_load_rc`          | Boolean determining whether `.pryrc` files should be load. Defaults to `true`.
 Required Libraries       | `requires`                | Collection of libraries that should be required by Pry. Defaults to `[]`.
 Required Library Loading | `should_load_requires`    | Boolean determining whether required libraries should be loaded. Defaults to `true`.
