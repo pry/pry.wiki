@@ -188,9 +188,9 @@ pry_instance.config.command_prefix = "%"
 `Pry.config.history` is an option determining various properties of
 Pry history. It has three sub-properties:
 
-* `Pry.config.history.should_save` is a boolean option, it defaults to `true`
-* `Pry.config.history.should_load` is a boolean option, it defaults to `true`
-* `Pry.config.history.file` is a string option, it defaults to `~/.pry_history`
+* `Pry.config.history_save` is a boolean option, it defaults to `true`
+* `Pry.config.history_load` is a boolean option, it defaults to `true`
+* `Pry.config.history_file` is a string option, it defaults to `~/.pry_history`
 
 More detailed information on Pry history can be found in the [history section](/pry/pry/wiki/History)
 
@@ -198,22 +198,22 @@ Example: Change the history file to `~/.irb_history`
 
 Permanently (in a .pryrc file)
 ```ruby
-Pry.config.history.file = "~/.irb_history"
+Pry.config.history_file = "~/.irb_history"
 ```
 Temporarily (in a repl session)
 ```ruby
-pry_instance.config.history.file = "~/.irb_history"
+pry_instance.config.history_file = "~/.irb_history"
 ```
 
 Example: Put the history file in the current directory, for a separate history per-project:
 
 Permanently (in a .pryrc file)
 ```ruby
-Pry.config.history.file = ".pry_history"
+Pry.config.history_file = ".pry_history"
 ```
 Temporarily (in a repl session)
 ```ruby
-pry_instance.config.history.file = ".pry_history"
+pry_instance.config.history_file = ".pry_history"
 ```
 
 <a href="#Back_to_top">Back to top</a>
