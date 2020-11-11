@@ -351,7 +351,7 @@ character whenever the session begins.
 Author: <a href="https://github.com/ivoanjo/">ivoanjo</a>
 Ruby versions: JRuby 9.1.3.0+ 
 
-Pry debugging gem with JRuby support. Similarly <a href="#pry-byebug">pry-byebug</a> above, it adds the `next` ,`step`, `finish` and `continue` commands to Pry for stepping through your program's code and the `break` command to set breakpoints.
+[pry-debugger-jruby](https://gitlab.com/ivoanjo/pry-debugger-jruby) is a Pry debugging gem with JRuby support. Similarly to <a href="#pry-byebug">pry-byebug</a> above, it adds the `next` ,`step`, `finish` and `continue` commands to Pry for stepping through your program's code and the `break` command to set breakpoints.
 
 ```ruby
     3: def hello
