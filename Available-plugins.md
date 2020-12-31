@@ -16,7 +16,6 @@
 15. <a href="#pry-inline">pry-inline</a> / [code](https://github.com/seikichi/pry-inline)
 16. <a href="#pry-loudmouth">pry-loudmouth</a> / [code](https://github.com/sagotsky/pry-loudmouth)
 17. <a href="#pry-debugger-jruby">pry-debugger-jruby</a> / [code](https://github.com/ivoanjo/pry-debugger-jruby)
-18. <a href="#pry-auto_benching">pry-auto_benching</a> / [code](https://github.com/estum/pry-auto_benching)
 
 #### Currently functional only on a fork
 1. <a href="#pry-coolline">pry-coolline</a> / [code](https://github.com/pry/pry-coolline) [issue](https://github.com/pry/pry-coolline/issues/36#issuecomment-639927104) [working fork](https://github.com/owst/pry-coolline/tree/support_new_pry_config_api)
@@ -25,6 +24,8 @@
 1. pry-nav / [code](https://github.com/nixme/pry-nav) [issue](https://github.com/nixme/pry-nav/issues/35)
 8. <a href="#pry-syntax-hacks">pry-syntax-hacks</a> / [code](https://github.com/ConradIrwin/pry-syntax-hacks) [issue](https://github.com/ConradIrwin/pry-syntax-hacks/issues/3)
 14. <a href="#pry-state">pry-state</a> / [code](https://github.com/SudhagarS/pry-state) [issue](https://github.com/SudhagarS/pry-state/issues/16)
+18. <a href="#pry-auto_benching">pry-auto_benching</a> / [code](https://github.com/estum/pry-auto_benching) [issue](https://github.com/estum/pry-auto_benching/issues/1)
+
 
 <a name="pry-byebug">
 <h2>pry-byebug</h2>
