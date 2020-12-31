@@ -19,7 +19,7 @@
 15. <a href="#pry-inline">pry-inline</a> / [code](https://github.com/seikichi/pry-inline)
 16. <a href="#pry-loudmouth">pry-loudmouth</a> / [code](https://github.com/sagotsky/pry-loudmouth)
 17. <a href="#pry-debugger-jruby">pry-debugger-jruby</a> / [code](https://github.com/ivoanjo/pry-debugger-jruby)
-18. <a href="#pry-auto_benching.rb">pry-auto_benching</a> / [code](https://github.com/estum/pry-auto_benching)
+18. <a href="#pry-auto_benching">pry-auto_benching</a> / [code](https://github.com/estum/pry-auto_benching)
 
 <a name="pry-byebug">
 <h2>pry-byebug</h2>
