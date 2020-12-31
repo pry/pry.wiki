@@ -3,23 +3,28 @@
 ### Quick Menu:
 
 1. <a href="#pry-byebug">pry-byebug</a> / [code](https://github.com/deivid-rodriguez/pry-byebug)
-2. <a href="#pry-coolline">pry-coolline</a> / [code](https://github.com/pry/pry-coolline)
 3. <a href="#pry-remote">pry-remote</a> / [code](https://github.com/mon-ouie/pry-remote)
 4. <a href="#pry-remote-em">pry-remote-em</a> / [code](https://github.com/simulacre/pry-remote-em)
 5. <a href="#pry-stack_explorer">pry-stack_explorer</a> / [code](https://github.com/pry/pry-stack_explorer)
 6. <a href="#pry-exception_explorer">pry-exception_explorer</a> / [code](https://github.com/pry/pry-exception_explorer)
 7. <a href="#pry-vterm_aliases">pry-vterm_aliases</a> / [code](https://github.com/envygeeks/pry-vterm_aliases)
-8. <a href="#pry-syntax-hacks">pry-syntax-hacks</a> / [code](https://github.com/ConradIrwin/pry-syntax-hacks)
 9. <a href="#pry-em">pry-em</a> / [code](https://github.com/ConradIrwin/pry-em)
 10. <a href="#pry-theme">pry-theme</a> / [code](https://github.com/kyrylo/pry-theme)
 11. <a href="#pry-toys">pry-toys</a> / [code](https://github.com/ariabov/pry-toys)
 12. <a href="#pry-macro">pry-macro</a> / [code](https://github.com/baweaver/pry-macro)
 13. <a href="#pry-debugger">pry-debugger</a> / [code](https://github.com/nixme/pry-debugger)
-14. <a href="#pry-state">pry-state</a> / [code](https://github.com/SudhagarS/pry-state)
 15. <a href="#pry-inline">pry-inline</a> / [code](https://github.com/seikichi/pry-inline)
 16. <a href="#pry-loudmouth">pry-loudmouth</a> / [code](https://github.com/sagotsky/pry-loudmouth)
 17. <a href="#pry-debugger-jruby">pry-debugger-jruby</a> / [code](https://github.com/ivoanjo/pry-debugger-jruby)
 18. <a href="#pry-auto_benching">pry-auto_benching</a> / [code](https://github.com/estum/pry-auto_benching)
+
+#### Currently functional only on a fork
+2. <a href="#pry-coolline">pry-coolline</a> / [code](https://github.com/pry/pry-coolline) [issue](https://github.com/pry/pry-coolline/issues/36#issuecomment-639927104) [working fork](https://github.com/owst/pry-coolline/tree/support_new_pry_config_api)
+
+#### Currently non-functional
+1. pry-nav / [code](https://github.com/nixme/pry-nav) [issue](https://github.com/nixme/pry-nav/issues/35)
+8. <a href="#pry-syntax-hacks">pry-syntax-hacks</a> / [code](https://github.com/ConradIrwin/pry-syntax-hacks) [issue](https://github.com/ConradIrwin/pry-syntax-hacks/issues/3)
+14. <a href="#pry-state">pry-state</a> / [code](https://github.com/SudhagarS/pry-state) [issue](https://github.com/SudhagarS/pry-state/issues/16)
 
 <a name="pry-byebug">
 <h2>pry-byebug</h2>
