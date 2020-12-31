@@ -19,8 +19,7 @@
 15. <a href="#pry-inline">pry-inline</a> / [code](https://github.com/seikichi/pry-inline)
 16. <a href="#pry-loudmouth">pry-loudmouth</a> / [code](https://github.com/sagotsky/pry-loudmouth)
 17. <a href="#pry-debugger-jruby">pry-debugger-jruby</a> / [code](https://github.com/ivoanjo/pry-debugger-jruby)
-18. <a href="#pry-auto_benching.rb">pry-auto_benching.rb</a> / [code](https://github.com/r-obert/pry-auto_benching.rb#readme)
-19. <a href='#pry-send_tweet.rb'>pry-send_tweet.rb</a> / [code](https://github.com/r-obert/pry-send_tweet.rb#readme)
+18. <a href="#pry-auto_benching.rb">pry-auto_benching</a> / [code](https://github.com/estum/pry-auto_benching)
 
 <a name="pry-byebug">
 <h2>pry-byebug</h2>
@@ -370,12 +369,12 @@ From: y.rb @ line 4 Object#hello:
     5: end
 ```
 
-<a name="pry-auto_benching.rb">
-<h2>pry-auto_benching.rb</h2>
-Author: <a href="https://github.com/r-obert/">r-obert</a>
+<a name="pry-auto_benching">
+<h2>pry-auto_benching</h2>
+Author: <a href="https://github.com/r-obert/">r-obert</a>; resurrected by <a href="https://github.com/estum/">estum</a>
 Ruby versions: 2.1+ MRI
 
-[pry-auto_benching.rb](https://github.com/r-obert/pry-auto_benching.rb#readme) automatically benchmarks input 
+[pry-auto_benching.rb](https://github.com/estum/pry-auto_benching) automatically benchmarks input 
 given to Pry.<br>
 
 ```
@@ -387,13 +386,5 @@ given to Pry.<br>
 => #<Net::HTTPOK 200 OK readbody=true>
 [10] 1.53s (main)>
 ```
-
-<a name="pry-send_tweet.rb">
-<h2>pry-send_tweet.rb</h2>
-Author: <a href="https://github.com/r-obert/">r-obert</a>
-Ruby versions: 2.1+ MRI
-
-[pry-send_tweet.rb](https://github.com/r-obert/pry-send_tweet.rb#readme) is a Twitter client integrated 
-into the Pry REPL.<br>
 
 <a href="#Back_to_top">Back to top</a>
