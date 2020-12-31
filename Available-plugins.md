@@ -19,7 +19,7 @@
 18. <a href="#pry-auto_benching">pry-auto_benching</a> / [code](https://github.com/estum/pry-auto_benching)
 
 #### Currently functional only on a fork
-2. <a href="#pry-coolline">pry-coolline</a> / [code](https://github.com/pry/pry-coolline) [issue](https://github.com/pry/pry-coolline/issues/36#issuecomment-639927104) [working fork](https://github.com/owst/pry-coolline/tree/support_new_pry_config_api)
+1. <a href="#pry-coolline">pry-coolline</a> / [code](https://github.com/pry/pry-coolline) [issue](https://github.com/pry/pry-coolline/issues/36#issuecomment-639927104) [working fork](https://github.com/owst/pry-coolline/tree/support_new_pry_config_api)
 
 #### Currently non-functional
 1. pry-nav / [code](https://github.com/nixme/pry-nav) [issue](https://github.com/nixme/pry-nav/issues/35)
