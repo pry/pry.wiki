@@ -16,6 +16,7 @@
 15. <a href="#pry-inline">pry-inline</a> / [code](https://github.com/seikichi/pry-inline)
 16. <a href="#pry-loudmouth">pry-loudmouth</a> / [code](https://github.com/sagotsky/pry-loudmouth)
 17. <a href="#pry-debugger-jruby">pry-debugger-jruby</a> / [code](https://github.com/ivoanjo/pry-debugger-jruby)
+18. <a href="#pry-shell">pry-shell</a> / [code](https://github.com/meinac/pry-shell)
 
 #### Currently functional only on a fork
 1. <a href="#pry-coolline">pry-coolline</a> / [code](https://github.com/pry/pry-coolline) [issue](https://github.com/pry/pry-coolline/issues/36#issuecomment-639927104) [working fork](https://github.com/owst/pry-coolline/tree/support_new_pry_config_api)
@@ -392,5 +393,35 @@ given to Pry.<br>
 => #<Net::HTTPOK 200 OK readbody=true>
 [10] 1.53s (main)>
 ```
+
+<a href="#Back_to_top">Back to top</a>
+
+<a name="pry-shell">
+<h2>pry-shell</h2>
+Author: <a href="https://github.com/meinac">Mehmet Emin Inac</a>
+
+<a href="https://github.com/meinac/pry-shell">Pry-shell</a> Allows you to control multiple Pry sessions running on multiple processes via the standalone ruby process called `pry-shell`.
+
+First, we need to spinoff our standalone `pry-shell` application, like so;
+
+```sh
+$ pry-shell
+```
+
+Then we instantiate the Pry session which can be managed by the `pry-shell` application as follows:
+
+```ruby
+require 'pry-shell'
+
+class Foo
+  def initialize(x, y)
+    binding.pry_shell
+  end
+end
+
+Foo.new 10, 20
+```
+
+The Pry session will be available under the `Available Sessions` menu on `pry-shell` application.
 
 <a href="#Back_to_top">Back to top</a>
