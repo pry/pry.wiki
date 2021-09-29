@@ -28,14 +28,14 @@ Suppression of `pryrc` from loading:
 
 Example: Command line invocation and pryrc suppression
 
-```
+```ruby
 crow:~ john$ pry -f
 pry(main)>
 ```
 
 Example: Runtime invocation and pryrc suppression
 
-```
+```ruby
 Pry.config.should_load_rc = false
 binding.pry
 ```
