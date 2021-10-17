@@ -55,7 +55,7 @@ Thanks!
 * [Prying into your app's private life - Corey Woodcox @ MountainWest Rubyconf 2012](http://confreaks.com/videos/959-mwrc2012-prying-into-your-app-s-private-life)
 * [Mastering the Ruby debugger - Jim Weirich @ Rocky Mountain Ruby 2011](http://confreaks.com/videos/722-rockymtnruby2011-mastering-the-ruby-debugger)
 * [REPL driven development with Pry - Conrad Irwin @ Ruby Conf 2013](http://www.confreaks.com/videos/2864-rubyconf2013-repl-driven-development-with-pry)
-* [Debugger Driven Developement with Pry - Joel Turnbull @ Rails Conf 2014](http://www.confreaks.com/videos/3365-railsconf-debugger-driven-developement-with-pry)
+* [Debugger Driven Developement with Pry - Joel Turnbull @ Rails Conf 2014](https://www.youtube.com/watch?v=4hfMUP5iTq8)
 
 **![Media and publications](http://img-fotki.yandex.ru/get/6520/98991937.f/0_88d85_c556a5f_orig) Media and publications**
 
