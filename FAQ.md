@@ -226,27 +226,27 @@ In this example, the *Pry* command `exit` is being called, not the Ruby one. Suc
 <a name="clipit"></a>
 ### Does Pry have an easy way to copy to clipboard instead of to Gist?
 
-Yes. There is `gist --clip` command (aliased to `clipit`).
+Yes, via the pry-jist gem. There is `gist --clip` command (aliased to `clipit`). 
 
-Copying a variable.
+Given a class:
+
+```ruby
+class Foo
+  def bar
+    :bar
+  end
+end
+```
 
 ```
-pry(main)> a = :clipit!
-=> :clipit!
-pry(main)> clipit --var a
+pry(main)> clipit Foo#bar
 Copied content to clipboard!
 ```
 
-Another example: copying a class.
+You can also copy the whole class
 
 ```
-pry(main)> class Foo
-pry(main)*   def bar
-pry(main)*     :bar
-pry(main)*   end
-pry(main)* end
-=> nil
-pry(main)> gist -c Foo --clip
+pry(main)> clipit Foo
 Copied content to clipboard!
 ```
 
