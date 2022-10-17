@@ -34,7 +34,7 @@ Then hit `C-c C-e` (or `C-x C-e` ).
 The parens are here because this will evaluate the "Ruby sexp" (the unit of
 which is visible by pressing `C-M-b` and `C-M-f` to hop around.)
 
-Also possible is `C-x C-b` to evaluate the whole buffer, or `C-x C-r` to
+Also possible is `C-c C-b` to evaluate the whole buffer, or `C-c C-r` to
 evaluate the marked region (e.g., marked with `C-Space`).
 
 Entering the Pry REPL
