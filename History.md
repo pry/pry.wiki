@@ -40,7 +40,7 @@ and [plugins](https://github.com/pry/pry/wiki/Plugins) are loaded
 before the history file, you can change the history options in either
 of these places. You can also change it any point before you start Pry when [invoking it at runtime.](https://github.com/pry/pry/wiki/Runtime-invocation)
 
-The default history file is `~/.pry_history`
+The default history file is `~/.pry_history` or `~/.local/share/pry/pry_history`
 
 Example: Use irb's history file instead
 
