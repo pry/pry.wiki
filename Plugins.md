@@ -130,10 +130,10 @@ Example:
 
 ```
 crow:~ john$ gem list pry
-Installed Plugins:
---
-doc               Provides YARD and extended documentation support for Pry
-git               A Ruby-aware git layer
+*** LOCAL GEMS ***
+
+pry (0.14.1)
+pry-byebug (3.10.1)
 crow:~ john$
 ```
 
