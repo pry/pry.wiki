@@ -124,8 +124,7 @@ Pry.plugins["doc"].activate!
 
 ### List installed plugins
 
-Simply invoke the Pry executable with the `--plugins`
-switch.
+Run `gem list pry` to display all installed plugins.
 
 Example:
 
