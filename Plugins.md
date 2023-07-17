@@ -130,7 +130,7 @@ switch.
 Example:
 
 ```
-crow:~ john$ pry --plugins
+crow:~ john$ gem list pry
 Installed Plugins:
 --
 doc               Provides YARD and extended documentation support for Pry
