@@ -1,4 +1,4 @@
-February of 2024: take a look at @jcoyne's suggestion in https://github.com/pry/pry/issues/2255.
+**February of 2024**: take a look at @jcoyne's suggestion in https://github.com/pry/pry/issues/2255.
 
 <a name="Back_to_top">
 <a href="/pry/pry/wiki">Back to Main Menu</a>
