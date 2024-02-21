@@ -19,6 +19,7 @@
 17. <a href="#pry-debugger-jruby">pry-debugger-jruby</a> / [code](https://github.com/ivoanjo/pry-debugger-jruby)
 18. <a href="#pry-shell">pry-shell</a> / [code](https://github.com/meinac/pry-shell)
 19. pry-nav / [code](https://github.com/nixme/pry-nav)
+20. <a href="#pry-byetypo">pry-byetypo</a> / [code](https://github.com/morissetcl/pry-byetypo)
 
 #### Currently non-functional
 8. <a href="#pry-syntax-hacks">pry-syntax-hacks</a> / [code](https://github.com/ConradIrwin/pry-syntax-hacks) [issue](https://github.com/ConradIrwin/pry-syntax-hacks/issues/3)
@@ -421,5 +422,35 @@ Foo.new 10, 20
 ```
 
 The Pry session will be available under the `Available Sessions` menu on `pry-shell` application.
+
+<a href="#Back_to_top">Back to top</a>
+
+<a name="pry-byetypo">
+<h2>pry-byetypo</h2>
+Author: <a href="https://github.com/morissetcl/pry-byetypo">Clément Morisset</a>
+
+<a href="https://github.com/morissetcl/pry-byetypo">Pry-byetypo</a> autocorrects typos in your Pry console.
+
+This plugin captures exceptions that may arise from typos and deduces the correct command based on your database information and session history.
+
+##### Before
+
+```ruby
+[2] pry(main)> Usert.last
+NameError: uninitialized constant Usert
+from (pry):2:in `__pry__'
+[3] pry(main)>
+```
+
+##### After
+
+```ruby
+[1] pry(main)> Usert.last
+I, [2024-01-13T20:00:16.280710 #694]  ERROR -- : uninitialized constant Usert
+I, [2024-01-13T20:00:16.281237 #694]  INFO -- : Running: User.last
+=> #<User id: 1, email: "yo@email.com">
+```
+
+
 
 <a href="#Back_to_top">Back to top</a>
