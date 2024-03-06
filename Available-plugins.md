@@ -3,12 +3,13 @@
 ### Quick Menu:
 
 1. <a href="#pry-byebug">pry-byebug</a> / [code](https://github.com/deivid-rodriguez/pry-byebug)
-2. <a href="#pry-coolline">pry-coolline</a> / [code](https://github.com/pry/pry-coolline)
-3. <a href="#pry-remote">pry-remote</a> / [code](https://github.com/mon-ouie/pry-remote)
-4. <a href="#pry-remote-em">pry-remote-em</a> / [code](https://github.com/simulacre/pry-remote-em)
-5. <a href="#pry-stack_explorer">pry-stack_explorer</a> / [code](https://github.com/pry/pry-stack_explorer)
-6. <a href="#pry-exception_explorer">pry-exception_explorer</a> / [code](https://github.com/pry/pry-exception_explorer)
-7. <a href="#pry-vterm_aliases">pry-vterm_aliases</a> / [code](https://github.com/envygeeks/pry-vterm_aliases)
+2. <a href="#pry-byetypo">pry-byetypo</a> / [code](https://github.com/morissetcl/pry-byetypo)
+3. <a href="#pry-coolline">pry-coolline</a> / [code](https://github.com/pry/pry-coolline)
+4. <a href="#pry-remote">pry-remote</a> / [code](https://github.com/mon-ouie/pry-remote)
+5. <a href="#pry-remote-em">pry-remote-em</a> / [code](https://github.com/simulacre/pry-remote-em)
+6. <a href="#pry-stack_explorer">pry-stack_explorer</a> / [code](https://github.com/pry/pry-stack_explorer)
+7. <a href="#pry-exception_explorer">pry-exception_explorer</a> / [code](https://github.com/pry/pry-exception_explorer)
+8. <a href="#pry-vterm_aliases">pry-vterm_aliases</a> / [code](https://github.com/envygeeks/pry-vterm_aliases)
 9. <a href="#pry-em">pry-em</a> / [code](https://github.com/ConradIrwin/pry-em)
 10. <a href="#pry-theme">pry-theme</a> / [code](https://github.com/kyrylo/pry-theme)
 11. <a href="#pry-toys">pry-toys</a> / [code](https://github.com/ariabov/pry-toys)
@@ -19,12 +20,11 @@
 17. <a href="#pry-debugger-jruby">pry-debugger-jruby</a> / [code](https://github.com/ivoanjo/pry-debugger-jruby)
 18. <a href="#pry-shell">pry-shell</a> / [code](https://github.com/meinac/pry-shell)
 19. pry-nav / [code](https://github.com/nixme/pry-nav)
-20. <a href="#pry-byetypo">pry-byetypo</a> / [code](https://github.com/morissetcl/pry-byetypo)
 
 #### Currently non-functional
-8. <a href="#pry-syntax-hacks">pry-syntax-hacks</a> / [code](https://github.com/ConradIrwin/pry-syntax-hacks) [issue](https://github.com/ConradIrwin/pry-syntax-hacks/issues/3)
-14. <a href="#pry-state">pry-state</a> / [code](https://github.com/SudhagarS/pry-state) [issue](https://github.com/SudhagarS/pry-state/issues/16)
-18. <a href="#pry-auto_benching">pry-auto_benching</a> / [code](https://github.com/estum/pry-auto_benching) [issue](https://github.com/estum/pry-auto_benching/issues/1)
+19. <a href="#pry-syntax-hacks">pry-syntax-hacks</a> / [code](https://github.com/ConradIrwin/pry-syntax-hacks) [issue](https://github.com/ConradIrwin/pry-syntax-hacks/issues/3)
+20. <a href="#pry-state">pry-state</a> / [code](https://github.com/SudhagarS/pry-state) [issue](https://github.com/SudhagarS/pry-state/issues/16)
+21. <a href="#pry-auto_benching">pry-auto_benching</a> / [code](https://github.com/estum/pry-auto_benching) [issue](https://github.com/estum/pry-auto_benching/issues/1)
 
 
 <a name="pry-byebug">
@@ -52,6 +52,34 @@ From: ./y.rb @ line 4 in Object#hello:
 ```
 For Ruby 1.9 alternatives, checkout [pry-debugger](#pry-debugger) and
 [pry-stack_explorer](#pry-stack_explorer)
+
+<a href="#Back_to_top">Back to top</a>
+
+<a name="pry-byetypo">
+<h2>pry-byetypo</h2>
+Author: <a href="https://github.com/morissetcl/pry-byetypo">Clément Morisset</a>
+
+<a href="https://github.com/morissetcl/pry-byetypo">Pry-byetypo</a> autocorrects typos in your Pry console.
+
+This plugin captures exceptions that may arise from typos and deduces the correct command based on your database information and session history.
+
+##### Before
+
+```ruby
+[2] pry(main)> Usert.last
+NameError: uninitialized constant Usert
+from (pry):2:in `__pry__'
+[3] pry(main)>
+```
+
+##### After
+
+```ruby
+[1] pry(main)> Usert.last
+I, [2024-01-13T20:00:16.280710 #694]  ERROR -- : uninitialized constant Usert
+I, [2024-01-13T20:00:16.281237 #694]  INFO -- : Running: User.last
+=> #<User id: 1, email: "yo@email.com">
+```
 
 <a href="#Back_to_top">Back to top</a>
 
@@ -422,35 +450,5 @@ Foo.new 10, 20
 ```
 
 The Pry session will be available under the `Available Sessions` menu on `pry-shell` application.
-
-<a href="#Back_to_top">Back to top</a>
-
-<a name="pry-byetypo">
-<h2>pry-byetypo</h2>
-Author: <a href="https://github.com/morissetcl/pry-byetypo">Clément Morisset</a>
-
-<a href="https://github.com/morissetcl/pry-byetypo">Pry-byetypo</a> autocorrects typos in your Pry console.
-
-This plugin captures exceptions that may arise from typos and deduces the correct command based on your database information and session history.
-
-##### Before
-
-```ruby
-[2] pry(main)> Usert.last
-NameError: uninitialized constant Usert
-from (pry):2:in `__pry__'
-[3] pry(main)>
-```
-
-##### After
-
-```ruby
-[1] pry(main)> Usert.last
-I, [2024-01-13T20:00:16.280710 #694]  ERROR -- : uninitialized constant Usert
-I, [2024-01-13T20:00:16.281237 #694]  INFO -- : Running: User.last
-=> #<User id: 1, email: "yo@email.com">
-```
-
-
 
 <a href="#Back_to_top">Back to top</a>
