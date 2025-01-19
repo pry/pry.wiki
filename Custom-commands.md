@@ -185,7 +185,6 @@ Pry::Commands.create_command "echo" do
   # itself. Every time setup is called will be on a fresh instance of the Command Class
   # so you don't need to clean up old state left by previous invocations.
   def setup
-    @joiner = " "
   end
 
   # The {options} method is called between {setup} and {process} in order to initialize
@@ -196,9 +195,8 @@ Pry::Commands.create_command "echo" do
   def options(opt)
     opt.on :u, :upcase, "Upper-case the arguments before echoing"
     opt.on :d, :downcase, "Lower-case the arguments before echoing"
-    opt.on :j, :joiner, "Join arguments with a string (default: ' ')", true do |j|
-      @joiner = j
-    end
+    opt.on :j, :joiner, "Join arguments with a string (default: ' ')", 
+      optional_argument: true, as: String
   end
 
   # The {process} method is where all the magic of your command should happen.
@@ -222,7 +220,7 @@ Pry::Commands.create_command "echo" do
   private
 
   def joined_args
-    args.join(@joiner)
+    args.join(opts[:joiner] || ' ')
   end
 end
 ```
